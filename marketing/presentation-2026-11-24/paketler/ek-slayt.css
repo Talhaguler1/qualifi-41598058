@@ -1,0 +1,27 @@
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+20BA, U+2122, U+2190-2193; }
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+:root { --ink:#16302a; --muted:#5d6c61; --lime:#d6ee9e; --green:#8fbf4d; --line:#e4e6df; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:transparent; }
+body.preview { background:#f6f5f0; }
+#m { position:relative; width:1920px; height:900px; font-family:"Onest",Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.k { font:700 18px "Onest"; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.box { position:absolute; background:#fff; border:2px solid var(--line); border-radius:26px; padding:30px 32px; }
+.box h3 { font:800 34px/1.1 "Schibsted"; margin:10px 0 18px; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:20px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px; }
+.box.st { position:static; padding:22px 24px; }
+.box.st b { font:800 25px "Schibsted"; }
+.box.st p { font:500 20px/1.35 "Onest"; color:var(--muted); margin-top:6px; }
+ul.l { list-style:none; }
+ul.l li { position:relative; padding-left:40px; margin-bottom:14px; font:600 23px/1.3 "Onest"; }
+ul.l li small { display:block; font:500 19px/1.3 "Onest"; color:var(--muted); }
+ul.l li:before { content:""; position:absolute; left:0; top:4px; width:24px; height:24px; border-radius:50%; background:#eef3e6; }
+ul.l li:after { content:""; position:absolute; left:8px; top:12px; width:8px; height:8px; border-radius:50%; background:var(--green); }
+ul.x li:before { background:#fde5e1; }
+ul.x li:after { content:"×"; left:0; top:1px; width:24px; height:24px; border-radius:0; background:none; text-align:center; font:800 24px/24px "Onest"; color:#c4452f; }
+ul.ok li:before { background:var(--lime); }
+ul.ok li:after { left:8px; top:8px; width:7px; height:12px; border-radius:0; background:none; border:solid var(--ink); border-width:0 3px 3px 0; transform:rotate(45deg); }
+svg { position:absolute; left:0; top:0; overflow:visible; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>QualiFi federe öğrenme</title>
+<style>
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+20BA, U+2122, U+2190-2193; }
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+:root { --ink:#16302a; --muted:#5d6c61; --lime:#d6ee9e; --green:#8fbf4d; --line:#e4e6df; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:transparent; }
+body.preview { background:#f6f5f0; }
+#m { position:relative; width:1920px; height:900px; font-family:"Onest",Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.k { font:700 18px "Onest"; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.dev { position:absolute; left:0; width:520px; height:178px; background:#fff; border:2px solid var(--line); border-radius:24px; padding:22px 26px; }
+.dev h4 { font:800 26px "Schibsted"; display:flex; align-items:center; gap:12px; }
+.dev h4 i { width:26px; height:40px; border:4px solid var(--ink); border-radius:7px; display:inline-block; position:relative; }
+.dev h4 i:after { content:""; position:absolute; left:6px; right:6px; bottom:3px; height:3px; border-radius:2px; background:var(--ink); }
+.dev .row { display:flex; gap:10px; margin-top:16px; }
+.chip { font:600 19px "Onest"; padding:8px 12px; border-radius:10px; background:#eef3e6; white-space:nowrap; }
+.chip.lock { background:var(--ink); color:var(--lime); }
+.chip.me { background:#fff4e3; color:#8a4b12; }
+.srv { position:absolute; left:760px; top:250px; width:400px; height:290px; background:var(--ink); color:#fff; border-radius:28px; padding:34px 34px; }
+.srv .k { color:var(--lime); }
+.srv h3 { font:800 38px/1.1 "Schibsted"; margin:12px 0 14px; color:#fff; }
+.srv p { font:500 22px/1.35 "Onest"; color:#c9d8c4; }
+.sec { position:absolute; left:1400px; width:520px; background:#fff; border:2px solid var(--line); border-radius:22px; padding:18px 24px; }
+.sec b { font:800 24px "Schibsted"; } .sec span { display:block; font:500 19px "Onest"; color:var(--muted); margin-top:4px; }
+.lbl { position:absolute; font:700 21px "Onest"; background:#f6f5f0; padding:6px 12px; border-radius:10px; }
+body:not(.preview) .lbl { background:#f6f5f0; }
+.steps { position:absolute; left:0; right:0; top:680px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.st { background:#fff; border:2px solid var(--line); border-radius:22px; padding:18px 22px; height:160px; }
+.st b { display:inline-flex; width:38px; height:38px; border-radius:50%; background:var(--green); color:#fff; font:800 21px "Schibsted"; align-items:center; justify-content:center; margin-bottom:10px; }
+.st p { font:700 23px/1.3 "Onest"; }
+.st p small { display:block; font:500 19px/1.3 "Onest"; color:var(--muted); margin-top:4px; }
+.tag { position:absolute; right:0; top:0; font:700 18px "Onest"; letter-spacing:.06em; padding:9px 16px; border-radius:999px; background:#fff4e3; color:#8a4b12; border:2px solid #f0d3ae; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+</head>
+<body class="preview">
+<div id="m">
+  <div class="k" style="position:absolute;left:0;top:6px">İşletmelerin cihazı · veri burada kalır</div>
+  <div class="k" style="position:absolute;left:1400px;top:6px">Ortak öğrenilen bilgi</div>
+  <div class="tag">PLAN · 4+ AY</div>
+
+  <svg width="1920" height="700">
+    <defs><marker id="h" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#16302a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="hg" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#5f9a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <!-- updates up to the server -->
+    <path d="M 520 130 C 640 130, 660 300, 750 330" fill="none" stroke="#16302a" stroke-width="3" marker-end="url(#h)"/>
+    <path d="M 520 330 C 620 330, 660 360, 750 370" fill="none" stroke="#16302a" stroke-width="3" marker-end="url(#h)"/>
+    <path d="M 520 530 C 640 530, 660 420, 750 410" fill="none" stroke="#16302a" stroke-width="3" marker-end="url(#h)"/>
+    <!-- server to sector models -->
+    <path d="M 1160 395 C 1260 395, 1300 300, 1390 300" fill="none" stroke="#16302a" stroke-width="3" marker-end="url(#h)"/>
+    <!-- new model back down to devices -->
+    <path d="M 1660 470 C 1660 640, 1200 650, 960 640 C 700 630, 600 600, 530 560" fill="none" stroke="#5f9a2e" stroke-width="3.5" stroke-dasharray="10 8" marker-end="url(#hg)"/>
+  </svg>
+  <div class="lbl" style="left:548px;top:58px">şifreli güncelleme<br><span style="font-weight:500;color:#5d6c61">+ gürültü</span></div>
+  <div class="lbl" style="left:1060px;top:600px;color:#3f6f1f">yeni model cihaza döner</div>
+
+  <div class="dev" style="top:44px"><h4><i></i>İşletme A</h4><div class="row"><span class="chip lock">Ham veri</span><span class="chip">Yerel model</span><span class="chip me">Kişisel katman</span></div></div>
+  <div class="dev" style="top:244px"><h4><i></i>İşletme B</h4><div class="row"><span class="chip lock">Ham veri</span><span class="chip">Yerel model</span><span class="chip me">Kişisel katman</span></div></div>
+  <div class="dev" style="top:444px"><h4><i></i>İşletme C</h4><div class="row"><span class="chip lock">Ham veri</span><span class="chip">Yerel model</span><span class="chip me">Kişisel katman</span></div></div>
+
+  <div class="srv"><div class="k">QualiFi sunucusu</div><h3>Güvenli toplama</h3><p>Güncellemeleri yalnızca toplu birleştirir; tek bir işletmenin güncellemesini göremez.</p></div>
+
+  <div class="sec" style="top:44px"><b>Sektör katmanı</b><span>Aynı sektördeki ödeme davranışı</span></div>
+  <div class="sec" style="top:184px;border-color:var(--green);border-width:3px"><b>Ortak model</b><span>Söz tutma ve gecikme örüntüleri</span></div>
+  <div class="sec" style="top:324px"><b>Simülasyon motoru</b><span>"Ya ödemezse" senaryoları</span></div>
+
+  <div class="foot" style="position:absolute;left:0;top:858px;font:500 20px Onest;color:#5d6c61"><b style="color:#16302a">Bugün:</b> veriler işletmenin hesabında, şifreli bulutta duruyor. Cihazda saklama ve federe öğrenme yatırım sonrası planımız.</div>
+  <div class="steps">
+    <div class="st"><b>1</b><p>Model cihaza iner<small>Sektör modeli işletmenin cihazına gelir</small></p></div>
+    <div class="st"><b>2</b><p>Cihazda eğitilir<small>Belgeler, mesajlar ve sözler cihazdan çıkmaz</small></p></div>
+    <div class="st"><b>3</b><p>Yalnızca güncelleme gider<small>Şifreli, gürültü eklenmiş (diferansiyel gizlilik)</small></p></div>
+    <div class="st"><b>4</b><p>Toplu birleştirilir<small>Herkes sektörden öğrenir, kimse kimsenin verisini görmez</small></p></div>
+  </div>
+</div>
+</body>
+</html>
