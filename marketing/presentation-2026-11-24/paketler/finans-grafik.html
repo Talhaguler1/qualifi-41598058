@@ -74,9 +74,6 @@ function dot(m,v,c){ el('<circle cx="'+x(m)+'" cy="'+y(v)+'" r="10" fill="'+c+'"
 function box(bx,by,w,lines,dark){ el('<rect x="'+bx+'" y="'+by+'" width="'+w+'" height="'+(26+lines.length*34)+'" rx="14" fill="'+(dark?'#16302a':'#fff')+'" stroke="'+(dark?'#16302a':'#cfd8c8')+'" stroke-width="2"/>'); lines.forEach((t,i)=>el('<text x="'+(bx+20)+'" y="'+(by+44+i*34)+'" font-size="'+(i?21:26)+'" font-weight="'+(i?500:800)+'" fill="'+(dark?(i?'#c9d8c4':'#d6ee9e'):(i?'#5d6c61':'#16302a'))+'">'+t+'</text>')); }
 dot(12,R(12).rev,'#8fbf4d');
 el('<line x1="'+x(12)+'" y1="'+(y(R(12).rev)-12)+'" x2="'+x(12)+'" y2="'+(y(3.6e6)+94)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>'); box(x(12)-150, y(3.6e6), 300, ['12. ay: ~780 işletme','₺526 bin / ay gelir']);
-// bank steps
-dot(13,R(13).rev,'#16302a'); el('<text x="'+(x(13)+16)+'" y="'+(y(R(13).rev)+40)+'" font-size="22" font-weight="700" fill="#16302a">1. banka</text>');
-dot(25,R(25).rev,'#16302a'); el('<text x="'+(x(25)+16)+'" y="'+(y(R(25).rev)+40)+'" font-size="22" font-weight="700" fill="#16302a">2. banka</text>');
 dot(36,R(36).rev,'#8fbf4d');
 box(x(36)-560, y(6.2e6), 340, ['36. ay: gelir ≈ gider','~5.400 işletme · açık %1'], true); el('<line x1="'+(x(36)-220)+'" y1="'+(y(6.2e6)+48)+'" x2="'+(x(36)-16)+'" y2="'+(y(R(36).rev))+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>');
 g.innerHTML=h;
