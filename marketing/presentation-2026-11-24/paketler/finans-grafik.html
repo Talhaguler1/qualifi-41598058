@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>QualiFi finans grafiği</title>
+<style>
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+20BA, U+2122, U+2190-2193; }
+@font-face { font-family: "Onest"; src: url(fonts/onest-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193; }
+@font-face { font-family: "Schibsted"; src: url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0100-02AF, U+20A0-20C0; }
+:root { --ink:#16302a; --muted:#5d6c61; --lime:#d6ee9e; --green:#8fbf4d; --line:#e4e6df; --gap:#f6dcc3; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:transparent; }
+body.preview { background:#f6f5f0; }
+#m { position:relative; width:1920px; height:840px; font-family:"Onest",Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.card { position:absolute; background:#fff; border:2px solid var(--line); border-radius:28px; }
+.k { font:700 18px "Onest"; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+#ask { left:0; top:0; width:560px; height:290px; background:var(--ink); border-color:var(--ink); padding:40px 44px; }
+#ask .k { color:var(--lime); }
+#ask .v { font:800 64px "Schibsted"; white-space:nowrap; color:var(--lime); letter-spacing:-.02em; margin-top:14px; }
+#ask .v b { font-family:"Onest"; }
+#ask .s { font:500 24px/1.35 "Onest"; color:#c9d8c4; margin-top:12px; }
+#use { left:0; top:320px; width:560px; height:520px; padding:38px 44px; }
+.row { margin-top:30px; }
+.row .t { display:flex; justify-content:space-between; font:700 26px "Onest"; }
+.row .t span { font:800 26px "Schibsted"; }
+.bar { height:16px; border-radius:8px; background:#eef0ea; margin-top:10px; overflow:hidden; }
+.bar i { display:block; height:100%; border-radius:8px; }
+#chart { left:600px; top:0; width:1320px; height:840px; }
+#chart .k { position:absolute; left:44px; top:38px; }
+.leg { position:absolute; right:44px; top:32px; display:flex; gap:28px; font:600 22px "Onest"; }
+.leg i { display:inline-block; width:28px; height:8px; border-radius:4px; vertical-align:middle; margin-right:10px; }
+.foot { position:absolute; left:44px; bottom:26px; font:500 18px "Onest"; color:var(--muted); }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+svg text { font-family:"Onest"; }
+</style>
+</head>
+<body class="preview">
+<div id="m">
+  <div class="card" id="ask"><div class="k">Bu tur</div><div class="v"><b>₺</b>12,75 milyon</div><div class="s">12 ay pist · 4 kişilik ekip<br>%20 güvenlik payı dahil</div></div>
+  <div class="card" id="use"><div class="k">Para nereye gidiyor</div>
+    <div class="row"><div class="t">Ürün ve ekip<span>%47</span></div><div class="bar"><i style="width:47%;background:#16302a"></i></div></div>
+    <div class="row"><div class="t">İşletme edinimi<span>%26</span></div><div class="bar"><i style="width:26%;background:#8fbf4d"></i></div></div>
+    <div class="row"><div class="t">İşletme giderleri<span>%17</span></div><div class="bar"><i style="width:17%;background:#a9b3aa"></i></div></div>
+    <div class="row"><div class="t">Güvenlik, uyum, banka<span>%10</span></div><div class="bar"><i style="width:10%;background:#e0893a"></i></div></div>
+  </div>
+  <div class="card" id="chart">
+    <div class="k">Aylık gelir ve gider · 36 ay</div>
+    <div class="leg"><span><i style="background:#8fbf4d;height:10px"></i>Gelir</span><span><i style="background:#16302a"></i>Gider</span><span><i style="background:var(--gap);height:16px"></i>Açık</span></div>
+    <svg id="g" width="1320" height="840"></svg>
+    <div class="foot">Finans modeli, temel senaryo · KDV hariç</div>
+  </div>
+</div>
+<script>
+const rows = [{"m":1,"rev":20340,"cost":857921,"firms":30,"banks":0},{"m":2,"rev":43121,"cost":517132,"firms":64,"banks":0},{"m":3,"rev":68727,"cost":640406,"firms":101,"banks":0},{"m":4,"rev":97600,"cost":731176,"firms":144,"banks":0},{"m":5,"rev":130246,"cost":781944,"firms":192,"banks":0},{"m":6,"rev":167250,"cost":1189199,"firms":247,"banks":0},{"m":7,"rev":209280,"cost":1063282,"firms":309,"banks":0},{"m":8,"rev":257107,"cost":1456722,"firms":379,"banks":0},{"m":9,"rev":311614,"cost":1622122,"firms":460,"banks":0},{"m":10,"rev":373819,"cost":1336186,"firms":551,"banks":0},{"m":11,"rev":444891,"cost":1451323,"firms":656,"banks":0},{"m":12,"rev":526174,"cost":1610615,"firms":776,"banks":0},{"m":13,"rev":949687,"cost":1963157,"firms":899,"banks":1},{"m":14,"rev":1057233,"cost":2062786,"firms":1026,"banks":1},{"m":15,"rev":1168073,"cost":2167157,"firms":1157,"banks":1},{"m":16,"rev":1282435,"cost":2276573,"firms":1292,"banks":1},{"m":17,"rev":1400554,"cost":2391360,"firms":1431,"banks":1},{"m":18,"rev":1522679,"cost":3127967,"firms":1575,"banks":1},{"m":19,"rev":1649065,"cost":2638442,"firms":1725,"banks":1},{"m":20,"rev":1779982,"cost":2771493,"firms":1879,"banks":1},{"m":21,"rev":1915710,"cost":2911429,"firms":2039,"banks":1},{"m":22,"rev":2056540,"cost":3058689,"firms":2205,"banks":1},{"m":23,"rev":2202780,"cost":3213745,"firms":2378,"banks":1},{"m":24,"rev":2354748,"cost":3377095,"firms":2557,"banks":1},{"m":25,"rev":3375348,"cost":3568455,"firms":2744,"banks":2},{"m":26,"rev":3580901,"cost":3751382,"firms":2938,"banks":2},{"m":27,"rev":3794924,"cost":3944363,"firms":3140,"banks":2},{"m":28,"rev":4017896,"cost":4148043,"firms":3350,"banks":2},{"m":29,"rev":4250317,"cost":4363112,"firms":3570,"banks":2},{"m":30,"rev":4492710,"cost":4590304,"firms":3798,"banks":2},{"m":31,"rev":4745623,"cost":4830400,"firms":4037,"banks":2},{"m":32,"rev":5009630,"cost":5084234,"firms":4286,"banks":2},{"m":33,"rev":5285333,"cost":5352695,"firms":4547,"banks":2},{"m":34,"rev":5573361,"cost":5636731,"firms":4819,"banks":2},{"m":35,"rev":5874374,"cost":5937351,"firms":5103,"banks":2},{"m":36,"rev":6189065,"cost":6255634,"firms":5400,"banks":2}];
+const X0=120, X1=1150, Y0=720, Y1=120, MAX=7e6;
+const x = m => X0 + (m-1)*(X1-X0)/35, y = v => Y0 - v*(Y0-Y1)/MAX;
+const g = document.getElementById('g'); let h='';
+const el=(s)=>h+=s;
+// "this round" band
+el('<rect x="'+x(1)+'" y="'+Y1+'" width="'+(x(12.5)-x(1))+'" height="'+(Y0-Y1)+'" fill="#d6ee9e" opacity=".35" rx="6"/>');
+el('<text x="'+(x(1)+14)+'" y="'+(Y1+32)+'" font-size="20" font-weight="700" fill="#2f5d3a">BU TUR · 12 AY</text>');
+// grid
+for (const v of [0,2e6,4e6,6e6]) { el('<line x1="'+X0+'" x2="'+X1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e4e6df" stroke-width="2"/>'); el('<text x="'+(X0-16)+'" y="'+(y(v)+7)+'" font-size="20" fill="#5d6c61" text-anchor="end">'+(v? '₺'+v/1e6+' mn':'0')+'</text>'); }
+for (const m of [1,12,24,36]) el('<text x="'+x(m)+'" y="'+(Y0+36)+'" font-size="20" fill="#5d6c61" text-anchor="middle">'+m+'. ay</text>');
+// gap area between cost (top) and revenue (bottom)
+const cost=rows.map(r=>x(r.m)+','+y(r.cost)).join(' '), rev=rows.map(r=>x(r.m)+','+y(r.rev));
+el('<polygon points="'+cost+' '+rev.slice().reverse().join(' ')+'" fill="#f6dcc3" opacity=".85"/>');
+el('<polyline points="'+cost+'" fill="none" stroke="#16302a" stroke-width="5" stroke-linejoin="round"/>');
+el('<polyline points="'+rev.join(' ')+'" fill="none" stroke="#8fbf4d" stroke-width="7" stroke-linejoin="round"/>');
+const R=m=>rows[m-1];
+// callouts
+function dot(m,v,c){ el('<circle cx="'+x(m)+'" cy="'+y(v)+'" r="10" fill="'+c+'" stroke="#fff" stroke-width="4"/>'); }
+function box(bx,by,w,lines,dark){ el('<rect x="'+bx+'" y="'+by+'" width="'+w+'" height="'+(26+lines.length*34)+'" rx="14" fill="'+(dark?'#16302a':'#fff')+'" stroke="'+(dark?'#16302a':'#cfd8c8')+'" stroke-width="2"/>'); lines.forEach((t,i)=>el('<text x="'+(bx+20)+'" y="'+(by+44+i*34)+'" font-size="'+(i?21:26)+'" font-weight="'+(i?500:800)+'" fill="'+(dark?(i?'#c9d8c4':'#d6ee9e'):(i?'#5d6c61':'#16302a'))+'">'+t+'</text>')); }
+dot(12,R(12).rev,'#8fbf4d');
+el('<line x1="'+x(12)+'" y1="'+(y(R(12).rev)-12)+'" x2="'+x(12)+'" y2="'+(y(3.6e6)+94)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>'); box(x(12)-150, y(3.6e6), 300, ['12. ay: ~780 işletme','₺526 bin / ay gelir']);
+// bank steps
+dot(13,R(13).rev,'#16302a'); el('<text x="'+(x(13)+16)+'" y="'+(y(R(13).rev)+40)+'" font-size="22" font-weight="700" fill="#16302a">1. banka</text>');
+dot(25,R(25).rev,'#16302a'); el('<text x="'+(x(25)+16)+'" y="'+(y(R(25).rev)+40)+'" font-size="22" font-weight="700" fill="#16302a">2. banka</text>');
+dot(36,R(36).rev,'#8fbf4d');
+box(x(36)-560, y(6.2e6), 340, ['36. ay: gelir ≈ gider','~5.400 işletme · açık %1'], true); el('<line x1="'+(x(36)-220)+'" y1="'+(y(6.2e6)+48)+'" x2="'+(x(36)-16)+'" y2="'+(y(R(36).rev))+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>');
+g.innerHTML=h;
+</script>
+</body>
+</html>
