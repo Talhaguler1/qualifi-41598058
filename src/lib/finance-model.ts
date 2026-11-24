@@ -136,7 +136,7 @@ export const DEFAULT_ASSUMPTIONS: FinanceAssumptions = {
   churnMonthly: 0.03,
   freePerPaid: 4,
   firstBankMonth: 13,
-  monthsBetweenBanks: 12,
+  monthsBetweenBanks: 6,
 
   // 1 USD ≈ 45 TL. AI: ~₺0,02 per message, ~₺0,5 per document page.
   // WhatsApp utility template in Türkiye ≈ $0,006 ≈ ₺0,27 per reminder.
@@ -145,7 +145,7 @@ export const DEFAULT_ASSUMPTIONS: FinanceAssumptions = {
   costGrowth: { ai: 550, messaging: 135, integrations: 150, hosting: 60 },
   paymentCommission: 0.03,
 
-  cacSme: 2_000,
+  cacSme: 1_500,
   cacGrowth: 15_000,
   marketingFixed: 15_000,
 

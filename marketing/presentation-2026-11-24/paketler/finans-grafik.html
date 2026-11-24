@@ -37,22 +37,22 @@ svg text { font-family:"Onest"; }
 </head>
 <body class="preview">
 <div id="m">
-  <div class="card" id="ask"><div class="k">Bu tur</div><div class="v"><b>₺</b>12,75 milyon</div><div class="s">12 ay pist · 4 kişilik ekip<br>%20 güvenlik payı dahil</div></div>
+  <div class="card" id="ask"><div class="k">Bu tur</div><div class="v"><b>₺</b>12,25 milyon</div><div class="s">12 ay pist · 4 kişilik ekip<br>%20 güvenlik payı dahil</div></div>
   <div class="card" id="use"><div class="k">Para nereye gidiyor</div>
-    <div class="row"><div class="t">Ürün ve ekip<span>%47</span></div><div class="bar"><i style="width:47%;background:#16302a"></i></div></div>
-    <div class="row"><div class="t">İşletme edinimi<span>%26</span></div><div class="bar"><i style="width:26%;background:#8fbf4d"></i></div></div>
+    <div class="row"><div class="t">Ürün ve ekip<span>%48</span></div><div class="bar"><i style="width:48%;background:#16302a"></i></div></div>
+    <div class="row"><div class="t">İşletme edinimi<span>%24</span></div><div class="bar"><i style="width:24%;background:#8fbf4d"></i></div></div>
     <div class="row"><div class="t">İşletme giderleri<span>%17</span></div><div class="bar"><i style="width:17%;background:#a9b3aa"></i></div></div>
-    <div class="row"><div class="t">Güvenlik, uyum, banka<span>%10</span></div><div class="bar"><i style="width:10%;background:#e0893a"></i></div></div>
+    <div class="row"><div class="t">Güvenlik, uyum, banka<span>%11</span></div><div class="bar"><i style="width:11%;background:#e0893a"></i></div></div>
   </div>
   <div class="card" id="chart">
     <div class="k">Aylık gelir ve gider · 36 ay</div>
-    <div class="leg"><span><i style="background:#8fbf4d;height:10px"></i>Gelir</span><span><i style="background:#16302a"></i>Gider</span><span><i style="background:var(--gap);height:16px"></i>Açık</span></div>
+    <div class="leg"><span><i style="background:#8fbf4d;height:10px"></i>Gelir</span><span><i style="background:#16302a"></i>Gider</span><span><i style="background:var(--gap);height:16px"></i>Zarar</span><span><i style="background:#cfe7a8;height:16px"></i>Kâr</span></div>
     <svg id="g" width="1320" height="840"></svg>
     <div class="foot">Finans modeli, temel senaryo · KDV hariç</div>
   </div>
 </div>
 <script>
-const rows = [{"m":1,"rev":20340,"cost":857921,"firms":30,"banks":0},{"m":2,"rev":43121,"cost":517132,"firms":64,"banks":0},{"m":3,"rev":68727,"cost":640406,"firms":101,"banks":0},{"m":4,"rev":97600,"cost":731176,"firms":144,"banks":0},{"m":5,"rev":130246,"cost":781944,"firms":192,"banks":0},{"m":6,"rev":167250,"cost":1189199,"firms":247,"banks":0},{"m":7,"rev":209280,"cost":1063282,"firms":309,"banks":0},{"m":8,"rev":257107,"cost":1456722,"firms":379,"banks":0},{"m":9,"rev":311614,"cost":1622122,"firms":460,"banks":0},{"m":10,"rev":373819,"cost":1336186,"firms":551,"banks":0},{"m":11,"rev":444891,"cost":1451323,"firms":656,"banks":0},{"m":12,"rev":526174,"cost":1610615,"firms":776,"banks":0},{"m":13,"rev":949687,"cost":1963157,"firms":899,"banks":1},{"m":14,"rev":1057233,"cost":2062786,"firms":1026,"banks":1},{"m":15,"rev":1168073,"cost":2167157,"firms":1157,"banks":1},{"m":16,"rev":1282435,"cost":2276573,"firms":1292,"banks":1},{"m":17,"rev":1400554,"cost":2391360,"firms":1431,"banks":1},{"m":18,"rev":1522679,"cost":3127967,"firms":1575,"banks":1},{"m":19,"rev":1649065,"cost":2638442,"firms":1725,"banks":1},{"m":20,"rev":1779982,"cost":2771493,"firms":1879,"banks":1},{"m":21,"rev":1915710,"cost":2911429,"firms":2039,"banks":1},{"m":22,"rev":2056540,"cost":3058689,"firms":2205,"banks":1},{"m":23,"rev":2202780,"cost":3213745,"firms":2378,"banks":1},{"m":24,"rev":2354748,"cost":3377095,"firms":2557,"banks":1},{"m":25,"rev":3375348,"cost":3568455,"firms":2744,"banks":2},{"m":26,"rev":3580901,"cost":3751382,"firms":2938,"banks":2},{"m":27,"rev":3794924,"cost":3944363,"firms":3140,"banks":2},{"m":28,"rev":4017896,"cost":4148043,"firms":3350,"banks":2},{"m":29,"rev":4250317,"cost":4363112,"firms":3570,"banks":2},{"m":30,"rev":4492710,"cost":4590304,"firms":3798,"banks":2},{"m":31,"rev":4745623,"cost":4830400,"firms":4037,"banks":2},{"m":32,"rev":5009630,"cost":5084234,"firms":4286,"banks":2},{"m":33,"rev":5285333,"cost":5352695,"firms":4547,"banks":2},{"m":34,"rev":5573361,"cost":5636731,"firms":4819,"banks":2},{"m":35,"rev":5874374,"cost":5937351,"firms":5103,"banks":2},{"m":36,"rev":6189065,"cost":6255634,"firms":5400,"banks":2}];
+const rows = [{"m":1,"rev":20340,"cost":842741,"firms":30,"banks":0},{"m":2,"rev":43121,"cost":499326,"firms":64,"banks":0},{"m":3,"rev":68727,"cost":619520,"firms":101,"banks":0},{"m":4,"rev":97600,"cost":706676,"firms":144,"banks":0},{"m":5,"rev":130246,"cost":753205,"firms":192,"banks":0},{"m":6,"rev":167250,"cost":1155489,"firms":247,"banks":0},{"m":7,"rev":209280,"cost":1023740,"firms":309,"banks":0},{"m":8,"rev":257107,"cost":1410339,"firms":379,"banks":0},{"m":9,"rev":311614,"cost":1567714,"firms":460,"banks":0},{"m":10,"rev":373819,"cost":1272367,"firms":551,"banks":0},{"m":11,"rev":444891,"cost":1376463,"firms":656,"banks":0},{"m":12,"rev":526174,"cost":1522804,"firms":776,"banks":0},{"m":13,"rev":949687,"cost":1869111,"firms":899,"banks":1},{"m":14,"rev":1057233,"cost":1962063,"firms":1026,"banks":1},{"m":15,"rev":1168073,"cost":2059282,"firms":1157,"banks":1},{"m":16,"rev":1282435,"cost":2161040,"firms":1292,"banks":1},{"m":17,"rev":1400554,"cost":2267624,"firms":1431,"banks":1},{"m":18,"rev":1522679,"cost":2995446,"firms":1575,"banks":1},{"m":19,"rev":1836565,"cost":2496512,"firms":1725,"banks":2},{"m":20,"rev":1967482,"cost":2619486,"firms":1879,"banks":2},{"m":21,"rev":2103210,"cost":2748629,"firms":2039,"banks":2},{"m":22,"rev":2244040,"cost":2884330,"firms":2205,"banks":2},{"m":23,"rev":2390280,"cost":3027006,"firms":2378,"banks":2},{"m":24,"rev":2542248,"cost":3177098,"firms":2557,"banks":2},{"m":25,"rev":3609723,"cost":3354258,"firms":2744,"banks":3},{"m":26,"rev":3815276,"cost":3521978,"firms":2938,"banks":3},{"m":27,"rev":4029299,"cost":3698670,"firms":3140,"banks":3},{"m":28,"rev":4252271,"cost":3884907,"firms":3350,"banks":3},{"m":29,"rev":4484692,"cost":4081293,"firms":3570,"banks":3},{"m":30,"rev":4727085,"cost":4288475,"firms":3798,"banks":3},{"m":31,"rev":5214373,"cost":4507141,"firms":4037,"banks":4},{"m":32,"rev":5478380,"cost":4738024,"firms":4286,"banks":4},{"m":33,"rev":5754083,"cost":4981905,"firms":4547,"banks":4},{"m":34,"rev":6042111,"cost":5239614,"firms":4819,"banks":4},{"m":35,"rev":6343124,"cost":5512039,"firms":5103,"banks":4},{"m":36,"rev":6657815,"cost":5800125,"firms":5400,"banks":4}];
 const X0=120, X1=1150, Y0=720, Y1=120, MAX=7e6;
 const x = m => X0 + (m-1)*(X1-X0)/35, y = v => Y0 - v*(Y0-Y1)/MAX;
 const g = document.getElementById('g'); let h='';
@@ -63,9 +63,14 @@ el('<text x="'+(x(1)+14)+'" y="'+(Y1+32)+'" font-size="20" font-weight="700" fil
 // grid
 for (const v of [0,2e6,4e6,6e6]) { el('<line x1="'+X0+'" x2="'+X1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e4e6df" stroke-width="2"/>'); el('<text x="'+(X0-16)+'" y="'+(y(v)+7)+'" font-size="20" fill="#5d6c61" text-anchor="end">'+(v? '₺'+v/1e6+' mn':'0')+'</text>'); }
 for (const m of [1,12,24,36]) el('<text x="'+x(m)+'" y="'+(Y0+36)+'" font-size="20" fill="#5d6c61" text-anchor="middle">'+m+'. ay</text>');
-// gap area between cost (top) and revenue (bottom)
-const cost=rows.map(r=>x(r.m)+','+y(r.cost)).join(' '), rev=rows.map(r=>x(r.m)+','+y(r.rev));
-el('<polygon points="'+cost+' '+rev.slice().reverse().join(' ')+'" fill="#f6dcc3" opacity=".85"/>');
+// loss (before break-even) and profit (after) between the two lines
+const i0 = rows.findIndex(r=>r.rev>=r.cost); const a=rows[i0-1], b=rows[i0];
+const t=(a.cost-a.rev)/((a.cost-a.rev)+(b.rev-b.cost)); const mx=a.m+t, vx=a.rev+t*(b.rev-a.rev), vc=a.cost+t*(b.cost-a.cost);
+const P=(arr,key)=>arr.map(r=>x(r.m)+','+y(r[key]));
+const before=rows.slice(0,i0), after=rows.slice(i0);
+el('<polygon points="'+P(before,'cost').join(' ')+' '+x(mx)+','+y(vc)+' '+P(before,'rev').reverse().join(' ')+'" fill="#f6dcc3" opacity=".85"/>');
+el('<polygon points="'+x(mx)+','+y(vx)+' '+P(after,'rev').join(' ')+' '+P(after,'cost').reverse().join(' ')+'" fill="#cfe7a8" opacity=".9"/>');
+const cost=P(rows,'cost').join(' '), rev=P(rows,'rev');
 el('<polyline points="'+cost+'" fill="none" stroke="#16302a" stroke-width="5" stroke-linejoin="round"/>');
 el('<polyline points="'+rev.join(' ')+'" fill="none" stroke="#8fbf4d" stroke-width="7" stroke-linejoin="round"/>');
 const R=m=>rows[m-1];
@@ -73,9 +78,13 @@ const R=m=>rows[m-1];
 function dot(m,v,c){ el('<circle cx="'+x(m)+'" cy="'+y(v)+'" r="10" fill="'+c+'" stroke="#fff" stroke-width="4"/>'); }
 function box(bx,by,w,lines,dark){ el('<rect x="'+bx+'" y="'+by+'" width="'+w+'" height="'+(26+lines.length*34)+'" rx="14" fill="'+(dark?'#16302a':'#fff')+'" stroke="'+(dark?'#16302a':'#cfd8c8')+'" stroke-width="2"/>'); lines.forEach((t,i)=>el('<text x="'+(bx+20)+'" y="'+(by+44+i*34)+'" font-size="'+(i?21:26)+'" font-weight="'+(i?500:800)+'" fill="'+(dark?(i?'#c9d8c4':'#d6ee9e'):(i?'#5d6c61':'#16302a'))+'">'+t+'</text>')); }
 dot(12,R(12).rev,'#8fbf4d');
-el('<line x1="'+x(12)+'" y1="'+(y(R(12).rev)-12)+'" x2="'+x(12)+'" y2="'+(y(3.6e6)+94)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>'); box(x(12)-150, y(3.6e6), 300, ['12. ay: ~780 işletme','₺526 bin / ay gelir']);
+el('<line x1="'+x(12)+'" y1="'+(y(R(12).rev)-12)+'" x2="'+x(12)+'" y2="'+(y(3.6e6)+94)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>'); box(x(12)-150, y(3.6e6), 300, ['12. ay: 780 işletme','₺526 bin / ay gelir']);
 dot(36,R(36).rev,'#8fbf4d');
-box(x(36)-560, y(6.2e6), 340, ['36. ay: gelir ≈ gider','~5.400 işletme · açık %1'], true); el('<line x1="'+(x(36)-220)+'" y1="'+(y(6.2e6)+48)+'" x2="'+(x(36)-16)+'" y2="'+(y(R(36).rev))+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>');
+dot(mx,vx,'#16302a');
+box(x(mx)-360, y(5.4e6), 300, ['25. ay: başabaş','gelir gideri geçer'], true);
+el('<line x1="'+(x(mx)-60)+'" y1="'+(y(5.4e6)+94)+'" x2="'+(x(mx)-8)+'" y2="'+(y(vx)-10)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>');
+box(x(36)-300, y(2.9e6), 300, ['36. ay: 5.400 işletme','aylık ₺858 bin kâr']);
+el('<line x1="'+(x(36)-40)+'" y1="'+y(2.9e6)+'" x2="'+(x(36)-6)+'" y2="'+(y(R(36).cost)+14)+'" stroke="#16302a" stroke-width="2" stroke-dasharray="5 5"/>');
 g.innerHTML=h;
 </script>
 </body>
