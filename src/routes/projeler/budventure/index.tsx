@@ -1,5 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectPage, projectHead, type ProjectTheme } from "@/components/projeler/ProjectPage";
+import { GUIDES, seoExtras } from "./guides/-Guide";
+
+const CITY_LINKS: [string, string][] = [["İstanbul", "istanbul"], ["Ankara", "ankara"], ["İzmir", "izmir"], ["Eskişehir", "eskisehir"], ["Antalya", "antalya"]];
+
+function MoreLinks() {
+  const pill = "rounded-full border px-4 py-2 text-sm font-semibold";
+  return (
+    <section lang="en" className="px-5 pb-16 sm:px-8" style={{ background: theme.bg, color: theme.fg }} aria-label="Free guides">
+      <div className="mx-auto max-w-6xl border-t pt-10" style={{ borderColor: theme.border }}>
+        <h2 className="text-2xl font-extrabold" style={{ fontFamily: theme.display }}>Free guides for students coming to Türkiye</h2>
+        <p className="mt-2 text-sm" style={{ color: theme.muted }}>City costs</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {CITY_LINKS.map(([n, s]) => <a key={s} href={`/projeler/budventure/cities/${s}`} className={pill} style={{ borderColor: theme.border, background: theme.surface }}>{n}</a>)}
+        </div>
+        <p className="mt-5 text-sm" style={{ color: theme.muted }}>Arrival and money</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {GUIDES.map(([s, label]) => <a key={s} href={`/projeler/budventure/guides/${s}`} className={pill} style={{ borderColor: theme.border, background: theme.surface }}>{label}</a>)}
+        </div>
+        <p className="mt-6 text-sm" style={{ color: theme.muted }}>
+          Organisations: <a href="/projeler/budventure/partners" className="font-semibold underline">Budventure for partners (TR/EN)</a>
+        </p>
+      </div>
+    </section>
+  );
+}
 
 const TITLE = "Budventure | Budget your exchange semester in Türkiye";
 const DESC = "Budventure helps Erasmus and exchange students coming to Türkiye plan their budget automatically and manage their money well. A QualiFi Lab project.";
@@ -19,8 +44,12 @@ const theme: ProjectTheme = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/")({
-  head: () => ({ ...projectHead(TITLE, DESC), links: [{ rel: "icon", href: "/projeler/budventure/logo.png", type: "image/png" }] }),
+  head: () => {
+    const base = projectHead(TITLE, DESC), extra = seoExtras("/projeler/budventure");
+    return { meta: [...base.meta, ...extra.meta], links: extra.links };
+  },
   component: () => (
+    <>
     <ProjectPage
       theme={theme}
       content={{
@@ -69,5 +98,7 @@ export const Route = createFileRoute("/projeler/budventure/")({
         cta: { title: "Coming to Türkiye, or welcoming students?", text: "Students, international offices and local partners: write to us and help shape the first version.", label: "Get in touch", href: MAIL },
       }}
     />
+    <MoreLinks />
+    </>
   ),
 });

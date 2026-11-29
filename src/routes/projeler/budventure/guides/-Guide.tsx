@@ -21,8 +21,26 @@ export const GUIDES: [string, string][] = [
   ["transport", "Transport cards and fares"],
 ];
 
-export function guideHead(title: string, description: string) {
-  return { ...projectHead(`${title} | Budventure`, description), links: [{ rel: "icon", href: "/projeler/budventure/logo.png", type: "image/png" }] };
+
+const ORIGIN = "https://qualifilab.com";
+/** Canonical URL, Open Graph URL/image and the icon for a Budventure page. */
+export function seoExtras(path: string) {
+  return {
+    meta: [
+      { property: "og:url", content: ORIGIN + path },
+      { property: "og:image", content: ORIGIN + "/projeler/budventure/logo.png" },
+      { property: "og:site_name", content: "Budventure · QualiFi Lab" },
+    ],
+    links: [
+      { rel: "canonical", href: ORIGIN + path },
+      { rel: "icon", href: "/projeler/budventure/logo.png", type: "image/png" },
+    ],
+  };
+}
+
+export function guideHead(slug: string, title: string, description: string) {
+  const base = projectHead(`${title} | Budventure`, description), extra = seoExtras(`/projeler/budventure/guides/${slug}`);
+  return { meta: [...base.meta, ...extra.meta], links: extra.links };
 }
 
 const ink = "#1c1d2d", green = "#3a8456", muted = "#4d4e63", border = "#ece4cc", sun = "#fff4d1";

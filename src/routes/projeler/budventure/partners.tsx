@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { projectHead } from "@/components/projeler/ProjectPage";
+import { seoExtras } from "./guides/-Guide";
 
 const MAIL = "mailto:talha.guler@ozu.edu.tr?subject=Budventure%20partners";
 const ink = "#1c1d2d", green = "#3a8456", muted = "#4d4e63", border = "#ece4cc", sun = "#fff4d1";
@@ -78,10 +79,11 @@ const EN: Copy = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/partners")({
-  head: () => ({
-    ...projectHead("Budventure for partners | Kurumlar için", "Reach Erasmus and exchange students arriving in Türkiye with context-aware, privacy-first offers. Türkiye'ye gelen değişim öğrencilerine gizlilik öncelikli tekliflerle ulaşın."),
-    links: [{ rel: "icon", href: "/projeler/budventure/logo.png", type: "image/png" }],
-  }),
+  head: () => {
+    const base = projectHead("Budventure for partners | Kurumlar için", "Reach Erasmus and exchange students arriving in Türkiye with context-aware, privacy-first offers. Türkiye'ye gelen değişim öğrencilerine gizlilik öncelikli tekliflerle ulaşın."),
+      extra = seoExtras("/projeler/budventure/partners");
+    return { meta: [...base.meta, ...extra.meta], links: extra.links };
+  },
   component: Partners,
 });
 

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { projectHead } from "@/components/projeler/ProjectPage";
+import { GUIDES, seoExtras } from "../guides/-Guide";
 
 /** Shared Budventure city cost guide. Files starting with "-" are not routes. Figures mirror the app (dist/model.js, assets/SOURCES.md). */
 export const RATE = 55.61; // TCMB indicative EUR selling rate, 27 Nov 2026
@@ -37,10 +38,11 @@ export const PHONE: CityRow = { item: "Phone (prepaid package)", amount: 800, no
 export const PERSONAL = (amount: number): CityRow => ({ item: "Personal (toiletries, laundry, small things)", amount, note: "No reliable single source.", estimate: true });
 export const FUN = (amount: number, note = "No reliable single source. Depends most on lifestyle."): CityRow => ({ item: "Going out and activities", amount, note, estimate: true });
 
-export function cityHead(name: string) {
+export function cityHead(name: string, slug: string) {
   const title = `Cost of living in ${name} for exchange students (2026) | Budventure`;
   const desc = `Monthly student costs in ${name} in Turkish lira and euros: dorm or shared flat, food, transport, phone and fun, plus arrival costs like the residence permit card, health insurance and IMEI registration. With sources.`;
-  return { ...projectHead(title, desc), links: [{ rel: "icon", href: "/projeler/budventure/logo.png", type: "image/png" }] };
+  const base = projectHead(title, desc), extra = seoExtras(`/projeler/budventure/cities/${slug}`);
+  return { meta: [...base.meta, ...extra.meta], links: extra.links };
 }
 
 const tl = (n: number) => "₺" + Math.round(n).toLocaleString("en-US");
@@ -152,7 +154,16 @@ export function CityGuide({ city: c }: { city: CityGuideData }) {
           </a>
         </section>
 
-        <nav className="mt-12" aria-label="Other city guides">
+        <nav className="mt-12" aria-label="Practical guides">
+          <h2 className="text-xl font-extrabold" style={display}>Practical guides</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {GUIDES.map(([slug, label]) => (
+              <a key={slug} href={`/projeler/budventure/guides/${slug}`} className="rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: border, background: sun }}>{label}</a>
+            ))}
+          </div>
+        </nav>
+
+        <nav className="mt-10" aria-label="Other city guides">
           <h2 className="text-xl font-extrabold" style={display}>Other city guides</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {CITIES.filter(([n]) => n !== c.name).map(([n, slug]) => (

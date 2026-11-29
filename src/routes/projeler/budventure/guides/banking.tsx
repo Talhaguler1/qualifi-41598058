@@ -44,6 +44,6 @@ const g: GuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/guides/banking")({
-  head: () => guideHead("Bank account and money in Türkiye for exchange students (2026)", "Tax number, documents for a Turkish bank account, and what to compare when you turn euros into lira. A practical guide for exchange students, not financial advice."),
+  head: () => guideHead("banking", "Bank account and money in Türkiye for exchange students (2026)", "Tax number, documents for a Turkish bank account, and what to compare when you turn euros into lira. A practical guide for exchange students, not financial advice."),
   component: () => <Guide g={g} />,
 });

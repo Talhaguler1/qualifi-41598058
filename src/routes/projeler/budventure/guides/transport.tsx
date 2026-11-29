@@ -72,6 +72,6 @@ const g: GuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/guides/transport")({
-  head: () => guideHead("Student transport cards and fares in Türkiye (2026)", "Student fares and monthly passes in İstanbul, Ankara, İzmir, Eskişehir and Antalya, and how exchange students get a student transport card."),
+  head: () => guideHead("transport", "Student transport cards and fares in Türkiye (2026)", "Student fares and monthly passes in İstanbul, Ankara, İzmir, Eskişehir and Antalya, and how exchange students get a student transport card."),
   component: () => <Guide g={g} />,
 });

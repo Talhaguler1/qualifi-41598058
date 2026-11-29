@@ -48,6 +48,6 @@ const g: GuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/guides/imei")({
-  head: () => guideHead("Bringing your phone to Türkiye: IMEI registration (2026)", "Phones from abroad work with a Turkish SIM for about 120 days. The 2026 IMEI registration fee, how to register, and how to decide. A guide for exchange students."),
+  head: () => guideHead("imei", "Bringing your phone to Türkiye: IMEI registration (2026)", "Phones from abroad work with a Turkish SIM for about 120 days. The 2026 IMEI registration fee, how to register, and how to decide. A guide for exchange students."),
   component: () => <Guide g={g} />,
 });

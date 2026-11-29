@@ -17,6 +17,6 @@ const city: CityGuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/cities/antalya")({
-  head: () => cityHead(city.name),
+  head: () => cityHead(city.name, "antalya"),
   component: () => <CityGuide city={city} />,
 });

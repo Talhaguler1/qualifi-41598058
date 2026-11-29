@@ -17,6 +17,6 @@ const city: CityGuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/cities/izmir")({
-  head: () => cityHead(city.name),
+  head: () => cityHead(city.name, "izmir"),
   component: () => <CityGuide city={city} />,
 });

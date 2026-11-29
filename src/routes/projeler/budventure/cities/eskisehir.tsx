@@ -20,6 +20,6 @@ const city: CityGuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/cities/eskisehir")({
-  head: () => cityHead(city.name),
+  head: () => cityHead(city.name, "eskisehir"),
   component: () => <CityGuide city={city} />,
 });

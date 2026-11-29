@@ -47,6 +47,6 @@ const g: GuideData = {
 };
 
 export const Route = createFileRoute("/projeler/budventure/guides/residence-permit")({
-  head: () => guideHead("Student residence permit in Türkiye (2026)", "How exchange students get a residence permit in Türkiye: deadlines, documents, the ₺964 card fee, the student fee exemption and health insurance."),
+  head: () => guideHead("residence-permit", "Student residence permit in Türkiye (2026)", "How exchange students get a residence permit in Türkiye: deadlines, documents, the ₺964 card fee, the student fee exemption and health insurance."),
   component: () => <Guide g={g} />,
 });
