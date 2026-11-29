@@ -49,6 +49,7 @@ import { Route as ApiWorkspaceExtractRouteImport } from './routes/api/workspace/
 import { Route as ProjelerAkisIndexRouteImport } from './routes/projeler/akis/index'
 import { Route as ProjelerAkisSitemapDotxmlRouteImport } from './routes/projeler/akis/sitemap[.]xml'
 import { Route as ProjelerBudventureIndexRouteImport } from './routes/projeler/budventure/index'
+import { Route as ProjelerBudventurePartnersRouteImport } from './routes/projeler/budventure/partners'
 import { Route as ProjelerBudventureSitemapDotxmlRouteImport } from './routes/projeler/budventure/sitemap[.]xml'
 import { Route as ProjelerNefesIndexRouteImport } from './routes/projeler/nefes/index'
 import { Route as ProjelerNefesSitemapDotxmlRouteImport } from './routes/projeler/nefes/sitemap[.]xml'
@@ -269,6 +270,12 @@ const ProjelerBudventureIndexRoute = ProjelerBudventureIndexRouteImport.update({
   path: '/projeler/budventure/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjelerBudventurePartnersRoute =
+  ProjelerBudventurePartnersRouteImport.update({
+    id: '/projeler/budventure/partners',
+    path: '/projeler/budventure/partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjelerBudventureSitemapDotxmlRoute =
   ProjelerBudventureSitemapDotxmlRouteImport.update({
     id: '/projeler/budventure/sitemap.xml',
@@ -412,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
@@ -472,6 +480,7 @@ export interface FileRoutesByTo {
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
@@ -533,6 +542,7 @@ export interface FileRoutesById {
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
@@ -595,6 +605,7 @@ export interface FileRouteTypes {
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
@@ -655,6 +666,7 @@ export interface FileRouteTypes {
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
@@ -715,6 +727,7 @@ export interface FileRouteTypes {
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
@@ -776,6 +789,7 @@ export interface RootRouteChildren {
   ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
   ApiWorkspaceExtractRoute: typeof ApiWorkspaceExtractRoute
   ProjelerAkisSitemapDotxmlRoute: typeof ProjelerAkisSitemapDotxmlRoute
+  ProjelerBudventurePartnersRoute: typeof ProjelerBudventurePartnersRoute
   ProjelerBudventureSitemapDotxmlRoute: typeof ProjelerBudventureSitemapDotxmlRoute
   ProjelerNefesSitemapDotxmlRoute: typeof ProjelerNefesSitemapDotxmlRoute
   ProjelerSpotraSitemapDotxmlRoute: typeof ProjelerSpotraSitemapDotxmlRoute
@@ -1079,6 +1093,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerBudventureIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/budventure/partners': {
+      id: '/projeler/budventure/partners'
+      path: '/projeler/budventure/partners'
+      fullPath: '/projeler/budventure/partners'
+      preLoaderRoute: typeof ProjelerBudventurePartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projeler/budventure/sitemap.xml': {
       id: '/projeler/budventure/sitemap.xml'
       path: '/projeler/budventure/sitemap.xml'
@@ -1259,6 +1280,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
   ApiWorkspaceExtractRoute: ApiWorkspaceExtractRoute,
   ProjelerAkisSitemapDotxmlRoute: ProjelerAkisSitemapDotxmlRoute,
+  ProjelerBudventurePartnersRoute: ProjelerBudventurePartnersRoute,
   ProjelerBudventureSitemapDotxmlRoute: ProjelerBudventureSitemapDotxmlRoute,
   ProjelerNefesSitemapDotxmlRoute: ProjelerNefesSitemapDotxmlRoute,
   ProjelerSpotraSitemapDotxmlRoute: ProjelerSpotraSitemapDotxmlRoute,

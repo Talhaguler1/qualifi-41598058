@@ -33,7 +33,7 @@ export const LAB_PROJECTS: LabProject[] = [
     tagline: "Türkiye'ye gelen Erasmus ve değişim öğrencileri için otomatik bütçe ve para yönetimi.",
     stage: "Aşama 0: MVP Türkiye'ye uyarlanıyor",
     lang: "en",
-    paths: ["", "/cities/istanbul", "/cities/ankara", "/cities/izmir", "/cities/eskisehir", "/cities/antalya", "/guides/imei", "/guides/residence-permit", "/guides/banking", "/guides/transport"],
+    paths: ["", "/cities/istanbul", "/cities/ankara", "/cities/izmir", "/cities/eskisehir", "/cities/antalya", "/guides/imei", "/guides/residence-permit", "/guides/banking", "/guides/transport", "/partners"],
     colors: { bg: "#1c1d2d", fg: "#ffffff", accent: "#ffcc4d" },
   },
   {
