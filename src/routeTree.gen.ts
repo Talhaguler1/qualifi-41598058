@@ -63,6 +63,10 @@ import { Route as ProjelerBudventureCitiesAntalyaRouteImport } from './routes/pr
 import { Route as ProjelerBudventureCitiesEskisehirRouteImport } from './routes/projeler/budventure/cities/eskisehir'
 import { Route as ProjelerBudventureCitiesIstanbulRouteImport } from './routes/projeler/budventure/cities/istanbul'
 import { Route as ProjelerBudventureCitiesIzmirRouteImport } from './routes/projeler/budventure/cities/izmir'
+import { Route as ProjelerBudventureGuidesBankingRouteImport } from './routes/projeler/budventure/guides/banking'
+import { Route as ProjelerBudventureGuidesImeiRouteImport } from './routes/projeler/budventure/guides/imei'
+import { Route as ProjelerBudventureGuidesResidencePermitRouteImport } from './routes/projeler/budventure/guides/residence-permit'
+import { Route as ProjelerBudventureGuidesTransportRouteImport } from './routes/projeler/budventure/guides/transport'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -344,6 +348,30 @@ const ProjelerBudventureCitiesIzmirRoute =
     path: '/projeler/budventure/cities/izmir',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjelerBudventureGuidesBankingRoute =
+  ProjelerBudventureGuidesBankingRouteImport.update({
+    id: '/projeler/budventure/guides/banking',
+    path: '/projeler/budventure/guides/banking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureGuidesImeiRoute =
+  ProjelerBudventureGuidesImeiRouteImport.update({
+    id: '/projeler/budventure/guides/imei',
+    path: '/projeler/budventure/guides/imei',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureGuidesResidencePermitRoute =
+  ProjelerBudventureGuidesResidencePermitRouteImport.update({
+    id: '/projeler/budventure/guides/residence-permit',
+    path: '/projeler/budventure/guides/residence-permit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureGuidesTransportRoute =
+  ProjelerBudventureGuidesTransportRouteImport.update({
+    id: '/projeler/budventure/guides/transport',
+    path: '/projeler/budventure/guides/transport',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -400,6 +428,10 @@ export interface FileRoutesByFullPath {
   '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
   '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
+  '/projeler/budventure/guides/banking': typeof ProjelerBudventureGuidesBankingRoute
+  '/projeler/budventure/guides/imei': typeof ProjelerBudventureGuidesImeiRoute
+  '/projeler/budventure/guides/residence-permit': typeof ProjelerBudventureGuidesResidencePermitRoute
+  '/projeler/budventure/guides/transport': typeof ProjelerBudventureGuidesTransportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -456,6 +488,10 @@ export interface FileRoutesByTo {
   '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
   '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
+  '/projeler/budventure/guides/banking': typeof ProjelerBudventureGuidesBankingRoute
+  '/projeler/budventure/guides/imei': typeof ProjelerBudventureGuidesImeiRoute
+  '/projeler/budventure/guides/residence-permit': typeof ProjelerBudventureGuidesResidencePermitRoute
+  '/projeler/budventure/guides/transport': typeof ProjelerBudventureGuidesTransportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -513,6 +549,10 @@ export interface FileRoutesById {
   '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
   '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
+  '/projeler/budventure/guides/banking': typeof ProjelerBudventureGuidesBankingRoute
+  '/projeler/budventure/guides/imei': typeof ProjelerBudventureGuidesImeiRoute
+  '/projeler/budventure/guides/residence-permit': typeof ProjelerBudventureGuidesResidencePermitRoute
+  '/projeler/budventure/guides/transport': typeof ProjelerBudventureGuidesTransportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -571,6 +611,10 @@ export interface FileRouteTypes {
     | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
     | '/projeler/budventure/cities/izmir'
+    | '/projeler/budventure/guides/banking'
+    | '/projeler/budventure/guides/imei'
+    | '/projeler/budventure/guides/residence-permit'
+    | '/projeler/budventure/guides/transport'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -627,6 +671,10 @@ export interface FileRouteTypes {
     | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
     | '/projeler/budventure/cities/izmir'
+    | '/projeler/budventure/guides/banking'
+    | '/projeler/budventure/guides/imei'
+    | '/projeler/budventure/guides/residence-permit'
+    | '/projeler/budventure/guides/transport'
   id:
     | '__root__'
     | '/'
@@ -683,6 +731,10 @@ export interface FileRouteTypes {
     | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
     | '/projeler/budventure/cities/izmir'
+    | '/projeler/budventure/guides/banking'
+    | '/projeler/budventure/guides/imei'
+    | '/projeler/budventure/guides/residence-permit'
+    | '/projeler/budventure/guides/transport'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -739,6 +791,10 @@ export interface RootRouteChildren {
   ProjelerBudventureCitiesEskisehirRoute: typeof ProjelerBudventureCitiesEskisehirRoute
   ProjelerBudventureCitiesIstanbulRoute: typeof ProjelerBudventureCitiesIstanbulRoute
   ProjelerBudventureCitiesIzmirRoute: typeof ProjelerBudventureCitiesIzmirRoute
+  ProjelerBudventureGuidesBankingRoute: typeof ProjelerBudventureGuidesBankingRoute
+  ProjelerBudventureGuidesImeiRoute: typeof ProjelerBudventureGuidesImeiRoute
+  ProjelerBudventureGuidesResidencePermitRoute: typeof ProjelerBudventureGuidesResidencePermitRoute
+  ProjelerBudventureGuidesTransportRoute: typeof ProjelerBudventureGuidesTransportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1121,6 +1177,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerBudventureCitiesIzmirRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/budventure/guides/banking': {
+      id: '/projeler/budventure/guides/banking'
+      path: '/projeler/budventure/guides/banking'
+      fullPath: '/projeler/budventure/guides/banking'
+      preLoaderRoute: typeof ProjelerBudventureGuidesBankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/guides/imei': {
+      id: '/projeler/budventure/guides/imei'
+      path: '/projeler/budventure/guides/imei'
+      fullPath: '/projeler/budventure/guides/imei'
+      preLoaderRoute: typeof ProjelerBudventureGuidesImeiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/guides/residence-permit': {
+      id: '/projeler/budventure/guides/residence-permit'
+      path: '/projeler/budventure/guides/residence-permit'
+      fullPath: '/projeler/budventure/guides/residence-permit'
+      preLoaderRoute: typeof ProjelerBudventureGuidesResidencePermitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/guides/transport': {
+      id: '/projeler/budventure/guides/transport'
+      path: '/projeler/budventure/guides/transport'
+      fullPath: '/projeler/budventure/guides/transport'
+      preLoaderRoute: typeof ProjelerBudventureGuidesTransportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1191,6 +1275,12 @@ const rootRouteChildren: RootRouteChildren = {
     ProjelerBudventureCitiesEskisehirRoute,
   ProjelerBudventureCitiesIstanbulRoute: ProjelerBudventureCitiesIstanbulRoute,
   ProjelerBudventureCitiesIzmirRoute: ProjelerBudventureCitiesIzmirRoute,
+  ProjelerBudventureGuidesBankingRoute: ProjelerBudventureGuidesBankingRoute,
+  ProjelerBudventureGuidesImeiRoute: ProjelerBudventureGuidesImeiRoute,
+  ProjelerBudventureGuidesResidencePermitRoute:
+    ProjelerBudventureGuidesResidencePermitRoute,
+  ProjelerBudventureGuidesTransportRoute:
+    ProjelerBudventureGuidesTransportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
