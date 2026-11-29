@@ -1,11 +1,11 @@
 // Tarayıcı girişi: yönlendirme, olaylar, harita, QR, fotoğraf küçültme.
-import { olusturStore } from "./store.js?v=79f8ac0";
-import { rotaCoz } from "./router.js?v=79f8ac0";
-import * as V from "./views.js?v=79f8ac0";
-import { MEKANLAR, YUZEYLER, PAKETLER, HARITA_MERKEZI, YUZEY_TURLERI, MEKAN_TURLERI, yuzeyDetay } from "./data.js?v=79f8ac0";
-import { fiyatOner } from "./pricing.js?v=79f8ac0";
-import { talepOlustur, durumDegistir, kanitEkle, kanitKarar, koduBul, taramaKaydet, taramaOzeti, ornekTaramalar } from "./kampanya.js?v=79f8ac0";
-import { izGecerli, sunumAdimi, adimHazirla, adimRotasi } from "./sunum.js?v=79f8ac0";
+import { olusturStore } from "./store.js?v=145e2b1";
+import { rotaCoz } from "./router.js?v=145e2b1";
+import * as V from "./views.js?v=145e2b1";
+import { MEKANLAR, YUZEYLER, PAKETLER, HARITA_MERKEZI, YUZEY_TURLERI, MEKAN_TURLERI, yuzeyDetay } from "./data.js?v=145e2b1";
+import { fiyatOner } from "./pricing.js?v=145e2b1";
+import { talepOlustur, durumDegistir, kanitEkle, kanitKarar, koduBul, taramaKaydet, taramaOzeti, ornekTaramalar } from "./kampanya.js?v=145e2b1";
+import { izGecerli, sunumAdimi, adimHazirla, adimRotasi } from "./sunum.js?v=145e2b1";
 
 const store = olusturStore();
 const kok = document.getElementById("icerik");

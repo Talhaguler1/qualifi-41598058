@@ -1,6 +1,6 @@
 // Kampanya, yerleşim kodu, kanıt ve tarama mantığı. Saf fonksiyonlar; durum nesnesi üzerinde çalışır.
-import { YASAK_KATEGORILER, yuzeyDetay } from "./data.js?v=79f8ac0";
-import { kampanyaTutari } from "./pricing.js?v=79f8ac0";
+import { YASAK_KATEGORILER, yuzeyDetay } from "./data.js?v=145e2b1";
+import { kampanyaTutari } from "./pricing.js?v=145e2b1";
 
 export const DURUMLAR = {
   talep: "Talep alındı",

@@ -1,7 +1,7 @@
 // Sunum modu: görüşmede demoyu adım adım göstermek için rehber.
 // Saf fonksiyonlar: DOM kullanmaz. app.js paneli çizer ve adımlara gider.
-import { PAKETLER } from "./data.js?v=79f8ac0";
-import { talepOlustur, ornekTaramalar } from "./kampanya.js?v=79f8ac0";
+import { PAKETLER } from "./data.js?v=145e2b1";
+import { talepOlustur, ornekTaramalar } from "./kampanya.js?v=145e2b1";
 
 const ORNEK_PAKET = "P-SINAV";
 

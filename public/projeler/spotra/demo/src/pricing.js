@@ -81,7 +81,7 @@ export function tl(x) {
 // null = fiyat bulunamadı, teklif alınacak.
 export const BASKI = {
   birim: { tuvalet: 68, ayna: 8.75, masa: 8.75, tezgah: 8.75, asansor: 8.75, soyunma: 8.75, altlik: null },
-  masaStandiGovde: 75, // pleksi A5 föylük, bir kez alınır
+  masaStandiGovde: 90, // pleksi A5 föylük, 10+ adet, bir kez alınır (2026-11-30 teyit)
   marj: 1.4, // ROADMAP %30–50 marjın ortası, VARSAYIM
 };
 
