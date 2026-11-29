@@ -58,6 +58,8 @@ function normalize(raw){
  s.reviews=(Array.isArray(s.reviews)?s.reviews:[]).filter(Boolean).map((r,i)=>({...r,id:r.id||'legacy-review-'+i,...(legacy&&Number.isFinite(r.amount)?{amount:r.amount*RATE_DEFAULT.rate,originalEUR:r.amount}:{})}));
  // Days the student confirmed spending nothing; they count as logged days.
  s.checkins=[...new Set((Array.isArray(s.checkins)?s.checkins:[]).filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(day(d))))].sort().slice(-400);
+ // Ticked items of the first-30-days arrival checklist.
+ const ck={};if(s.checklist&&typeof s.checklist==='object')for(const it of CHECKLIST)if(s.checklist[it.id]===true)ck[it.id]=true;s.checklist=ck;
  if(legacy)s.migratedFromEUR=true;
  return s}
 function monthlyRows(s,profile=s.profile,housing=s.housing){
@@ -103,5 +105,25 @@ function calculate(s,now=today()){
 function todayBudget(s,now=today()){const flex=e=>e.date===now&&!FIXED.includes(e.category)&&e.category!=='Setup',start=calculate({...s,expenses:s.expenses.filter(e=>!flex(e))},now).daily,spent=s.expenses.filter(flex).reduce((a,e)=>a+e.amount,0);return {start,spent,left:start-spent}}
 // Consecutive logged days (an expense or a no-spend check-in). Today does not break the streak until it is over.
 function streak(s,now=today()){const logged=new Set([...s.expenses.map(e=>e.date),...(s.checkins||[])]),nowD=day(now);let d=logged.has(now)?nowD:nowD-1,count=0;while(logged.has(fromDay(d))){count++;d--}return {count,today:logged.has(now)}}
-const api={todayBudget,streak,fromDay,cities,housingTypes,lifestyles,setupItems,FIXED,PRICE_BASE,RATE_DEFAULT,ASSUMPTIONS,today,day,endDate,defaults,normalize,calculate};root.Budget=api;if(typeof module!=='undefined')module.exports=api;
+// First 30 days after arrival (plus the IMEI deadline). Due dates are days after the start date.
+// Deadlines vary by university and city: the app shows them as guidance, not as legal dates.
+const CHECKLIST=[
+ {id:'register',title:'Register at your host university',detail:'Get your student certificate (öğrenci belgesi). You need it for the residence permit, transit card and bank.',due:3,cost:null,guide:null},
+ {id:'sim',title:'Get a local SIM',detail:'Bring your passport. A Turkish number is needed for bank SMS codes and e-Devlet.',due:3,setup:'sim',guide:'imei'},
+ {id:'tax',title:'Get a tax number',detail:'Free, with your passport, at a tax office or online. Many banks and offices ask for it.',due:7,cost:0,guide:'banking'},
+ {id:'residence',title:'Apply for your residence permit',detail:'Online on e-ikamet, then documents and card fee. Many universities set a shorter deadline: check yours.',due:30,setup:'residence',guide:'residence-permit'},
+ {id:'insurance',title:'Sort out health insurance',detail:'Required for the residence permit: GSS for foreign students or private insurance accepted by your university.',due:30,setup:'insurance',guide:'residence-permit'},
+ {id:'transit',title:'Apply for a student transit card',detail:'Usually needs your student certificate. Until then you pay full fares.',due:14,setup:'transit',guide:'transport'},
+ {id:'bank',title:'Open a bank account (optional)',detail:'Compare exchange rates and card fees first. Requirements differ by bank and branch.',due:21,cost:0,guide:'banking'},
+ {id:'imei',title:'Register your phone from abroad (IMEI)',detail:'Only if you bring a phone and stay longer than about 120 days.',due:120,setup:'imei',guide:'imei'}
+];
+function arrivalChecklist(s,now=today()){
+ const c=calculate(s,now),startD=day(s.start),nowD=day(now);
+ return CHECKLIST.map(it=>{
+  const set=it.setup?c.setup.find(x=>x.id===it.setup):null;
+  if(set&&!set.included)return null;
+  const dueDate=fromDay(startD+it.due),done=!!(s.checklist&&s.checklist[it.id])||(set?set.remainingTRY<=0&&set.paid>0:false),daysLeft=startD+it.due-nowD;
+  return {...it,dueDate,done,daysLeft,overdue:!done&&daysLeft<0,cost:set?set.cost:it.cost??null,status:done?'done':daysLeft<0?'overdue':daysLeft<=3?'soon':'upcoming'};
+ }).filter(Boolean)}
+const api={todayBudget,streak,fromDay,arrivalChecklist,CHECKLIST,cities,housingTypes,lifestyles,setupItems,FIXED,PRICE_BASE,RATE_DEFAULT,ASSUMPTIONS,today,day,endDate,defaults,normalize,calculate};root.Budget=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

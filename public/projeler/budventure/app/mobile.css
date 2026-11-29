@@ -269,3 +269,16 @@ b{font-weight:800}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .changelater{margin-top:14px}
 .money+.chips{margin:4px 0 8px;justify-content:center}
+/* First-30-days checklist */
+.checklist .bar{margin:2px 0 10px}
+.cklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ck{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:10px}
+.ck:first-child{border-top:0;padding-top:0}
+.ck .check{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #d9d1c3;background:#fff;color:#fff;font-weight:900;display:grid;place-items:center}
+.ck.done .check{background:var(--green-btn);border-color:var(--green-btn)}
+.ck.done .qbody b{text-decoration:line-through;color:var(--muted)}
+.ck.overdue small{color:var(--bad);font-weight:800}
+.ck.soon small{color:#8a5a00;font-weight:800}
+.ck p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.ck .guide{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;color:var(--purple)}
+.questcard .next{display:block;margin:-4px 0 8px;letter-spacing:0;font-weight:700;color:var(--ink)}
