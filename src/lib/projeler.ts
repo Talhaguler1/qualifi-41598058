@@ -46,6 +46,16 @@ export const LAB_PROJECTS: LabProject[] = [
     paths: [""],
     colors: { bg: "#0B1B2B", fg: "#E8EEF4", accent: "#2EE59D" },
   },
+  {
+    slug: "nefes",
+    name: "Nefes",
+    kind: "Hackathon · Çevrimdışı yapay zekâ",
+    tagline: "İnternetsiz çalışan bir modelle kavşaktaki duruş-kalkıştan anlık emisyon tahmini. Görüntü cihazdan çıkmaz.",
+    stage: "Hackathon başvurusu: fikir aşaması",
+    lang: "tr",
+    paths: [""],
+    colors: { bg: "#073B4C", fg: "#E6F4FF", accent: "#06D6A0" },
+  },
 ];
 
 export function labProject(slug: string): LabProject {

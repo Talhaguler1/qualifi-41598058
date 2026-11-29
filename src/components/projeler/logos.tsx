@@ -26,6 +26,20 @@ export function AkisLogo({ className = "h-10" }: { className?: string }) {
   );
 }
 
+export function NefesLogo({ className = "h-10" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 64" className={className} role="img" aria-label="Nefes">
+      {/* Two air currents with a small traffic-light dot between them: cleaner air at the intersection. */}
+      <path d="M6 24c12-10 24 10 36 0s16-6 18-2" fill="none" stroke="#06D6A0" strokeWidth="4" strokeLinecap="round" />
+      <path d="M6 42c12-10 24 10 36 0s16-6 18-2" fill="none" stroke="#073B4C" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+      <circle cx="30" cy="32" r="4.5" fill="#FF6B6B" />
+      <text x="72" y="44" fill="#073B4C" fontFamily="'Onest Variable', system-ui, sans-serif" fontWeight="700" fontSize="30" letterSpacing=".5">
+        nefes
+      </text>
+    </svg>
+  );
+}
+
 export function LabMark({ className = "h-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} role="img" aria-label="QualiFi Lab">

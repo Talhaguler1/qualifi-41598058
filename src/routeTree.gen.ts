@@ -50,6 +50,8 @@ import { Route as ProjelerAkisIndexRouteImport } from './routes/projeler/akis/in
 import { Route as ProjelerAkisSitemapDotxmlRouteImport } from './routes/projeler/akis/sitemap[.]xml'
 import { Route as ProjelerBudventureIndexRouteImport } from './routes/projeler/budventure/index'
 import { Route as ProjelerBudventureSitemapDotxmlRouteImport } from './routes/projeler/budventure/sitemap[.]xml'
+import { Route as ProjelerNefesIndexRouteImport } from './routes/projeler/nefes/index'
+import { Route as ProjelerNefesSitemapDotxmlRouteImport } from './routes/projeler/nefes/sitemap[.]xml'
 import { Route as ProjelerSpotraIndexRouteImport } from './routes/projeler/spotra/index'
 import { Route as ProjelerSpotraSitemapDotxmlRouteImport } from './routes/projeler/spotra/sitemap[.]xml'
 import { Route as ApiAdminLeadsExportRouteImport } from './routes/api/admin/leads/export'
@@ -269,6 +271,17 @@ const ProjelerBudventureSitemapDotxmlRoute =
     path: '/projeler/budventure/sitemap.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjelerNefesIndexRoute = ProjelerNefesIndexRouteImport.update({
+  id: '/projeler/nefes/',
+  path: '/projeler/nefes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjelerNefesSitemapDotxmlRoute =
+  ProjelerNefesSitemapDotxmlRouteImport.update({
+    id: '/projeler/nefes/sitemap.xml',
+    path: '/projeler/nefes/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjelerSpotraIndexRoute = ProjelerSpotraIndexRouteImport.update({
   id: '/projeler/spotra/',
   path: '/projeler/spotra/',
@@ -372,9 +385,11 @@ export interface FileRoutesByFullPath {
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -426,9 +441,11 @@ export interface FileRoutesByTo {
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis': typeof ProjelerAkisIndexRoute
   '/projeler/budventure': typeof ProjelerBudventureIndexRoute
+  '/projeler/nefes': typeof ProjelerNefesIndexRoute
   '/projeler/spotra': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -481,9 +498,11 @@ export interface FileRoutesById {
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -537,9 +556,11 @@ export interface FileRouteTypes {
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
+    | '/projeler/nefes/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
@@ -591,9 +612,11 @@ export interface FileRouteTypes {
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis'
     | '/projeler/budventure'
+    | '/projeler/nefes'
     | '/projeler/spotra'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
@@ -645,9 +668,11 @@ export interface FileRouteTypes {
     | '/api/workspace/extract'
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
+    | '/projeler/nefes/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
@@ -700,9 +725,11 @@ export interface RootRouteChildren {
   ApiWorkspaceExtractRoute: typeof ApiWorkspaceExtractRoute
   ProjelerAkisSitemapDotxmlRoute: typeof ProjelerAkisSitemapDotxmlRoute
   ProjelerBudventureSitemapDotxmlRoute: typeof ProjelerBudventureSitemapDotxmlRoute
+  ProjelerNefesSitemapDotxmlRoute: typeof ProjelerNefesSitemapDotxmlRoute
   ProjelerSpotraSitemapDotxmlRoute: typeof ProjelerSpotraSitemapDotxmlRoute
   ProjelerAkisIndexRoute: typeof ProjelerAkisIndexRoute
   ProjelerBudventureIndexRoute: typeof ProjelerBudventureIndexRoute
+  ProjelerNefesIndexRoute: typeof ProjelerNefesIndexRoute
   ProjelerSpotraIndexRoute: typeof ProjelerSpotraIndexRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1003,6 +1030,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerBudventureSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/nefes/': {
+      id: '/projeler/nefes/'
+      path: '/projeler/nefes'
+      fullPath: '/projeler/nefes/'
+      preLoaderRoute: typeof ProjelerNefesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/nefes/sitemap.xml': {
+      id: '/projeler/nefes/sitemap.xml'
+      path: '/projeler/nefes/sitemap.xml'
+      fullPath: '/projeler/nefes/sitemap.xml'
+      preLoaderRoute: typeof ProjelerNefesSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projeler/spotra/': {
       id: '/projeler/spotra/'
       path: '/projeler/spotra'
@@ -1135,9 +1176,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWorkspaceExtractRoute: ApiWorkspaceExtractRoute,
   ProjelerAkisSitemapDotxmlRoute: ProjelerAkisSitemapDotxmlRoute,
   ProjelerBudventureSitemapDotxmlRoute: ProjelerBudventureSitemapDotxmlRoute,
+  ProjelerNefesSitemapDotxmlRoute: ProjelerNefesSitemapDotxmlRoute,
   ProjelerSpotraSitemapDotxmlRoute: ProjelerSpotraSitemapDotxmlRoute,
   ProjelerAkisIndexRoute: ProjelerAkisIndexRoute,
   ProjelerBudventureIndexRoute: ProjelerBudventureIndexRoute,
+  ProjelerNefesIndexRoute: ProjelerNefesIndexRoute,
   ProjelerSpotraIndexRoute: ProjelerSpotraIndexRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
