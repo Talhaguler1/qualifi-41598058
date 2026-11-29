@@ -1,5 +1,5 @@
 /* Offline support: network first, cached copy when offline. Data never leaves the device. */
-const CACHE='budventure-app-v2';
+const CACHE='budventure-app-v3';
 const SHELL=['./','index.html','mobile.css','mobile.js','simit.js','model.js','manifest.webmanifest','assets/budventure-logo.png','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png'];
 // Cache each file on its own so one missing path (e.g. a host without directory index) does not block install.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});

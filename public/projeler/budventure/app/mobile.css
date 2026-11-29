@@ -258,3 +258,14 @@ b{font-weight:800}
 .quick::-webkit-scrollbar,.screen::-webkit-scrollbar,.obbody::-webkit-scrollbar{display:none}
 .oblogo{border-radius:14px}
 .pitch img,.oblogo{mix-blend-mode:multiply;border-radius:16px}
+/* Accessibility: AA contrast for white text on green, visible focus, screen-reader-only text */
+:root{--green-btn:#2f7a4a}
+.btn.primary,.tabbar .fab{background:var(--green-btn)}
+.btn.primary{box-shadow:0 4px 0 #1f5a35}
+.tabbar .fab{box-shadow:0 4px 0 #1f5a35,0 8px 20px #2f7a4a55}
+.reveal b,.obtitle em,.pitch h1 em,.good{color:var(--green-btn)}
+:focus-visible{outline:3px solid #6546b5;outline-offset:2px;border-radius:10px}
+.catwrap:focus-visible{outline-offset:4px;border-radius:50%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.changelater{margin-top:14px}
+.money+.chips{margin:4px 0 8px;justify-content:center}
