@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <meta name="description" content="Spotra demo: kampüs çevresindeki mekânların reklam yüzeyleri. Örnek veridir."/>
+  <meta name="theme-color" content="#FFD400"/>
+  <title>Spotra Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="./src/styles.css?v=ea084ed"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 4h44l12 12v44H4z' fill='%23111'/%3E%3Cpath d='M48 4v12h12z' fill='%23FF3B30'/%3E%3Ctext x='12' y='46' fill='%23FFD400' font-family='sans-serif' font-weight='800' font-size='36'%3ES%3C/text%3E%3C/svg%3E"/>
+</head>
+<body>
+  <div class="serit" role="note">DEMO · TÜM MEKÂNLAR VE SAYILAR ÖRNEKTİR · VERİ YALNIZCA BU TARAYICIDA</div>
+  <header class="ust">
+    <a href="#/" class="logo" aria-label="Spotra ana sayfa">
+      <svg viewBox="0 0 220 64" role="img" aria-label="Spotra">
+        <path d="M6 6h196l12 12v40H6z" fill="#111111"/>
+        <path d="M202 6v12h12z" fill="#FF3B30"/>
+        <text x="20" y="46" fill="#FFD400" font-family="'Schibsted Grotesk', system-ui, sans-serif" font-weight="800" font-size="36" letter-spacing="2">SPOTRA</text>
+      </svg>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#/" data-rota="katalog">Katalog</a>
+      <a href="#/paketler" data-rota="paketler">Paketler</a>
+      <a href="#/sepet" data-rota="sepet">Talep <span id="sepet-sayi" class="rozet" hidden>0</span></a>
+      <a href="#/kampanyalar" data-rota="kampanyalar">Kampanyalar</a>
+      <a href="#/hakkinda" data-rota="hakkinda">?</a>
+    </nav>
+  </header>
+  <main id="icerik" tabindex="-1"></main>
+  <div id="bildirim" role="status" aria-live="polite" hidden></div>
+  <footer class="alt">Spotra (çalışma adı) · QualiFi Lab · Aşama 0–1 demo · sürüm ea084ed</footer>
+  <noscript>Bu demo JavaScript gerektirir.</noscript>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script type="module" src="./src/app.js?v=ea084ed"></script>
+</body>
+</html>

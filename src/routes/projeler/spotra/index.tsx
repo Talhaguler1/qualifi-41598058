@@ -63,6 +63,11 @@ export const Route = createFileRoute("/projeler/spotra/")({
           { phase: "Aşama 2", title: "Pazar yeri", text: "Emanet ödeme, öğrenen fiyat motoru, paket oluşturucu." },
           { phase: "Aşama 3", title: "Ölçek", text: "Yeni semtler ve şehirler, self-servis reklamveren paneli." },
         ],
+        demo: {
+          label: "Demoyu aç (örnek veri)",
+          href: "/projeler/spotra/demo/index.html",
+          note: "Erken bir tıklanabilir demo. Tüm mekânlar ve sayılar örnektir, veriler yalnızca bu tarayıcıda kalır.",
+        },
         cta: { title: "İlk mekânları ve markaları arıyoruz", text: "Reklama açık bir alanın varsa ya da yerel reklamı denemek istiyorsan yaz. İlk kampanyaları birlikte kuruyoruz.", label: "Bize yaz", href: MAIL },
       }}
     />
