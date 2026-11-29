@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ProjectPage, projectHead, type ProjectTheme } from "@/components/projeler/ProjectPage";
 import { AkisLogo } from "@/components/projeler/logos";
 
-const TITLE = "Akış | Sürücü davranışını öğrenen trafik ikizi";
-const DESC = "Akış, gerçek sürücü davranışından öğrenen bir trafik simülasyonuyla yol değişikliklerinin emisyon ve süre etkisini önceden göstermeyi hedefleyen bir QualiFi Lab projesi.";
+const TITLE = "Akış | Davranış ve emisyon açısından doğru trafik dijital ikizi";
+const DESC = "Akış, gerçek sürücü davranışından öğrenen trafik dijital ikizleri üzerine bir QualiFi Lab araştırma projesi. İlk soru: Sürücü modeli seçimi, bir yol kararının emisyon sonucunu değiştirir mi?";
 const MAIL = "mailto:talha.guler@ozu.edu.tr?subject=Ak%C4%B1%C5%9F";
 
 const theme: ProjectTheme = {
@@ -27,42 +27,42 @@ export const Route = createFileRoute("/projeler/akis/")({
       content={{
         lang: "tr",
         logo: <AkisLogo className="h-9 sm:h-11" />,
-        kind: "Derin teknoloji · Sürdürülebilirlik",
-        stage: "Aşama 0: Araştırma",
-        title: "Yolu değiştirmeden önce sonucunu görün.",
-        lead: "Akış, trafikteki gerçek hızlanma ve fren davranışını yol geometrisiyle birlikte öğrenip şehrin davranışsal bir ikizini kurmayı hedefliyor. Belediyeler bir yol eklemenin, kaldırmanın ya da sinyal planını değiştirmenin emisyon, süre ve güvenlik etkisini önceden görebilecek.",
-        problemTitle: "Sorun",
+        kind: "Araştırma · Trafik dijital ikizi",
+        stage: "Aşama 0: Araştırma sorusu ve danışman",
+        title: "Şehrin trafiğini, sürücüsüyle birlikte modellemek.",
+        lead: "Akış, trafik dijital ikizleri üzerine bir araştırma projesi. Odak noktası, ikizin gerçek sürücü davranışını ve buna bağlı emisyonu ne kadar doğru yansıttığı. Önce araştırma sorularını yanıtlamayı, sonra sonuçları belediyelerin ve planlama ekiplerinin kullanabileceği bir araca dönüştürmeyi hedefliyoruz.",
+        problemTitle: "Neden önemli",
         problem: [
-          "Yol ve kavşak kararları yıllarca sürecek sonuçlar doğuruyor. Etkisi ise çoğu zaman uygulandıktan sonra görülüyor.",
-          "Mevcut simülasyonlarda sürücü davranışı genel modellerle ve elle ayarlanan parametrelerle temsil ediliyor. Yerel sürüş alışkanlıkları kaybolabiliyor.",
-          "Emisyon çoğunlukla ortalama hızdan hesaplanıyor. Oysa ani fren ve kalkışlar yakıt tüketimini ve emisyonu belirgin şekilde değiştiriyor.",
+          "Belediyeler yol, kavşak ve sinyal kararlarını giderek daha çok simülasyonla veriyor. Simülasyondaki sürücüler ise genellikle genel formüllerle temsil ediliyor.",
+          "Bu formüller ortalama hızı iyi tutturabiliyor, ama ani fren ve kalkışların dağılımını kaçırabiliyor. Emisyon ise tam olarak bu ivmelere duyarlı.",
+          "Dijital ikizlerin bir değişikliğin sonucunu ne kadar doğru tahmin ettiği, literatürde hâlâ az test edilmiş bir soru.",
         ],
-        stepsTitle: "Nasıl çalışacak",
+        stepsTitle: "Araştırma soruları",
         steps: [
-          { title: "Gözlem", text: "Kavşak ve koridorlardaki araç hareketleri cihaz üzerinde işlenir. Plaka ve yüz saklanmaz, yalnızca anonim yörüngeler çıkar." },
-          { title: "Öğrenme", text: "Yörüngelerden yerel sürücü davranışı öğrenilir ve her yol tipi için bir sürücü popülasyonu oluşturulur." },
-          { title: "Senaryo", text: "Harita üzerinde değişiklik yapılır. İkiz emisyon, seyahat süresi, duruş sayısı ve ani fren olaylarını karşılaştırır." },
+          { title: "Davranış kararı değiştirir mi?", text: "Gerçek yörüngelerden öğrenilmiş sürücüler, klasik modellerin yerine konduğunda iki senaryo arasındaki emisyon sıralaması değişiyor mu? İlk çalışılacak soru bu." },
+          { title: "Kaç sensör yeter?", text: "Seyrek sayım ve kamera verisinden, bir koridordaki bütün araçların hareketi ve emisyonu ne doğrulukla yeniden kurulabilir?" },
+          { title: "İkiz ne kadar güvenilir?", text: "Gerçekleşmiş bir müdahalenin öncesiyle kalibre edilen ikiz sonrasını doğru tahmin ediyor mu, belirsizliğini doğru gösteriyor mu?" },
         ],
-        sidesTitle: "Kimler için",
+        sidesTitle: "Kimlerle çalışmak istiyoruz",
         sides: [
-          { title: "Belediyeler", points: ["Ulaşım planlama ve sürdürülebilir hareketlilik birimleri", "Yatırım kararından önce senaryo karşılaştırması", "Emisyon hedefleri için ölçülebilir girdi"] },
-          { title: "Planlama ekipleri", points: ["Ulaşım danışmanlık firmaları", "Büyük yapı projelerinde trafik etki değerlendirmesi", "Araştırma ve üniversite ortaklıkları"] },
+          { title: "Akademi", points: ["Ulaştırma ve trafik mühendisliği araştırmacıları", "Mikro-simülasyon ve makine öğrenmesi üzerine çalışan laboratuvarlar", "Ortak bildiri ve proje başvuruları"] },
+          { title: "Şehirler ve planlama ekipleri", points: ["Belediyelerin ulaşım planlama birimleri", "Ulaşım danışmanlık firmaları", "Anonim ve izinli veri paylaşımıyla pilot çalışmalar"] },
         ],
-        differenceTitle: "Neyi farklı yapmayı hedefliyoruz",
+        differenceTitle: "Yaklaşımımız",
         difference: [
-          { title: "Öğrenilmiş sürücüler", text: "Davranış genel bir formülden değil, o şehrin gerçek verisinden öğrenilir." },
-          { title: "Saniyelik emisyon", text: "Emisyon ortalama hızdan değil, her aracın saniyelik hız ve ivmesinden hesaplanır." },
-          { title: "Canlı ikiz", text: "Model tek seferlik bir çalışma değil, yeni veriyle güncellenmeye devam eder." },
-          { title: "Gizlilik baştan", text: "Görüntü kaynağında işlenir. Merkeze yalnızca anonim hareket verisi gelir." },
+          { title: "Açık araçlar", text: "Çalışmalar açık kaynak SUMO simülatörü üzerinde yürütülüyor. Kod ve yöntem tekrarlanabilir olacak." },
+          { title: "Saniyelik emisyon", text: "Emisyon ortalama hızdan değil, her aracın saniyelik hız ve ivmesinden hesaplanıyor. Birden fazla emisyon modeli karşılaştırılıyor." },
+          { title: "Olumsuz sonuç da sonuçtur", text: "Hipotezler önceden yazılıyor. Klasik modeller yeterli çıkarsa bu da raporlanacak." },
+          { title: "Gizlilik baştan", text: "Saha verisi kaynağında işlenecek. Plaka ve yüz saklanmayacak, yalnızca anonim hareket verisi kullanılacak." },
         ],
         roadmapTitle: "Yol haritası",
         roadmap: [
-          { phase: "Aşama 0", title: "Araştırma ve kanıt", text: "Literatür, rakipler ve açık veriyle ilk karşılaştırma deneyi.", current: true },
-          { phase: "Aşama 1", title: "Yerel veri", text: "İzinli bir kavşakta gözlem, yerel kalibrasyon ve ilk senaryo demosu." },
-          { phase: "Aşama 2", title: "Pilot", text: "Bir ilçe belediyesiyle pilot çalışma ve senaryo paneli." },
-          { phase: "Aşama 3", title: "Ürün", text: "Koridor ve şehir ölçeği, yıllık ikiz lisansı." },
+          { phase: "Aşama 0", title: "Soru ve danışman", text: "İlk araştırma sorusunun netleşmesi, akademik danışman ve veri erişimi.", current: true },
+          { phase: "Aşama 1", title: "Kavram kanıtı", text: "Açık verilerle ilk deney ve bir bildiri." },
+          { phase: "Aşama 2", title: "Araştırma programı", text: "Diğer iki soru, proje desteği ve izinli saha verisi." },
+          { phase: "Aşama 3", title: "Araç", text: "Sonuçlara bağlı olarak planlama ekipleri için bir ikiz doğrulama aracı." },
         ],
-        cta: { title: "Araştırma ve pilot ortakları arıyoruz", text: "Ulaşım planlama, trafik mühendisliği ya da şehir verisi üzerinde çalışıyorsan konuşalım.", label: "İletişime geç", href: MAIL },
+        cta: { title: "Araştırma ortakları arıyoruz", text: "Trafik simülasyonu, dijital ikiz ya da şehir verisi üzerinde çalışıyorsan konuşalım.", label: "İletişime geç", href: MAIL },
       }}
     />
   ),

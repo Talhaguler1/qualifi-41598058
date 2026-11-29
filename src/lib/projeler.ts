@@ -39,9 +39,9 @@ export const LAB_PROJECTS: LabProject[] = [
   {
     slug: "akis",
     name: "Akış",
-    kind: "Derin teknoloji",
-    tagline: "Sürücü davranışını öğrenen trafik ikizi: Yol değişikliklerinin emisyon ve süre etkisini önceden gösterir.",
-    stage: "Aşama 0: Araştırma",
+    kind: "Araştırma",
+    tagline: "Trafik dijital ikizleri üzerine araştırma: İkiz, gerçek sürücü davranışını ve emisyonu ne kadar doğru yansıtıyor?",
+    stage: "Aşama 0: Araştırma sorusu ve danışman",
     lang: "tr",
     paths: [""],
     colors: { bg: "#0B1B2B", fg: "#E8EEF4", accent: "#2EE59D" },
