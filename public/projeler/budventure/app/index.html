@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Budventure: your semester in Türkiye</title>
+<meta name="description" content="A budgeting app for Erasmus and exchange students in Türkiye. Euro grant in, lira life out: rent, paperwork, IMEI, a safe daily allowance and Simit the cat.">
+<meta name="theme-color" content="#4c9d68">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Budventure">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="pitch">
+    <img src="assets/budventure-logo.png" alt="Budventure">
+    <h1>Your semester in Türkiye, <em>budgeted.</em></h1>
+    <p>For Erasmus and exchange students: your euro grant becomes a lira plan, with rent, paperwork and a safe daily allowance. Simit, our İstanbul street cat, keeps you on track.</p>
+    <ul>
+      <li><span>₺</span>Euro funding, lira spending, honest assumptions</li>
+      <li><span>🧳</span>Residence permit, insurance and IMEI, planned in advance</li>
+      <li><span>🐟</span>A daily allowance and a logging streak</li>
+      <li><span>🔒</span>Your data stays on your phone</li>
+    </ul>
+    <small>Open this page on your phone and choose “Add to Home Screen”. Interactive MVP · not financial advice.</small>
+  </aside>
+  <div class="phone"><div id="root"></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="model.js"></script>
+<script src="simit.js"></script>
+<script src="mobile.js"></script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

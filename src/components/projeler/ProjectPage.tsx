@@ -39,6 +39,8 @@ export type ProjectContent = {
   roadmapTitle: string;
   roadmap: { phase: string; title: string; text: string; current?: boolean }[];
   cta: { title: string; text: string; label: string; href: string };
+  /** Optional link to a working demo, shown as the main hero button. */
+  demo?: { label: string; href: string; note?: string };
 };
 
 const LABELS = {
@@ -69,9 +71,21 @@ export function ProjectPage({ theme: t, content: c }: { theme: ProjectTheme; con
         </div>
         <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-6xl" style={display}>{c.title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: t.muted }}>{c.lead}</p>
-        <a href={c.cta.href} className="mt-8 inline-block rounded-xl px-6 py-3 font-semibold" style={{ background: t.accent, color: t.accentFg }}>
-          {c.cta.label}
-        </a>
+        {c.demo ? (
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={c.demo.href} className="inline-block rounded-xl px-6 py-3 font-semibold" style={{ background: t.accent, color: t.accentFg }}>
+              {c.demo.label}
+            </a>
+            <a href={c.cta.href} className="inline-block rounded-xl border px-6 py-3 font-semibold" style={{ borderColor: t.border, color: t.fg }}>
+              {c.cta.label}
+            </a>
+            {c.demo.note ? <p className="w-full text-sm" style={{ color: t.muted }}>{c.demo.note}</p> : null}
+          </div>
+        ) : (
+          <a href={c.cta.href} className="mt-8 inline-block rounded-xl px-6 py-3 font-semibold" style={{ background: t.accent, color: t.accentFg }}>
+            {c.cta.label}
+          </a>
+        )}
       </section>
 
       <Block title={c.problemTitle} display={display}>

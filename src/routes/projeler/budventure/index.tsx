@@ -45,7 +45,7 @@ export const Route = createFileRoute("/projeler/budventure/")({
         sidesTitle: "Who it is for",
         sides: [
           { title: "Incoming students", points: ["Erasmus and exchange students coming to Türkiye", "A plan before arrival and a daily guide once here", "Your data stays on your phone"] },
-          { title: "Universities and local partners", points: ["International offices can include it in their welcome information", "Banks, mobile operators, housing and student-friendly places can reach new arrivals", "Partners only ever see anonymous totals, never personal data"] },
+          { title: "Universities and local partners", points: ["International offices can include it in their welcome information", "Banks, mobile operators, housing and student-friendly places can reach new arrivals", "Partners would only see anonymous totals, never personal data"] },
         ],
         differenceTitle: "What makes it different",
         difference: [
@@ -61,6 +61,11 @@ export const Route = createFileRoute("/projeler/budventure/")({
           { phase: "Stage 2", title: "Partners and premium", text: "Local offers from partners and optional premium features." },
           { phase: "Stage 3", title: "Fall 2027", text: "More cities and universities ahead of the autumn intake." },
         ],
+        demo: {
+          label: "Try the demo",
+          href: "/projeler/budventure/app/index.html",
+          note: "An early interactive demo, guided by Simit the cat. Your data stays in your browser.",
+        },
         cta: { title: "Coming to Türkiye, or welcoming students?", text: "Students, international offices and local partners: write to us and help shape the first version.", label: "Get in touch", href: MAIL },
       }}
     />

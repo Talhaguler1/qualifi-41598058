@@ -1,0 +1,17 @@
+/* Türkiye: money assumptions and one-off arrival items. */
+.assumptions .fields small,.setuppanel small{display:block;color:#7b7287;font-weight:400;line-height:1.45;margin-top:4px}
+.setupitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid #eee9f3;align-items:start}
+.setupitem:first-of-type{border-top:0}
+.setupitem .tiny,.setupitem .paid,.setupitem .textbutton{grid-column:1/-1;margin:0}
+.setupitem.off{opacity:.6}
+.setupcheck{display:flex;gap:8px;align-items:flex-start;font-size:12px;cursor:pointer}
+.setupcheck input{width:auto;margin:2px 0 0;flex:none}
+.setupamount{text-align:right;white-space:nowrap}
+.setupamount small{margin-top:2px}
+.imeiwarn{background:#fff6dc;border-left:3px solid #ffcc4d;padding:6px 8px;border-radius:6px}
+.paid{color:#4c9d68}
+input:disabled{background:#f3f1f6;color:#6d6478}
+@media (max-width:560px){.setupitem{grid-template-columns:1fr}.setupamount{text-align:left}}
+.setuppanel .setupcheck{flex-direction:row!important;display:flex!important;flex-wrap:nowrap!important;align-items:flex-start}.setupcheck b{flex:1;min-width:0}
+.setuppanel .setupcheck input{width:16px!important;min-height:0;height:16px;order:0}
+.setupitem .textbutton{text-align:left;justify-self:start;min-height:0}
