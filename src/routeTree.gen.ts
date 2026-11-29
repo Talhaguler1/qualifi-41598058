@@ -56,7 +56,11 @@ import { Route as ApiAdminLeadsExportRouteImport } from './routes/api/admin/lead
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ProjelerBudventureCitiesAnkaraRouteImport } from './routes/projeler/budventure/cities/ankara'
+import { Route as ProjelerBudventureCitiesAntalyaRouteImport } from './routes/projeler/budventure/cities/antalya'
+import { Route as ProjelerBudventureCitiesEskisehirRouteImport } from './routes/projeler/budventure/cities/eskisehir'
 import { Route as ProjelerBudventureCitiesIstanbulRouteImport } from './routes/projeler/budventure/cities/istanbul'
+import { Route as ProjelerBudventureCitiesIzmirRouteImport } from './routes/projeler/budventure/cities/izmir'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -297,10 +301,34 @@ const LovableEmailTransactionalPreviewRoute =
     path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjelerBudventureCitiesAnkaraRoute =
+  ProjelerBudventureCitiesAnkaraRouteImport.update({
+    id: '/projeler/budventure/cities/ankara',
+    path: '/projeler/budventure/cities/ankara',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureCitiesAntalyaRoute =
+  ProjelerBudventureCitiesAntalyaRouteImport.update({
+    id: '/projeler/budventure/cities/antalya',
+    path: '/projeler/budventure/cities/antalya',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureCitiesEskisehirRoute =
+  ProjelerBudventureCitiesEskisehirRouteImport.update({
+    id: '/projeler/budventure/cities/eskisehir',
+    path: '/projeler/budventure/cities/eskisehir',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjelerBudventureCitiesIstanbulRoute =
   ProjelerBudventureCitiesIstanbulRouteImport.update({
     id: '/projeler/budventure/cities/istanbul',
     path: '/projeler/budventure/cities/istanbul',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureCitiesIzmirRoute =
+  ProjelerBudventureCitiesIzmirRouteImport.update({
+    id: '/projeler/budventure/cities/izmir',
+    path: '/projeler/budventure/cities/izmir',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -352,7 +380,11 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/projeler/budventure/cities/ankara': typeof ProjelerBudventureCitiesAnkaraRoute
+  '/projeler/budventure/cities/antalya': typeof ProjelerBudventureCitiesAntalyaRoute
+  '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
+  '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -402,7 +434,11 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/projeler/budventure/cities/ankara': typeof ProjelerBudventureCitiesAnkaraRoute
+  '/projeler/budventure/cities/antalya': typeof ProjelerBudventureCitiesAntalyaRoute
+  '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
+  '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -453,7 +489,11 @@ export interface FileRoutesById {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/projeler/budventure/cities/ankara': typeof ProjelerBudventureCitiesAnkaraRoute
+  '/projeler/budventure/cities/antalya': typeof ProjelerBudventureCitiesAntalyaRoute
+  '/projeler/budventure/cities/eskisehir': typeof ProjelerBudventureCitiesEskisehirRoute
   '/projeler/budventure/cities/istanbul': typeof ProjelerBudventureCitiesIstanbulRoute
+  '/projeler/budventure/cities/izmir': typeof ProjelerBudventureCitiesIzmirRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -505,7 +545,11 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/projeler/budventure/cities/ankara'
+    | '/projeler/budventure/cities/antalya'
+    | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
+    | '/projeler/budventure/cities/izmir'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -555,7 +599,11 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/projeler/budventure/cities/ankara'
+    | '/projeler/budventure/cities/antalya'
+    | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
+    | '/projeler/budventure/cities/izmir'
   id:
     | '__root__'
     | '/'
@@ -605,7 +653,11 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/projeler/budventure/cities/ankara'
+    | '/projeler/budventure/cities/antalya'
+    | '/projeler/budventure/cities/eskisehir'
     | '/projeler/budventure/cities/istanbul'
+    | '/projeler/budventure/cities/izmir'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -655,7 +707,11 @@ export interface RootRouteChildren {
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ProjelerBudventureCitiesAnkaraRoute: typeof ProjelerBudventureCitiesAnkaraRoute
+  ProjelerBudventureCitiesAntalyaRoute: typeof ProjelerBudventureCitiesAntalyaRoute
+  ProjelerBudventureCitiesEskisehirRoute: typeof ProjelerBudventureCitiesEskisehirRoute
   ProjelerBudventureCitiesIstanbulRoute: typeof ProjelerBudventureCitiesIstanbulRoute
+  ProjelerBudventureCitiesIzmirRoute: typeof ProjelerBudventureCitiesIzmirRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -989,11 +1045,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/budventure/cities/ankara': {
+      id: '/projeler/budventure/cities/ankara'
+      path: '/projeler/budventure/cities/ankara'
+      fullPath: '/projeler/budventure/cities/ankara'
+      preLoaderRoute: typeof ProjelerBudventureCitiesAnkaraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/cities/antalya': {
+      id: '/projeler/budventure/cities/antalya'
+      path: '/projeler/budventure/cities/antalya'
+      fullPath: '/projeler/budventure/cities/antalya'
+      preLoaderRoute: typeof ProjelerBudventureCitiesAntalyaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/cities/eskisehir': {
+      id: '/projeler/budventure/cities/eskisehir'
+      path: '/projeler/budventure/cities/eskisehir'
+      fullPath: '/projeler/budventure/cities/eskisehir'
+      preLoaderRoute: typeof ProjelerBudventureCitiesEskisehirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projeler/budventure/cities/istanbul': {
       id: '/projeler/budventure/cities/istanbul'
       path: '/projeler/budventure/cities/istanbul'
       fullPath: '/projeler/budventure/cities/istanbul'
       preLoaderRoute: typeof ProjelerBudventureCitiesIstanbulRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/cities/izmir': {
+      id: '/projeler/budventure/cities/izmir'
+      path: '/projeler/budventure/cities/izmir'
+      fullPath: '/projeler/budventure/cities/izmir'
+      preLoaderRoute: typeof ProjelerBudventureCitiesIzmirRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -1058,7 +1142,12 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ProjelerBudventureCitiesAnkaraRoute: ProjelerBudventureCitiesAnkaraRoute,
+  ProjelerBudventureCitiesAntalyaRoute: ProjelerBudventureCitiesAntalyaRoute,
+  ProjelerBudventureCitiesEskisehirRoute:
+    ProjelerBudventureCitiesEskisehirRoute,
   ProjelerBudventureCitiesIstanbulRoute: ProjelerBudventureCitiesIstanbulRoute,
+  ProjelerBudventureCitiesIzmirRoute: ProjelerBudventureCitiesIzmirRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
