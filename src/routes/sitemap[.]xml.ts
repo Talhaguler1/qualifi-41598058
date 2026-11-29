@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { sitemapXml } from "@/lib/qualifi-serve";
+import { sitemapIndexXml, xmlResponse } from "@/lib/projeler";
 
+// Sitemap index: QualiFi's own pages live in /sitemap-qualifi.xml, each QualiFi Lab project has its own map.
 export const Route = createFileRoute("/sitemap.xml")({
-  server: {
-    handlers: {
-      GET: ({ request }) =>
-        new Response(sitemapXml(new URL(request.url).origin), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } }),
-    },
-  },
+  server: { handlers: { GET: ({ request }) => xmlResponse(sitemapIndexXml(new URL(request.url).origin)) } },
 });

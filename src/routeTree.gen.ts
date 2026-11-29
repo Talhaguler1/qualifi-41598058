@@ -17,6 +17,7 @@ import { Route as FreelancerlarRouteImport } from './routes/freelancerlar'
 import { Route as GizlilikRouteImport } from './routes/gizlilik'
 import { Route as IsletmelerRouteImport } from './routes/isletmeler'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapQualifiDotxmlRouteImport } from './routes/sitemap-qualifi[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TrRouteImport } from './routes/tr'
 import { Route as AdminFinansRouteImport } from './routes/admin/finans'
@@ -36,6 +37,8 @@ import { Route as EnBanksRouteImport } from './routes/en/banks'
 import { Route as EnBusinessRouteImport } from './routes/en/business'
 import { Route as EnFinanceTeamsRouteImport } from './routes/en/finance-teams'
 import { Route as EnFreelancersRouteImport } from './routes/en/freelancers'
+import { Route as ProjelerIndexRouteImport } from './routes/projeler/index'
+import { Route as ProjelerSitemapDotxmlRouteImport } from './routes/projeler/sitemap[.]xml'
 import { Route as ApiAccountClaimRouteImport } from './routes/api/account/claim'
 import { Route as ApiAdminAccountsRouteImport } from './routes/api/admin/accounts'
 import { Route as ApiAdminDemoActivityRouteImport } from './routes/api/admin/demo-activity'
@@ -43,6 +46,12 @@ import { Route as ApiAdminLeadsRouteImport } from './routes/api/admin/leads'
 import { Route as ApiWhatsappReplyRouteImport } from './routes/api/whatsapp/reply'
 import { Route as ApiWhatsappWebhookRouteImport } from './routes/api/whatsapp/webhook'
 import { Route as ApiWorkspaceExtractRouteImport } from './routes/api/workspace/extract'
+import { Route as ProjelerAkisIndexRouteImport } from './routes/projeler/akis/index'
+import { Route as ProjelerAkisSitemapDotxmlRouteImport } from './routes/projeler/akis/sitemap[.]xml'
+import { Route as ProjelerBudventureIndexRouteImport } from './routes/projeler/budventure/index'
+import { Route as ProjelerBudventureSitemapDotxmlRouteImport } from './routes/projeler/budventure/sitemap[.]xml'
+import { Route as ProjelerSpotraIndexRouteImport } from './routes/projeler/spotra/index'
+import { Route as ProjelerSpotraSitemapDotxmlRouteImport } from './routes/projeler/spotra/sitemap[.]xml'
 import { Route as ApiAdminLeadsExportRouteImport } from './routes/api/admin/leads/export'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -86,6 +95,11 @@ const IsletmelerRoute = IsletmelerRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapQualifiDotxmlRoute = SitemapQualifiDotxmlRouteImport.update({
+  id: '/sitemap-qualifi.xml',
+  path: '/sitemap-qualifi.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -183,6 +197,16 @@ const EnFreelancersRoute = EnFreelancersRouteImport.update({
   path: '/en/freelancers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjelerIndexRoute = ProjelerIndexRouteImport.update({
+  id: '/projeler/',
+  path: '/projeler/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjelerSitemapDotxmlRoute = ProjelerSitemapDotxmlRouteImport.update({
+  id: '/projeler/sitemap.xml',
+  path: '/projeler/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAccountClaimRoute = ApiAccountClaimRouteImport.update({
   id: '/api/account/claim',
   path: '/api/account/claim',
@@ -218,6 +242,39 @@ const ApiWorkspaceExtractRoute = ApiWorkspaceExtractRouteImport.update({
   path: '/api/workspace/extract',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjelerAkisIndexRoute = ProjelerAkisIndexRouteImport.update({
+  id: '/projeler/akis/',
+  path: '/projeler/akis/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjelerAkisSitemapDotxmlRoute =
+  ProjelerAkisSitemapDotxmlRouteImport.update({
+    id: '/projeler/akis/sitemap.xml',
+    path: '/projeler/akis/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerBudventureIndexRoute = ProjelerBudventureIndexRouteImport.update({
+  id: '/projeler/budventure/',
+  path: '/projeler/budventure/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjelerBudventureSitemapDotxmlRoute =
+  ProjelerBudventureSitemapDotxmlRouteImport.update({
+    id: '/projeler/budventure/sitemap.xml',
+    path: '/projeler/budventure/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerSpotraIndexRoute = ProjelerSpotraIndexRouteImport.update({
+  id: '/projeler/spotra/',
+  path: '/projeler/spotra/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjelerSpotraSitemapDotxmlRoute =
+  ProjelerSpotraSitemapDotxmlRouteImport.update({
+    id: '/projeler/spotra/sitemap.xml',
+    path: '/projeler/spotra/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAdminLeadsExportRoute = ApiAdminLeadsExportRouteImport.update({
   id: '/export',
   path: '/export',
@@ -249,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/gizlilik': typeof GizlilikRoute
   '/isletmeler': typeof IsletmelerRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap-qualifi.xml': typeof SitemapQualifiDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
@@ -265,9 +323,11 @@ export interface FileRoutesByFullPath {
   '/en/business': typeof EnBusinessRoute
   '/en/finance-teams': typeof EnFinanceTeamsRoute
   '/en/freelancers': typeof EnFreelancersRoute
+  '/projeler/sitemap.xml': typeof ProjelerSitemapDotxmlRoute
   '/app/': typeof AppIndexRoute
   '/demo/': typeof DemoIndexRoute
   '/en/': typeof EnIndexRoute
+  '/projeler/': typeof ProjelerIndexRoute
   '/api/account/claim': typeof ApiAccountClaimRoute
   '/api/admin/accounts': typeof ApiAdminAccountsRoute
   '/api/admin/demo-activity': typeof ApiAdminDemoActivityRoute
@@ -275,6 +335,12 @@ export interface FileRoutesByFullPath {
   '/api/whatsapp/reply': typeof ApiWhatsappReplyRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
+  '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
+  '/projeler/akis/': typeof ProjelerAkisIndexRoute
+  '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -289,6 +355,7 @@ export interface FileRoutesByTo {
   '/gizlilik': typeof GizlilikRoute
   '/isletmeler': typeof IsletmelerRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap-qualifi.xml': typeof SitemapQualifiDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
@@ -305,9 +372,11 @@ export interface FileRoutesByTo {
   '/en/business': typeof EnBusinessRoute
   '/en/finance-teams': typeof EnFinanceTeamsRoute
   '/en/freelancers': typeof EnFreelancersRoute
+  '/projeler/sitemap.xml': typeof ProjelerSitemapDotxmlRoute
   '/app': typeof AppIndexRoute
   '/demo': typeof DemoIndexRoute
   '/en': typeof EnIndexRoute
+  '/projeler': typeof ProjelerIndexRoute
   '/api/account/claim': typeof ApiAccountClaimRoute
   '/api/admin/accounts': typeof ApiAdminAccountsRoute
   '/api/admin/demo-activity': typeof ApiAdminDemoActivityRoute
@@ -315,6 +384,12 @@ export interface FileRoutesByTo {
   '/api/whatsapp/reply': typeof ApiWhatsappReplyRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
+  '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
+  '/projeler/akis': typeof ProjelerAkisIndexRoute
+  '/projeler/budventure': typeof ProjelerBudventureIndexRoute
+  '/projeler/spotra': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -330,6 +405,7 @@ export interface FileRoutesById {
   '/gizlilik': typeof GizlilikRoute
   '/isletmeler': typeof IsletmelerRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap-qualifi.xml': typeof SitemapQualifiDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
@@ -346,9 +422,11 @@ export interface FileRoutesById {
   '/en/business': typeof EnBusinessRoute
   '/en/finance-teams': typeof EnFinanceTeamsRoute
   '/en/freelancers': typeof EnFreelancersRoute
+  '/projeler/sitemap.xml': typeof ProjelerSitemapDotxmlRoute
   '/app/': typeof AppIndexRoute
   '/demo/': typeof DemoIndexRoute
   '/en/': typeof EnIndexRoute
+  '/projeler/': typeof ProjelerIndexRoute
   '/api/account/claim': typeof ApiAccountClaimRoute
   '/api/admin/accounts': typeof ApiAdminAccountsRoute
   '/api/admin/demo-activity': typeof ApiAdminDemoActivityRoute
@@ -356,6 +434,12 @@ export interface FileRoutesById {
   '/api/whatsapp/reply': typeof ApiWhatsappReplyRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/api/workspace/extract': typeof ApiWorkspaceExtractRoute
+  '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
+  '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
+  '/projeler/akis/': typeof ProjelerAkisIndexRoute
+  '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -372,6 +456,7 @@ export interface FileRouteTypes {
     | '/gizlilik'
     | '/isletmeler'
     | '/reset-password'
+    | '/sitemap-qualifi.xml'
     | '/sitemap.xml'
     | '/tr'
     | '/admin/finans'
@@ -388,9 +473,11 @@ export interface FileRouteTypes {
     | '/en/business'
     | '/en/finance-teams'
     | '/en/freelancers'
+    | '/projeler/sitemap.xml'
     | '/app/'
     | '/demo/'
     | '/en/'
+    | '/projeler/'
     | '/api/account/claim'
     | '/api/admin/accounts'
     | '/api/admin/demo-activity'
@@ -398,6 +485,12 @@ export interface FileRouteTypes {
     | '/api/whatsapp/reply'
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
+    | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/sitemap.xml'
+    | '/projeler/spotra/sitemap.xml'
+    | '/projeler/akis/'
+    | '/projeler/budventure/'
+    | '/projeler/spotra/'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -412,6 +505,7 @@ export interface FileRouteTypes {
     | '/gizlilik'
     | '/isletmeler'
     | '/reset-password'
+    | '/sitemap-qualifi.xml'
     | '/sitemap.xml'
     | '/tr'
     | '/admin/finans'
@@ -428,9 +522,11 @@ export interface FileRouteTypes {
     | '/en/business'
     | '/en/finance-teams'
     | '/en/freelancers'
+    | '/projeler/sitemap.xml'
     | '/app'
     | '/demo'
     | '/en'
+    | '/projeler'
     | '/api/account/claim'
     | '/api/admin/accounts'
     | '/api/admin/demo-activity'
@@ -438,6 +534,12 @@ export interface FileRouteTypes {
     | '/api/whatsapp/reply'
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
+    | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/sitemap.xml'
+    | '/projeler/spotra/sitemap.xml'
+    | '/projeler/akis'
+    | '/projeler/budventure'
+    | '/projeler/spotra'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -452,6 +554,7 @@ export interface FileRouteTypes {
     | '/gizlilik'
     | '/isletmeler'
     | '/reset-password'
+    | '/sitemap-qualifi.xml'
     | '/sitemap.xml'
     | '/tr'
     | '/admin/finans'
@@ -468,9 +571,11 @@ export interface FileRouteTypes {
     | '/en/business'
     | '/en/finance-teams'
     | '/en/freelancers'
+    | '/projeler/sitemap.xml'
     | '/app/'
     | '/demo/'
     | '/en/'
+    | '/projeler/'
     | '/api/account/claim'
     | '/api/admin/accounts'
     | '/api/admin/demo-activity'
@@ -478,6 +583,12 @@ export interface FileRouteTypes {
     | '/api/whatsapp/reply'
     | '/api/whatsapp/webhook'
     | '/api/workspace/extract'
+    | '/projeler/akis/sitemap.xml'
+    | '/projeler/budventure/sitemap.xml'
+    | '/projeler/spotra/sitemap.xml'
+    | '/projeler/akis/'
+    | '/projeler/budventure/'
+    | '/projeler/spotra/'
     | '/api/admin/leads/export'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -493,6 +604,7 @@ export interface RootRouteChildren {
   GizlilikRoute: typeof GizlilikRoute
   IsletmelerRoute: typeof IsletmelerRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapQualifiDotxmlRoute: typeof SitemapQualifiDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrRoute: typeof TrRoute
   AdminFinansRoute: typeof AdminFinansRoute
@@ -509,9 +621,11 @@ export interface RootRouteChildren {
   EnBusinessRoute: typeof EnBusinessRoute
   EnFinanceTeamsRoute: typeof EnFinanceTeamsRoute
   EnFreelancersRoute: typeof EnFreelancersRoute
+  ProjelerSitemapDotxmlRoute: typeof ProjelerSitemapDotxmlRoute
   AppIndexRoute: typeof AppIndexRoute
   DemoIndexRoute: typeof DemoIndexRoute
   EnIndexRoute: typeof EnIndexRoute
+  ProjelerIndexRoute: typeof ProjelerIndexRoute
   ApiAccountClaimRoute: typeof ApiAccountClaimRoute
   ApiAdminAccountsRoute: typeof ApiAdminAccountsRoute
   ApiAdminDemoActivityRoute: typeof ApiAdminDemoActivityRoute
@@ -519,6 +633,12 @@ export interface RootRouteChildren {
   ApiWhatsappReplyRoute: typeof ApiWhatsappReplyRoute
   ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
   ApiWorkspaceExtractRoute: typeof ApiWorkspaceExtractRoute
+  ProjelerAkisSitemapDotxmlRoute: typeof ProjelerAkisSitemapDotxmlRoute
+  ProjelerBudventureSitemapDotxmlRoute: typeof ProjelerBudventureSitemapDotxmlRoute
+  ProjelerSpotraSitemapDotxmlRoute: typeof ProjelerSpotraSitemapDotxmlRoute
+  ProjelerAkisIndexRoute: typeof ProjelerAkisIndexRoute
+  ProjelerBudventureIndexRoute: typeof ProjelerBudventureIndexRoute
+  ProjelerSpotraIndexRoute: typeof ProjelerSpotraIndexRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -580,6 +700,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-qualifi.xml': {
+      id: '/sitemap-qualifi.xml'
+      path: '/sitemap-qualifi.xml'
+      fullPath: '/sitemap-qualifi.xml'
+      preLoaderRoute: typeof SitemapQualifiDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -715,6 +842,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnFreelancersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/': {
+      id: '/projeler/'
+      path: '/projeler'
+      fullPath: '/projeler/'
+      preLoaderRoute: typeof ProjelerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/sitemap.xml': {
+      id: '/projeler/sitemap.xml'
+      path: '/projeler/sitemap.xml'
+      fullPath: '/projeler/sitemap.xml'
+      preLoaderRoute: typeof ProjelerSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/account/claim': {
       id: '/api/account/claim'
       path: '/api/account/claim'
@@ -762,6 +903,48 @@ declare module '@tanstack/react-router' {
       path: '/api/workspace/extract'
       fullPath: '/api/workspace/extract'
       preLoaderRoute: typeof ApiWorkspaceExtractRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/akis/': {
+      id: '/projeler/akis/'
+      path: '/projeler/akis'
+      fullPath: '/projeler/akis/'
+      preLoaderRoute: typeof ProjelerAkisIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/akis/sitemap.xml': {
+      id: '/projeler/akis/sitemap.xml'
+      path: '/projeler/akis/sitemap.xml'
+      fullPath: '/projeler/akis/sitemap.xml'
+      preLoaderRoute: typeof ProjelerAkisSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/': {
+      id: '/projeler/budventure/'
+      path: '/projeler/budventure'
+      fullPath: '/projeler/budventure/'
+      preLoaderRoute: typeof ProjelerBudventureIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/budventure/sitemap.xml': {
+      id: '/projeler/budventure/sitemap.xml'
+      path: '/projeler/budventure/sitemap.xml'
+      fullPath: '/projeler/budventure/sitemap.xml'
+      preLoaderRoute: typeof ProjelerBudventureSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/spotra/': {
+      id: '/projeler/spotra/'
+      path: '/projeler/spotra'
+      fullPath: '/projeler/spotra/'
+      preLoaderRoute: typeof ProjelerSpotraIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/spotra/sitemap.xml': {
+      id: '/projeler/spotra/sitemap.xml'
+      path: '/projeler/spotra/sitemap.xml'
+      fullPath: '/projeler/spotra/sitemap.xml'
+      preLoaderRoute: typeof ProjelerSpotraSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/leads/export': {
@@ -816,6 +999,7 @@ const rootRouteChildren: RootRouteChildren = {
   GizlilikRoute: GizlilikRoute,
   IsletmelerRoute: IsletmelerRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapQualifiDotxmlRoute: SitemapQualifiDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrRoute: TrRoute,
   AdminFinansRoute: AdminFinansRoute,
@@ -832,9 +1016,11 @@ const rootRouteChildren: RootRouteChildren = {
   EnBusinessRoute: EnBusinessRoute,
   EnFinanceTeamsRoute: EnFinanceTeamsRoute,
   EnFreelancersRoute: EnFreelancersRoute,
+  ProjelerSitemapDotxmlRoute: ProjelerSitemapDotxmlRoute,
   AppIndexRoute: AppIndexRoute,
   DemoIndexRoute: DemoIndexRoute,
   EnIndexRoute: EnIndexRoute,
+  ProjelerIndexRoute: ProjelerIndexRoute,
   ApiAccountClaimRoute: ApiAccountClaimRoute,
   ApiAdminAccountsRoute: ApiAdminAccountsRoute,
   ApiAdminDemoActivityRoute: ApiAdminDemoActivityRoute,
@@ -842,6 +1028,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWhatsappReplyRoute: ApiWhatsappReplyRoute,
   ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
   ApiWorkspaceExtractRoute: ApiWorkspaceExtractRoute,
+  ProjelerAkisSitemapDotxmlRoute: ProjelerAkisSitemapDotxmlRoute,
+  ProjelerBudventureSitemapDotxmlRoute: ProjelerBudventureSitemapDotxmlRoute,
+  ProjelerSpotraSitemapDotxmlRoute: ProjelerSpotraSitemapDotxmlRoute,
+  ProjelerAkisIndexRoute: ProjelerAkisIndexRoute,
+  ProjelerBudventureIndexRoute: ProjelerBudventureIndexRoute,
+  ProjelerSpotraIndexRoute: ProjelerSpotraIndexRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
