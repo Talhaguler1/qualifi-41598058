@@ -25,7 +25,7 @@ export function varsayilanDepo() {
 }
 
 export function bosDurum() {
-  return { surum: 1, sepet: [], kampanyalar: [], taramalar: [], mekanFiyatlari: {}, sayac: 0, taslakHafta: 2 };
+  return { surum: 1, sepet: [], kampanyalar: [], taramalar: [], mekanFiyatlari: {}, sayac: 0, taslakHafta: 2, sunum: null };
 }
 
 export function olusturStore(depo = varsayilanDepo()) {

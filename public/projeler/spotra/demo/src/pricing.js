@@ -76,3 +76,28 @@ export function kampanyaTutari(yuzeyler, hafta, ayar = AYAR) {
 export function tl(x) {
   return new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x) + " TL";
 }
+
+// Baskı maliyeti v1: ../../fiyat/formul.md §3a, kaynaklar ../../fiyat/baski.csv (KDV hariç, arama özetinden).
+// null = fiyat bulunamadı, teklif alınacak.
+export const BASKI = {
+  birim: { tuvalet: 68, ayna: 8.75, masa: 8.75, tezgah: 8.75, asansor: 8.75, soyunma: 8.75, altlik: null },
+  masaStandiGovde: 75, // pleksi A5 föylük, bir kez alınır
+  marj: 1.4, // ROADMAP %30–50 marjın ortası, VARSAYIM
+};
+
+/** Kampanya için baskı tahmini. Masa standı gövdesi dahil edilir (ilk kampanya varsayımı). */
+export function baskiTahmini(yuzeyler, baski = BASKI) {
+  const satirlar = yuzeyler.map((y) => {
+    const birim = baski.birim[y.tur];
+    if (birim === null || birim === undefined) return { id: y.id, tur: y.tur, adet: y.adet, maliyet: null };
+    const govde = y.tur === "masa" ? baski.masaStandiGovde : 0;
+    return { id: y.id, tur: y.tur, adet: y.adet, maliyet: yuvarla(y.adet * (birim + govde)) };
+  });
+  const maliyet = yuvarla(satirlar.reduce((t, s) => t + (s.maliyet ?? 0), 0));
+  return {
+    satirlar,
+    maliyet,
+    reklamverenFiyati: yuvarla(maliyet * baski.marj),
+    eksik: satirlar.filter((s) => s.maliyet === null).map((s) => s.id),
+  };
+}

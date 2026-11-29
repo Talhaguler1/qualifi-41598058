@@ -1,6 +1,6 @@
 // Kampanya, yerleşim kodu, kanıt ve tarama mantığı. Saf fonksiyonlar; durum nesnesi üzerinde çalışır.
-import { YASAK_KATEGORILER, yuzeyDetay } from "./data.js?v=ea084ed";
-import { kampanyaTutari } from "./pricing.js?v=ea084ed";
+import { YASAK_KATEGORILER, yuzeyDetay } from "./data.js?v=79f8ac0";
+import { kampanyaTutari } from "./pricing.js?v=79f8ac0";
 
 export const DURUMLAR = {
   talep: "Talep alındı",
@@ -155,4 +155,23 @@ export function taramaOzeti(durum, kampanya) {
   const toplam = Object.values(yerlesim).reduce((t, s) => t + s.tarama, 0);
   const tekil = Object.values(yerlesim).reduce((t, s) => t + s.tekil, 0);
   return { toplam, tekil, yerlesim, gun };
+}
+
+/**
+ * Demo: Paneli göstermek için uydurma taramalar üretir. Anahtarlar "ornek-" ile başlar.
+ * rastgele: [0,1) üreten fonksiyon (testte sabitlenir).
+ */
+export function ornekTaramalar(durum, kampanyaId, rastgele = Math.random) {
+  const k = durum.kampanyalar.find((x) => x.id === kampanyaId);
+  if (!k) throw new Error("Kampanya bulunamadı");
+  const bas = Date.parse(k.baslangic + "T09:00:00");
+  const gunSayisi = Math.max(1, Math.min(k.hafta * 7, 14));
+  k.yerlesimler.forEach((y, i) => {
+    const adet = 3 + ((i * 7 + y.kod.length) % 9);
+    for (let j = 0; j < adet; j++) {
+      const zaman = new Date(bas + Math.floor(rastgele() * gunSayisi) * 864e5 + Math.floor(rastgele() * 12 * 36e5));
+      taramaKaydet(durum, y.kod, { zaman, anahtar: "ornek-" + Math.floor(rastgele() * 36 ** 5).toString(36), cihaz: "mobil" });
+    }
+  });
+  return durum;
 }

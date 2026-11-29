@@ -137,9 +137,46 @@ input:focus, select:focus, .btn:focus-visible, a:focus-visible { outline: 3px so
 }
 #bildirim[data-tur="hata"] { background: var(--kirmizi); color: var(--beyaz); box-shadow: var(--golge); }
 
+/* Sunum modu rehberi */
+.sunum-basla { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; font-weight: 800; }
+.rehber {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500;
+  max-width: 720px; margin: 0 auto; background: var(--siyah); color: var(--beyaz);
+  border: 3px solid var(--siyah); border-bottom: 0; box-shadow: 0 -4px 0 var(--sari);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.rehber[hidden] { display: none; }
+.rehber-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--sari); }
+.rehber-ust .link { color: var(--beyaz); }
+.rehber-govde h2 { color: var(--sari); margin: 6px 0 4px; }
+.rehber-govde p { margin: 0 0 8px; max-height: 30vh; overflow-y: auto; }
+.rehber-alt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rehber-alt .btn { flex: 0 0 auto; }
+.rehber-alt .btn[disabled] { opacity: 0.4; cursor: default; }
+.rehber-nokta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.rehber-nokta i { width: 8px; height: 8px; border-radius: 50%; background: var(--gri); }
+.rehber-nokta i.aktif { background: var(--sari); }
+body.sunum-acik { padding-bottom: 230px; }
+body.sunum-kucuk { padding-bottom: 110px; }
+body.sunum-acik #bildirim { bottom: auto; top: 16px; }
+
+/* Mobil */
+#bildirim { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.link { min-height: 44px; min-width: 44px; padding: 8px; }
+.filtre label { flex: 1 1 160px; }
+.filtre select { width: 100%; }
+.tablo-kap { overflow-x: auto; }
 @media (max-width: 520px) {
   .ust { position: static; padding: 10px 16px; }
   .logo svg { height: 32px; }
-  nav a { padding: 6px 8px; font-size: 0.95rem; }
+  nav a { padding: 8px 8px; font-size: 0.95rem; min-height: 44px; display: inline-flex; align-items: center; }
+  .harita { height: 240px; }
+  .hero { padding: 18px 16px; }
+  .dokum { font-size: 0.9rem; }
+  .arac > * { flex: 1 1 auto; }
+  .rehber { padding-left: 12px; padding-right: 12px; }
+  .rehber-govde p { max-height: 22vh; font-size: 0.95rem; }
+  .rehber-nokta { display: none; }
+  body.sunum-acik { padding-bottom: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

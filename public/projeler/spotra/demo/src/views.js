@@ -1,7 +1,7 @@
 // Ekranlar: durumdan HTML üretir. Kullanıcı girdisi her zaman esc() ile kaçırılır.
-import { MEKANLAR, YUZEYLER, PAKETLER, MEKAN_TURLERI, YUZEY_TURLERI, yuzeyDetay } from "./data.js?v=ea084ed";
-import { fiyatOner, haftalikMekanFiyati, kampanyaTutari, tl, AYAR } from "./pricing.js?v=ea084ed";
-import { DURUMLAR, odemeSerbest, taramaOzeti, koduBul } from "./kampanya.js?v=ea084ed";
+import { MEKANLAR, YUZEYLER, PAKETLER, MEKAN_TURLERI, YUZEY_TURLERI, yuzeyDetay } from "./data.js?v=79f8ac0";
+import { fiyatOner, haftalikMekanFiyati, kampanyaTutari, baskiTahmini, BASKI, tl, AYAR } from "./pricing.js?v=79f8ac0";
+import { DURUMLAR, odemeSerbest, taramaOzeti, koduBul } from "./kampanya.js?v=79f8ac0";
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,6 +63,7 @@ export function katalog(durum, filtre = {}) {
     <h1>KAMPÜSÜN BOŞ YÜZEYLERİ,<br/>MARKANIN YENİ MECRASI.</h1>
     <p>Kampüs çevresindeki mekânlarda tuvalet kapısı, masa, ayna, altlık. Her yerleşimin ayrı QR kodu var, fotoğraf kanıtı gelmeden ödeme yok.</p>
   </section>
+  ${durum.sunum ? "" : sunumDugmeleri()}
   <div id="harita" class="harita" aria-label="Kampüs çevresi haritası"></div>
   <p class="dipnot">Harita konumları örnektir. Merkez noktası yaklaşıktır.</p>
   <form class="filtre" data-form="filtre">
@@ -188,10 +189,43 @@ export function sepetOzet(durum, hafta) {
     <tr><td>Mekân payı (${hafta} hafta)</td><td>${tl(t.mekanToplam)}</td></tr>
     <tr><td>Hizmet bedeli (%${Math.round(AYAR.hizmetBedeliOrani * 100)})</td><td>${tl(t.hizmetBedeli)}</td></tr>
     <tr class="vurgu"><td>Alan bedeli toplamı</td><td>${tl(t.alanToplam)}</td></tr>
-    <tr><td>Baskı ve montaj</td><td>Teklif edilecek</td></tr>
+    ${baskiSatiri(yz)}
     <tr><td>Belediye ilan-reklam vergisi</td><td>Uzman görüşüyle netleşecek</td></tr>
   </table>
   <p class="dipnot">KDV hariç. Ödeme, her yerleşimin fotoğraf kanıtı onaylandıktan sonra mekâna geçer.</p>`;
+}
+
+function baskiSatiri(yz) {
+  const b = baskiTahmini(yz);
+  const eksik = b.eksik.length ? ` + ${b.eksik.length} yüzey teklif edilecek (altlık fiyatı yok)` : "";
+  return `<tr><td>Baskı (tahmini, maliyet + %${Math.round((BASKI.marj - 1) * 100)})<br/><small>Çevrimiçi matbaa fiyatlarından (fiyat/baski.csv), teyit edilmedi. Montaj ve söküm pilotta bizde${esc(eksik)}</small></td><td>${b.maliyet || !b.eksik.length ? tl(b.reklamverenFiyati) : "Teklif edilecek"}</td></tr>`;
+}
+
+export function sunumDugmeleri() {
+  return `<div class="sunum-basla" role="group" aria-label="Sunum modu">
+    <span>Sunum modu:</span>
+    <button class="btn btn-ikincil" data-action="sunum-baslat" data-iz="mekan">Mekâna göster</button>
+    <button class="btn btn-ikincil" data-action="sunum-baslat" data-iz="marka">Markaya göster</button>
+  </div>`;
+}
+
+/** Sunum rehberi paneli. b: sunumAdimi() sonucu. */
+export function rehberPaneli(b, kucuk = false) {
+  if (!b) return "";
+  return `
+  <div class="rehber-ust">
+    <span><strong>SUNUM</strong> · ${esc(b.izAdi)} · ${b.i + 1}/${b.toplam}</span>
+    <span>
+      <button class="link" data-action="sunum-kucult" aria-expanded="${!kucuk}">${kucuk ? "Aç" : "Küçült"}</button>
+      <button class="link" data-action="sunum-kapat" aria-label="Sunumu kapat">✕</button>
+    </span>
+  </div>
+  ${kucuk ? "" : `<div class="rehber-govde"><h2>${esc(b.adim.baslik)}</h2><p>${esc(b.adim.metin)}</p></div>`}
+  <div class="rehber-alt">
+    <button class="btn btn-ikincil" data-action="sunum-geri" ${b.ilk ? "disabled" : ""}>← Geri</button>
+    <span class="rehber-nokta" aria-hidden="true">${Array.from({ length: b.toplam }, (_, j) => `<i class="${j === b.i ? "aktif" : ""}"></i>`).join("")}</span>
+    <button class="btn" data-action="sunum-ileri">${b.son ? "Bitir" : "İleri →"}</button>
+  </div>`;
 }
 
 export function kampanyalar(durum) {
@@ -278,10 +312,10 @@ export function taramaPaneli(durum, id) {
   ${gunler.length ? `<div class="grafik" role="img" aria-label="Günlük tarama grafiği">${gunler.map(([g, v]) =>
     `<div class="cubuk" style="--h:${(v / enCok) * 100}%"><span>${v}</span><small>${esc(g.slice(5))}</small></div>`).join("")}</div>` : "<p>Henüz tarama yok.</p>"}
   <h2>MEKÂN KIRILIMI</h2>
-  <table class="dokum">
+  <div class="tablo-kap"><table class="dokum">
     <tr><th>Yerleşim</th><th>Tarama</th><th>Tekil</th><th>1.000 kişide*</th></tr>
     ${satirlar.map(({ y, d, s, oran }) => `<tr><td>${esc(d.mekan.ad)}<br/><small>${esc(YUZEY_TURLERI[d.tur])} · ${esc(y.kod)}</small></td><td>${s.tarama}</td><td>${s.tekil}</td><td>${oran.toFixed(1)}</td></tr>`).join("")}
-  </table>
+  </table></div>
   <p class="dipnot">* Tekil tarayan / tahmini erişim (ziyaretçi × gün × erişim oranı × hafta). Erişim bir tahmindir, ölçüm değildir.</p>
   <button class="btn btn-ikincil" data-action="csv" data-id="${esc(k.id)}">CSV indir</button>`;
 }
@@ -310,6 +344,11 @@ export function hakkinda() {
     <li>Fiyat önerisi fiyat/formul.md v1 formülüyle hesaplanır ve henüz sahada kalibre edilmemiştir.</li>
     <li>Ödeme, emanet ve gerçek QR yönlendirme sunucusu bu demoda yoktur.</li>
   </ul>
+  <h2>SUNUM MODU</h2>
+  <p>Görüşmede demoyu adım adım göstermek için. Altta bir rehber açılır; gerekli örnek kampanya ve taramalar kendiliğinden oluşturulur. Klavyede ← → ile de ilerlenir.</p>
+  ${sunumDugmeleri()}
+  <p class="dipnot">Doğrudan bağlantı: <code>#/sunum/mekan</code> ya da <code>#/sunum/marka</code></p>
+  <h2>VERİ</h2>
   <button class="btn btn-tehlike" data-action="sifirla">Demo verisini sıfırla</button>`;
 }
 

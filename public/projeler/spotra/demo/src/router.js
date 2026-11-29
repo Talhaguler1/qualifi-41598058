@@ -10,6 +10,7 @@ const ROTALAR = [
   [/^kampanya\/([\w-]+)\/tarama$/, "tarama"],
   [/^s\/([\w-]+)$/, "qr"],
   [/^hakkinda$/, "hakkinda"],
+  [/^sunum\/(mekan|marka)$/, "sunum"],
 ];
 
 export function rotaCoz(hash) {

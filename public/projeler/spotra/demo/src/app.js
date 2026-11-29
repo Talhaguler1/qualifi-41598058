@@ -1,16 +1,18 @@
 // Tarayıcı girişi: yönlendirme, olaylar, harita, QR, fotoğraf küçültme.
-import { olusturStore } from "./store.js?v=ea084ed";
-import { rotaCoz } from "./router.js?v=ea084ed";
-import * as V from "./views.js?v=ea084ed";
-import { MEKANLAR, YUZEYLER, PAKETLER, HARITA_MERKEZI, YUZEY_TURLERI, MEKAN_TURLERI, yuzeyDetay } from "./data.js?v=ea084ed";
-import { fiyatOner } from "./pricing.js?v=ea084ed";
-import { talepOlustur, durumDegistir, kanitEkle, kanitKarar, koduBul, taramaKaydet, taramaOzeti } from "./kampanya.js?v=ea084ed";
+import { olusturStore } from "./store.js?v=79f8ac0";
+import { rotaCoz } from "./router.js?v=79f8ac0";
+import * as V from "./views.js?v=79f8ac0";
+import { MEKANLAR, YUZEYLER, PAKETLER, HARITA_MERKEZI, YUZEY_TURLERI, MEKAN_TURLERI, yuzeyDetay } from "./data.js?v=79f8ac0";
+import { fiyatOner } from "./pricing.js?v=79f8ac0";
+import { talepOlustur, durumDegistir, kanitEkle, kanitKarar, koduBul, taramaKaydet, taramaOzeti, ornekTaramalar } from "./kampanya.js?v=79f8ac0";
+import { izGecerli, sunumAdimi, adimHazirla, adimRotasi } from "./sunum.js?v=79f8ac0";
 
 const store = olusturStore();
 const kok = document.getElementById("icerik");
 let filtre = {};
 let harita = null;
 let sonHata = "";
+let rehberKucuk = false;
 
 function bildir(mesaj, tur = "bilgi") {
   const el = document.getElementById("bildirim");
@@ -66,7 +68,7 @@ function haritaKur() {
     return;
   }
   const L = globalThis.L;
-  harita = L.map(el, { scrollWheelZoom: false }).setView([HARITA_MERKEZI.lat, HARITA_MERKEZI.lng], HARITA_MERKEZI.zoom);
+  harita = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false }).setView([HARITA_MERKEZI.lat, HARITA_MERKEZI.lng], HARITA_MERKEZI.zoom);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -86,9 +88,53 @@ function haritaKur() {
   setTimeout(() => harita && harita.invalidateSize(), 200);
 }
 
+// --- Sunum modu ---
+function rehberCiz() {
+  const el = document.getElementById("rehber");
+  const s = store.get().sunum;
+  const b = s ? sunumAdimi(s.iz, s.i) : null;
+  document.body.classList.toggle("sunum-acik", Boolean(b));
+  document.body.classList.toggle("sunum-kucuk", Boolean(b) && rehberKucuk);
+  el.hidden = !b;
+  el.innerHTML = b ? V.rehberPaneli(b, rehberKucuk) : "";
+}
+
+function hashEsit(a, b) {
+  const n = (h) => (h === "" || h === "#" ? "#/" : h);
+  return n(a) === n(b);
+}
+
+function adimaGit(iz, i) {
+  const b = sunumAdimi(iz, i);
+  if (!b) return sunumKapat();
+  kaydet((d) => {
+    d = adimHazirla(d, b.adim.hazirla);
+    d.sunum = { iz, i };
+    return d;
+  });
+  const hedef = adimRotasi(b.adim, store.get()) || "#/";
+  if (hashEsit(location.hash, hedef)) { ciz(); window.scrollTo(0, 0); }
+  else location.hash = hedef;
+}
+
+function sunumKapat() {
+  kaydet((d) => { d.sunum = null; return d; });
+  rehberKucuk = false;
+  ciz();
+}
+
+function sunumAdim(fark) {
+  const s = store.get().sunum;
+  if (!s) return;
+  const b = sunumAdimi(s.iz, s.i);
+  if (fark > 0 && b?.son) { sunumKapat(); bildir("Sunum bitti. Demo verisi bu tarayıcıda kaldı; ? sayfasından sıfırlanabilir."); return; }
+  adimaGit(s.iz, Math.max(0, s.i + fark));
+}
+
 function ciz() {
   const durum = store.get();
   const r = rotaCoz(location.hash);
+  if (r.ad === "sunum" && izGecerli(r.param)) { adimaGit(r.param, 0); return; }
   aktifSekme(r.ad === "yuzey" ? "katalog" : r.ad === "kampanya" || r.ad === "tarama" ? "kampanyalar" : r.ad);
   let html;
   switch (r.ad) {
@@ -106,6 +152,7 @@ function ciz() {
   sonHata = "";
   kok.innerHTML = html;
   sepetRozeti();
+  rehberCiz();
   if (r.ad === "katalog") haritaKur();
   else if (harita) { harita.remove(); harita = null; }
 }
@@ -146,19 +193,7 @@ async function fotoKucult(dosya, enBuyuk = 640) {
 }
 
 function ornekTaramaEkle(kampanyaId) {
-  kaydet((d) => {
-    const k = d.kampanyalar.find((x) => x.id === kampanyaId);
-    const bas = Date.parse(k.baslangic + "T09:00:00");
-    const gunSayisi = Math.max(1, Math.min(k.hafta * 7, 14));
-    k.yerlesimler.forEach((y, i) => {
-      const adet = 3 + ((i * 7 + y.kod.length) % 9);
-      for (let j = 0; j < adet; j++) {
-        const zaman = new Date(bas + Math.floor(Math.random() * gunSayisi) * 864e5 + Math.floor(Math.random() * 12 * 36e5));
-        taramaKaydet(d, y.kod, { zaman, anahtar: "ornek-" + Math.random().toString(36).slice(2, 7), cihaz: "mobil" });
-      }
-    });
-    return d;
-  }, "Örnek taramalar eklendi");
+  kaydet((d) => ornekTaramalar(d, kampanyaId), "Örnek taramalar eklendi");
   ciz();
 }
 
@@ -200,6 +235,18 @@ document.addEventListener("click", (e) => {
     ornekTaramaEkle(id);
   } else if (action === "csv") {
     csvIndir(id);
+  } else if (action === "sunum-baslat") {
+    rehberKucuk = false;
+    adimaGit(el.dataset.iz, 0);
+  } else if (action === "sunum-ileri") {
+    sunumAdim(1);
+  } else if (action === "sunum-geri") {
+    sunumAdim(-1);
+  } else if (action === "sunum-kapat") {
+    sunumKapat();
+  } else if (action === "sunum-kucult") {
+    rehberKucuk = !rehberKucuk;
+    rehberCiz();
   } else if (action === "sifirla") {
     if (confirm("Tüm demo verisi (kampanyalar, fotoğraflar, taramalar) bu tarayıcıdan silinecek. Emin misiniz?")) {
       store.sifirla();
@@ -278,6 +325,14 @@ document.addEventListener("submit", (e) => {
     }, v > 0 ? "Mekân fiyatı kaydedildi" : "Mekân fiyatı kaldırıldı, öneri kullanılacak");
     ciz();
   }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!store.get().sunum || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest("input, select, textarea, [contenteditable]")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); sunumAdim(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); sunumAdim(-1); }
+  else if (e.key === "Escape") sunumKapat();
 });
 
 window.addEventListener("hashchange", () => { ciz(); window.scrollTo(0, 0); });
