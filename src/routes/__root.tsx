@@ -110,9 +110,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  // Turkish unless the page is under /en or asks for English (?l=en), so uppercase "i" becomes "İ".
+  // Turkish unless the page is under /en, is Budventure (English lab project) or asks for English (?l=en), so uppercase "i" becomes "İ".
   const lang = useRouterState({
-    select: (s) => (s.location.pathname.startsWith("/en") || (s.location.search as { l?: string }).l === "en" ? "en" : "tr"),
+    select: (s) => (s.location.pathname.startsWith("/en") || s.location.pathname.startsWith("/projeler/budventure") || (s.location.search as { l?: string }).l === "en" ? "en" : "tr"),
   });
   // Two installable apps: the demo (no sign-in, opens the demo chooser) and QualiFi itself (opens the panel).
   const demo = useRouterState({ select: (s) => s.location.pathname.startsWith("/demo") });
