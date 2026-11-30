@@ -30,7 +30,7 @@ interface HeroCopy {
 
 export interface SiteCopy {
   meta: { title: string; description: string };
-  nav: { product: string; how: string; banks: string; faq: string; demo: string; signIn: string; signUp: string; menu: string; close: string };
+  nav: { product: string; how: string; banks: string; faq: string; demo: string; lab: string; signIn: string; signUp: string; menu: string; close: string };
   audienceLabel: string;
   hero: Record<Audience, HeroCopy>;
   visual: {
@@ -73,7 +73,7 @@ const TR: SiteCopy = {
     title: "QualiFi | Müşteriniz ne zaman öder, önceden bilin",
     description: "QualiFi fatura, sözleşme, banka hareketi ve müşterinin verdiği ödeme sözünü birleştirir; nakit sıkışmadan önce uyarır.",
   },
-  nav: { product: "Ürün", how: "Nasıl çalışır", banks: "Bankalar", faq: "SSS", demo: "Canlı demo", signIn: "Giriş", signUp: "Ücretsiz hesap aç", menu: "Menü", close: "Kapat" },
+  nav: { product: "Ürün", how: "Nasıl çalışır", banks: "Bankalar", faq: "SSS", demo: "Canlı demo", lab: "Lab projeleri", signIn: "Giriş", signUp: "Ücretsiz hesap aç", menu: "Menü", close: "Kapat" },
   audienceLabel: "Kimin için",
   hero: {
     business: {
@@ -214,7 +214,7 @@ const EN: SiteCopy = {
     title: "QualiFi | Know when customers will actually pay",
     description: "QualiFi brings together invoices, contracts, bank movements and the payment promises customers give you, and warns you before cash gets tight.",
   },
-  nav: { product: "Product", how: "How it works", banks: "Banks", faq: "FAQ", demo: "Live demo", signIn: "Sign in", signUp: "Open a free account", menu: "Menu", close: "Close" },
+  nav: { product: "Product", how: "How it works", banks: "Banks", faq: "FAQ", demo: "Live demo", lab: "Lab projects", signIn: "Sign in", signUp: "Open a free account", menu: "Menu", close: "Close" },
   audienceLabel: "Built for",
   hero: {
     business: {

@@ -137,6 +137,7 @@ function Header({ lang, audience, onAudience }: { lang: SiteLang; audience: Audi
             </a>
           ))}
           <a href={demo}>{c.nav.demo}</a>
+          <a href="/projeler">{c.nav.lab}</a>
         </nav>
         <div className="site-header__end">
           <LangSwitch lang={lang} audience={audience} />
@@ -155,7 +156,7 @@ function Header({ lang, audience, onAudience }: { lang: SiteLang; audience: Audi
         {open ? (
           <motion.div id="site-menu" className="site-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <nav aria-label={lang === "tr" ? "Mobil menü" : "Mobile menu"}>
-              {[...links, [c.nav.demo, demo, undefined] as [string, string, undefined]].map(([label, href, fn], i) => (
+              {[...links, [c.nav.demo, demo, undefined] as [string, string, undefined], [c.nav.lab, "/projeler", undefined] as [string, string, undefined]].map(([label, href, fn], i) => (
                 <motion.a key={label} href={href} onClick={click(fn)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.04 * i, ease: EASE_OUT }}>
                   {label}
                 </motion.a>
