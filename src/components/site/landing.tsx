@@ -32,6 +32,7 @@ import { BANK_COPY } from "@/lib/site/bank-copy";
 import { PilotForm } from "./pilot-form";
 import { EmailCapture } from "./email-capture";
 import { Pricing } from "./pricing";
+import { LAB_PROJECTS } from "@/lib/projeler";
 import { HeroVisual } from "./visuals";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -685,6 +686,45 @@ function Final({ lang, audience }: { lang: SiteLang; audience: Audience }) {
   );
 }
 
+// QualiFi Lab: a quiet strip after every QualiFi call to action, linking to the lab's other projects.
+const LAB_LINE: Record<string, { tr: string; en: string }> = {
+  spotra: { tr: "Mekân reklam alanları pazar yeri", en: "Marketplace for in-venue ad spaces" },
+  budventure: { tr: "Değişim öğrencileri için bütçe", en: "Budgeting for exchange students" },
+  akis: { tr: "Trafik dijital ikizi araştırması", en: "Traffic digital twin research" },
+  nefes: { tr: "Çevrimdışı kavşak emisyon tahmini", en: "Offline intersection emission estimates" },
+};
+
+function LabProjects({ lang }: { lang: SiteLang }) {
+  const tr = lang === "tr";
+  return (
+    <section className="lab-strip" aria-labelledby="lab-strip-title">
+      <div className="wrap">
+        <div className="lab-strip__head">
+          <div>
+            <span className="eyebrow">QualiFi Lab</span>
+            <h2 id="lab-strip-title">{tr ? "Laboratuvardaki diğer projeler" : "Other projects in the lab"}</h2>
+            <p>{tr ? "QualiFi Lab'de geliştirdiğimiz, her biri kendi markası ve yol haritasıyla ilerleyen projeler." : "Projects we develop at QualiFi Lab, each with its own brand and roadmap."}</p>
+          </div>
+          <a className="lab-strip__all" href="/projeler">
+            {tr ? "Tüm projeler" : "All projects"} →
+          </a>
+        </div>
+        <ul className="lab-strip__grid">
+          {LAB_PROJECTS.map((p) => (
+            <li key={p.slug}>
+              <a href={`/projeler/${p.slug}`} className="lab-strip__card">
+                <i style={{ background: p.colors.accent }} aria-hidden="true" />
+                <strong>{p.name}</strong>
+                <span>{(LAB_LINE[p.slug] ?? { tr: p.kind, en: p.kind })[tr ? "tr" : "en"]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Footer({ lang }: { lang: SiteLang }) {
   const f = COPY[lang].footer;
   return (
@@ -742,6 +782,7 @@ export function Landing({ lang, initialAudience }: { lang: SiteLang; initialAudi
         <Faq lang={lang} bank={bank} />
         {bank ? <PilotForm lang={lang} /> : <Final lang={lang} audience={audience} />}
       </main>
+      {bank ? null : <LabProjects lang={lang} />}
       <Footer lang={lang} />
     </div>
   );

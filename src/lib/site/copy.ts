@@ -204,6 +204,7 @@ const TR: SiteCopy = {
       { label: "Giriş", href: "/app/giris" },
       { label: "Bankalar için pilot", href: "/bankalar#pilot" },
       { label: "Gizlilik", href: "/gizlilik" },
+      { label: "QualiFi Lab projeleri", href: "/projeler" },
     ],
   },
 };
@@ -344,6 +345,7 @@ const EN: SiteCopy = {
       { label: "Sign in", href: "/app/giris" },
       { label: "Bank pilot", href: "/en/banks#pilot" },
       { label: "Privacy (TR)", href: "/gizlilik" },
+      { label: "QualiFi Lab projects", href: "/projeler" },
     ],
   },
 };

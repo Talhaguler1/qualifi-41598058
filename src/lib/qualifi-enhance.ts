@@ -3,6 +3,8 @@
 // is connected: home ⇄ demo ⇄ sign-up ⇄ sign-in ⇄ panel. Business and bank home pages get
 // the new hero; the broken "upload your own contract" option and outdated promises go away.
 
+import { LAB_PROJECTS } from "./projeler";
+
 const ARROW = '<svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
 
 const BUSINESS_HOME = new Set(["/", "/tr", "/isletmeler", "/en/business"]);
@@ -75,8 +77,8 @@ function navActions(tr: boolean, bank: boolean, language: string): string {
 
 function footerLinks(tr: boolean): string {
   return tr
-    ? '<nav class="footer-links" aria-label="Site haritası"><a href="/isletmeler">İşletmeler</a><a href="/bankalar">Bankalar</a><a href="/demo">Canlı demo</a><a href="/app/kayit">Ücretsiz hesap aç</a><a href="/app/giris">Giriş</a></nav>'
-    : '<nav class="footer-links" aria-label="Site map"><a href="/en/business">Businesses</a><a href="/en/banks">Banks</a><a href="/demo">Live demo</a><a href="/app/kayit">Open a free account</a><a href="/app/giris">Sign in</a></nav>';
+    ? '<nav class="footer-links" aria-label="Site haritası"><a href="/isletmeler">İşletmeler</a><a href="/bankalar">Bankalar</a><a href="/demo">Canlı demo</a><a href="/app/kayit">Ücretsiz hesap aç</a><a href="/app/giris">Giriş</a><a href="/projeler">QualiFi Lab projeleri</a></nav>'
+    : '<nav class="footer-links" aria-label="Site map"><a href="/en/business">Businesses</a><a href="/en/banks">Banks</a><a href="/demo">Live demo</a><a href="/app/kayit">Open a free account</a><a href="/app/giris">Sign in</a><a href="/projeler">QualiFi Lab projects</a></nav>';
 }
 
 function businessHero(html: string, tr: boolean): string {
@@ -103,6 +105,28 @@ function bankHero(html: string, tr: boolean): string {
   return html.replace(/(<section class="hero wrap">[\s\S]*?)<div class="actions">[\s\S]*?<\/span><\/div>/, `$1${actions}`);
 }
 
+// QualiFi Lab: a quiet band above the footer of the home pages that links to the lab projects.
+// It sits after every QualiFi call to action, so it does not compete with them.
+const LAB_LINES: Record<string, { tr: string; en: string }> = {
+  spotra: { tr: "Mekân reklam alanları pazar yeri", en: "Marketplace for in-venue ad spaces" },
+  budventure: { tr: "Değişim öğrencileri için bütçe", en: "Budgeting for exchange students" },
+  akis: { tr: "Trafik dijital ikizi araştırması", en: "Traffic digital twin research" },
+  nefes: { tr: "Çevrimdışı kavşak emisyon tahmini", en: "Offline intersection emission estimates" },
+};
+
+function labBand(tr: boolean): string {
+  const cards = LAB_PROJECTS.map((p) => {
+    const line = LAB_LINES[p.slug] ?? { tr: p.kind, en: p.kind };
+    return `<a class="lab-card" href="/projeler/${p.slug}"><i style="background:${p.colors.accent}"></i><strong>${p.name}</strong><span>${tr ? line.tr : line.en}</span></a>`;
+  }).join("");
+  const style =
+    "<style>.lab-band{padding-top:56px;padding-bottom:8px}.lab-band-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}.lab-band-head h2{font-size:26px;margin:10px 0 0}.lab-band-head p{font-size:12px;color:var(--muted);margin:8px 0 0;max-width:460px;line-height:1.8}.lab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lab-card{display:grid;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbfcf8;transition:border-color .2s,transform .2s}.lab-card:hover{border-color:#9db47e;transform:translateY(-2px)}.lab-card i{width:22px;height:5px;border-radius:3px}.lab-card strong{font-size:15px;font-weight:600}.lab-card span{font-size:11px;color:var(--muted);line-height:1.6}@media(max-width:800px){.lab-grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.lab-grid{grid-template-columns:1fr}}</style>";
+  const head = tr
+    ? `<div class="lab-band-head"><div><span class="eyebrow">QUALIFI LAB</span><h2>Laboratuvardaki diğer projeler</h2><p>QualiFi Lab'de geliştirdiğimiz, her biri kendi markası ve yol haritasıyla ilerleyen projeler.</p></div><a class="text-link" href="/projeler">Tüm projeler ${ARROW}</a></div>`
+    : `<div class="lab-band-head"><div><span class="eyebrow">QUALIFI LAB</span><h2>Other projects in the lab</h2><p>Projects we develop at QualiFi Lab, each with its own brand and roadmap.</p></div><a class="text-link" href="/projeler">All projects ${ARROW}</a></div>`;
+  return `${style}<section class="wrap lab-band" aria-label="QualiFi Lab">${head}<div class="lab-grid">${cards}</div></section>`;
+}
+
 export function enhancePage(route: string, html: string): string {
   const tr = isTurkish(html);
   let out = html;
@@ -121,6 +145,10 @@ export function enhancePage(route: string, html: string): string {
 
   // Footer: a site map on every page.
   if (!out.includes('class="footer-links"')) out = out.replace(/(<footer class="footer wrap">[\s\S]*?<\/span>)/, `$1${footerLinks(tr)}`);
+
+  if (BUSINESS_HOME.has(route) && !out.includes('class="wrap lab-band"')) {
+    out = out.replace('<footer class="footer wrap">', `${labBand(tr)}<footer class="footer wrap">`);
+  }
 
   if (BUSINESS_HOME.has(route)) out = businessHero(out, tr);
   if (BANK_HOME.has(route)) out = bankHero(out, tr);
