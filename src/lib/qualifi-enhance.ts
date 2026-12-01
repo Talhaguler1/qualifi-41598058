@@ -112,6 +112,7 @@ const LAB_LINES: Record<string, { tr: string; en: string }> = {
   budventure: { tr: "Değişim öğrencileri için bütçe", en: "Budgeting for exchange students" },
   akis: { tr: "Trafik dijital ikizi araştırması", en: "Traffic digital twin research" },
   nefes: { tr: "Çevrimdışı kavşak emisyon tahmini", en: "Offline intersection emission estimates" },
+  "endgame-arena": { tr: "Satranç oyunsonu antrenmanı, yayında", en: "Chess endgame training, live" },
 };
 
 function labBand(tr: boolean): string {

@@ -56,6 +56,16 @@ export const LAB_PROJECTS: LabProject[] = [
     paths: [""],
     colors: { bg: "#073B4C", fg: "#E6F4FF", accent: "#06D6A0" },
   },
+  {
+    slug: "endgame-arena",
+    name: "Endgame Arena",
+    kind: "Satranç · Yayında",
+    tagline: "Şah, kale ve piyon oyunsonlarını gerçek bir satranç motoruna karşı çalışarak ilerlemeni takip et.",
+    stage: "Yayında: beta",
+    lang: "tr",
+    paths: [""],
+    colors: { bg: "#0e1220", fg: "#e2e8f0", accent: "#cdbcf5" },
+  },
 ];
 
 export function labProject(slug: string): LabProject {

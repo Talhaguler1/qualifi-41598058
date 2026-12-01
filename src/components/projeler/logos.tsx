@@ -40,6 +40,25 @@ export function NefesLogo({ className = "h-10" }: { className?: string }) {
   );
 }
 
+export function EndgameArenaLogo({ className = "h-10" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 260 64" className={className} role="img" aria-label="Endgame Arena">
+      {/* The app's own king icon (from its favicon), followed by the wordmark. */}
+      <rect x="4" y="8" width="48" height="48" rx="11" fill="#0e1220" stroke="#2a3346" />
+      <g transform="translate(28 32) scale(1.08) translate(-16 -16)" fill="#cdbcf5">
+        <rect x="14.4" y="2" width="3.2" height="8" rx="1.3" />
+        <rect x="11.8" y="3.7" width="8.4" height="2.8" rx="1.3" />
+        <circle cx="16" cy="11.4" r="3.5" />
+        <path d="M11.4 14.2 C10.2 18 9.4 21.4 9 24.6 L23 24.6 C22.6 21.4 21.8 18 20.6 14.2 C19 15.6 13 15.6 11.4 14.2 Z" />
+        <rect x="7.4" y="24" width="17.2" height="4" rx="1.8" />
+      </g>
+      <text x="64" y="42" fill="#e2e8f0" fontFamily="'Schibsted Grotesk Variable', system-ui, sans-serif" fontWeight="700" fontSize="25">
+        Endgame <tspan fill="#f0b429">Arena</tspan>
+      </text>
+    </svg>
+  );
+}
+
 export function LabMark({ className = "h-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} role="img" aria-label="QualiFi Lab">

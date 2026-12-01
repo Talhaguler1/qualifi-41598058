@@ -51,6 +51,8 @@ import { Route as ProjelerAkisSitemapDotxmlRouteImport } from './routes/projeler
 import { Route as ProjelerBudventureIndexRouteImport } from './routes/projeler/budventure/index'
 import { Route as ProjelerBudventurePartnersRouteImport } from './routes/projeler/budventure/partners'
 import { Route as ProjelerBudventureSitemapDotxmlRouteImport } from './routes/projeler/budventure/sitemap[.]xml'
+import { Route as ProjelerEndgameArenaIndexRouteImport } from './routes/projeler/endgame-arena/index'
+import { Route as ProjelerEndgameArenaSitemapDotxmlRouteImport } from './routes/projeler/endgame-arena/sitemap[.]xml'
 import { Route as ProjelerNefesIndexRouteImport } from './routes/projeler/nefes/index'
 import { Route as ProjelerNefesSitemapDotxmlRouteImport } from './routes/projeler/nefes/sitemap[.]xml'
 import { Route as ProjelerSpotraIndexRouteImport } from './routes/projeler/spotra/index'
@@ -282,6 +284,18 @@ const ProjelerBudventureSitemapDotxmlRoute =
     path: '/projeler/budventure/sitemap.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjelerEndgameArenaIndexRoute =
+  ProjelerEndgameArenaIndexRouteImport.update({
+    id: '/projeler/endgame-arena/',
+    path: '/projeler/endgame-arena/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerEndgameArenaSitemapDotxmlRoute =
+  ProjelerEndgameArenaSitemapDotxmlRouteImport.update({
+    id: '/projeler/endgame-arena/sitemap.xml',
+    path: '/projeler/endgame-arena/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjelerNefesIndexRoute = ProjelerNefesIndexRouteImport.update({
   id: '/projeler/nefes/',
   path: '/projeler/nefes/',
@@ -421,10 +435,12 @@ export interface FileRoutesByFullPath {
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/endgame-arena/': typeof ProjelerEndgameArenaIndexRoute
   '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
@@ -482,10 +498,12 @@ export interface FileRoutesByTo {
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis': typeof ProjelerAkisIndexRoute
   '/projeler/budventure': typeof ProjelerBudventureIndexRoute
+  '/projeler/endgame-arena': typeof ProjelerEndgameArenaIndexRoute
   '/projeler/nefes': typeof ProjelerNefesIndexRoute
   '/projeler/spotra': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
@@ -544,10 +562,12 @@ export interface FileRoutesById {
   '/projeler/akis/sitemap.xml': typeof ProjelerAkisSitemapDotxmlRoute
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
+  '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
+  '/projeler/endgame-arena/': typeof ProjelerEndgameArenaIndexRoute
   '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
@@ -607,10 +627,12 @@ export interface FileRouteTypes {
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/endgame-arena/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
+    | '/projeler/endgame-arena/'
     | '/projeler/nefes/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
@@ -668,10 +690,12 @@ export interface FileRouteTypes {
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/endgame-arena/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis'
     | '/projeler/budventure'
+    | '/projeler/endgame-arena'
     | '/projeler/nefes'
     | '/projeler/spotra'
     | '/api/admin/leads/export'
@@ -729,10 +753,12 @@ export interface FileRouteTypes {
     | '/projeler/akis/sitemap.xml'
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
+    | '/projeler/endgame-arena/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
+    | '/projeler/endgame-arena/'
     | '/projeler/nefes/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
@@ -791,10 +817,12 @@ export interface RootRouteChildren {
   ProjelerAkisSitemapDotxmlRoute: typeof ProjelerAkisSitemapDotxmlRoute
   ProjelerBudventurePartnersRoute: typeof ProjelerBudventurePartnersRoute
   ProjelerBudventureSitemapDotxmlRoute: typeof ProjelerBudventureSitemapDotxmlRoute
+  ProjelerEndgameArenaSitemapDotxmlRoute: typeof ProjelerEndgameArenaSitemapDotxmlRoute
   ProjelerNefesSitemapDotxmlRoute: typeof ProjelerNefesSitemapDotxmlRoute
   ProjelerSpotraSitemapDotxmlRoute: typeof ProjelerSpotraSitemapDotxmlRoute
   ProjelerAkisIndexRoute: typeof ProjelerAkisIndexRoute
   ProjelerBudventureIndexRoute: typeof ProjelerBudventureIndexRoute
+  ProjelerEndgameArenaIndexRoute: typeof ProjelerEndgameArenaIndexRoute
   ProjelerNefesIndexRoute: typeof ProjelerNefesIndexRoute
   ProjelerSpotraIndexRoute: typeof ProjelerSpotraIndexRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -1107,6 +1135,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerBudventureSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/endgame-arena/': {
+      id: '/projeler/endgame-arena/'
+      path: '/projeler/endgame-arena'
+      fullPath: '/projeler/endgame-arena/'
+      preLoaderRoute: typeof ProjelerEndgameArenaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/endgame-arena/sitemap.xml': {
+      id: '/projeler/endgame-arena/sitemap.xml'
+      path: '/projeler/endgame-arena/sitemap.xml'
+      fullPath: '/projeler/endgame-arena/sitemap.xml'
+      preLoaderRoute: typeof ProjelerEndgameArenaSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projeler/nefes/': {
       id: '/projeler/nefes/'
       path: '/projeler/nefes'
@@ -1282,10 +1324,13 @@ const rootRouteChildren: RootRouteChildren = {
   ProjelerAkisSitemapDotxmlRoute: ProjelerAkisSitemapDotxmlRoute,
   ProjelerBudventurePartnersRoute: ProjelerBudventurePartnersRoute,
   ProjelerBudventureSitemapDotxmlRoute: ProjelerBudventureSitemapDotxmlRoute,
+  ProjelerEndgameArenaSitemapDotxmlRoute:
+    ProjelerEndgameArenaSitemapDotxmlRoute,
   ProjelerNefesSitemapDotxmlRoute: ProjelerNefesSitemapDotxmlRoute,
   ProjelerSpotraSitemapDotxmlRoute: ProjelerSpotraSitemapDotxmlRoute,
   ProjelerAkisIndexRoute: ProjelerAkisIndexRoute,
   ProjelerBudventureIndexRoute: ProjelerBudventureIndexRoute,
+  ProjelerEndgameArenaIndexRoute: ProjelerEndgameArenaIndexRoute,
   ProjelerNefesIndexRoute: ProjelerNefesIndexRoute,
   ProjelerSpotraIndexRoute: ProjelerSpotraIndexRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

@@ -41,6 +41,8 @@ export type ProjectContent = {
   cta: { title: string; text: string; label: string; href: string };
   /** Optional link to a working demo, shown as the main hero button. */
   demo?: { label: string; href: string; note?: string };
+  /** Optional quick links (e.g. a live app's pages), shown right after the hero. */
+  links?: { title: string; items: { label: string; href: string; text: string }[] };
 };
 
 const LABELS = {
@@ -87,6 +89,21 @@ export function ProjectPage({ theme: t, content: c }: { theme: ProjectTheme; con
           </a>
         )}
       </section>
+
+      {c.links ? (
+        <Block title={c.links.title} display={display}>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {c.links.items.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="block h-full rounded-2xl border p-5 transition-transform hover:-translate-y-0.5" style={card}>
+                  <span className="font-bold" style={{ color: t.ink }}>{l.label} →</span>
+                  <span className="mt-1 block text-sm leading-relaxed" style={{ color: t.muted }}>{l.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
 
       <Block title={c.problemTitle} display={display}>
         <div className="grid gap-4 md:grid-cols-3">
