@@ -225,7 +225,9 @@ export function LiveUpdate({ outcome, asOf, onAdvice }: { outcome: EventOutcome;
         <div>
           <b>
             {warning
-              ? L(`${formatDateTr(tight.weekStart)} haftasında nakit sıkışıyor`, `Cash gets tight in the week of ${formatDateTr(tight.weekStart)}`)
+              ? tight.balanceLow < 0
+                ? L(`${formatDateTr(tight.weekStart)} haftasında nakit sıkışıyor`, `Cash gets tight in the week of ${formatDateTr(tight.weekStart)}`)
+                : L(`${formatDateTr(tight.weekStart)} haftasında nakit tamponu inceliyor`, `The cash cushion gets thin in the week of ${formatDateTr(tight.weekStart)}`)
               : event.kind === "paid"
                 ? L("Nakit tahmini güncellendi", "Cash forecast updated")
                 : L("Nakit hâlâ yeterli", "Cash is still sufficient")}

@@ -354,7 +354,7 @@
 .qd-cell:hover, .qd-cell:focus { border-color: var(--qd-line); background: var(--qd-card); }
 .qd-row--review { background: #fdf6e7; }
 .qd-row--paid td { color: var(--qd-muted); }
-@media (max-width: 640px) { .qd-account__email { display: none; } }
+@media (max-width: 640px) { .qd-account__email { max-width: 120px; } }
 
 /* ---------- home: agent first, then story cards ---------- */
 .qd-home { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 36px) 64px; }
@@ -684,3 +684,21 @@
   .qd-tabbar__add:active svg { transform: scale(0.92); }
   .qd-tabbar__add span { font-size: 11px; font-weight: 700; }
 }
+
+/* Workspace panel: section links, empty state, follow-ups, form errors, wider table cells */
+.qd-sectionnav { display: flex; gap: 6px; overflow-x: auto; padding: 10px clamp(16px, 3vw, 36px); background: var(--qd-paper); border-bottom: 1px solid var(--qd-line); }
+.qd-sectionnav a { white-space: nowrap; font-size: 13px; padding: 6px 12px; border-radius: 999px; color: var(--qd-ink-2); text-decoration: none; border: 1px solid var(--qd-line); background: var(--qd-card); }
+.qd-sectionnav a:hover { background: var(--qd-soft); }
+[id^="qd-"] { scroll-margin-top: 96px; }
+.qd-empty { padding: 14px 16px; border: 1px dashed var(--qd-line); border-radius: 14px; background: var(--qd-soft); }
+.qd-empty p { margin: 6px 0 0; color: var(--qd-muted); font-size: 13.5px; }
+.qd-followups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.qd-followups li { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 12px; border: 1px solid var(--qd-line); border-radius: 12px; }
+.qd-followups li small { display: block; color: var(--qd-muted); margin-top: 2px; }
+.qd-followups__draft { margin: 8px 0 0; font-size: 13px; color: var(--qd-ink-2); background: var(--qd-soft); border-radius: 8px; padding: 8px 10px; }
+.qd-side-pick { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; margin-bottom: 10px; color: #dfe9da; }
+.qd-formerr { margin: 0; padding: 8px 12px 8px 26px; border-radius: 10px; background: #fdecea; color: #9b2c1f; font-size: 13px; }
+.qd-table .qd-row--group td { background: var(--qd-soft); font-size: 13px; }
+.qd-table td.qd-wrap { white-space: normal; word-break: break-word; }
+.qd-cell--wrap { width: 100%; min-width: 150px; resize: vertical; font: inherit; line-height: 1.35; white-space: normal; }
+@media (max-width: 640px) { .qd-sectionnav { padding: 8px 12px; } .qd-followups li { flex-direction: column; } }

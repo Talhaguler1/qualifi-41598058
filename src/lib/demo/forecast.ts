@@ -244,6 +244,23 @@ const fmt = (n: number) => (isEnglish() ? `TRY ${n.toLocaleString("en-US")}` : `
 
 /** What the agent proposes today. Nothing is sent automatically; the user approves each message. */
 export function agentActions(snap: Snapshot, limit = 12): AgentAction[] {
+  // One line per customer (the same firm must not be called twice from the list), and at most
+  // 3 of each kind, so the queue shows the agent's different jobs side by side.
+  const seen = new Set<string>();
+  const perKind: Record<string, number> = {};
+  const out: AgentAction[] = [];
+  for (const a of rawAgentActions(snap)) {
+    if (seen.has(a.customer.id)) continue;
+    if ((perKind[a.kind] ?? 0) >= 3) continue;
+    seen.add(a.customer.id);
+    perKind[a.kind] = (perKind[a.kind] ?? 0) + 1;
+    out.push(a);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+function rawAgentActions(snap: Snapshot): AgentAction[] {
   const actions: AgentAction[] = [];
   for (const inflow of expectedInflows(snap)) {
     const r = inflow.receivable;
@@ -259,7 +276,9 @@ export function agentActions(snap: Snapshot, limit = 12): AgentAction[] {
         customer: inflow.customer,
         receivable: r,
         dueInDays,
-        reason: L(`${formatDateTr(r.dueDate)} vadeli ${label} ödenmedi. Karşılıksız ${label} için hemen görüşme önerilir.`, `The ${label} due ${formatDateTr(r.dueDate)} was not paid. Call about the bounced ${label} right away.`),
+        reason: r.kind === "cheque"
+          ? L(`${formatDateTr(r.dueDate)} vadeli çek karşılıksız çıktı. Hemen görüşme önerilir.`, `The cheque due ${formatDateTr(r.dueDate)} bounced. Call right away.`)
+          : L(`${formatDateTr(r.dueDate)} vadeli senet ödenmedi; protesto edilmeden önce hemen görüşme önerilir.`, `The promissory note due ${formatDateTr(r.dueDate)} was not paid. Call right away, before it is protested.`),
         draftMessage: L(
           `Merhaba, ${formatDateTr(r.dueDate)} vadeli ${fmt(r.amount)} tutarlı ${label} ödenmedi. Bugün bir ödeme planı konuşabilir miyiz?`,
           `Hello, the ${fmt(r.amount)} ${label} due ${formatDateTr(r.dueDate)} was not paid. Could we agree a payment plan today?`,
@@ -275,8 +294,8 @@ export function agentActions(snap: Snapshot, limit = 12): AgentAction[] {
         receivable: r,
         dueInDays,
         reason: L(
-          `${label.charAt(0).toUpperCase() + label.slice(1)} ${dueInDays} gün sonra vadede; keşidecinin ödemeleri gecikiyor, karşılıksız riski var.`,
-          `${label.charAt(0).toUpperCase() + label.slice(1)} due in ${dueInDays} days; the drawer is paying late, so it may bounce.`,
+          r.kind === "cheque" ? `Çek ${dueInDays} gün sonra vadede; keşidecinin ödemeleri gecikiyor, karşılıksız çıkma riski var.` : `Senet ${dueInDays} gün sonra vadede; borçlunun ödemeleri gecikiyor, ödenmeme riski var.`,
+          r.kind === "cheque" ? `Cheque due in ${dueInDays} days; the drawer is paying late, so it may bounce.` : `Promissory note due in ${dueInDays} days; the debtor is paying late, so it may go unpaid.`,
         ),
         draftMessage: L(
           `Merhaba, ${formatDateTr(r.dueDate)} vadeli ${fmt(r.amount)} tutarlı ${label} için hesabınızda karşılık bulunacağını teyit edebilir misiniz? Teşekkürler.`,
@@ -328,12 +347,7 @@ export function agentActions(snap: Snapshot, limit = 12): AgentAction[] {
     }
   }
   const order = { promise_check: 0, escalate: 1, instrument_check: 2, reminder: 3 } as const;
-  // At most 3 of each kind, so the queue shows the agent's different jobs side by side.
-  const perKind: Record<string, number> = {};
-  return actions
-    .sort((a, b) => order[a.kind] - order[b.kind] || b.receivable.amount - a.receivable.amount)
-    .filter((a) => (perKind[a.kind] = (perKind[a.kind] ?? 0) + 1) <= 3)
-    .slice(0, limit);
+  return actions.sort((a, b) => order[a.kind] - order[b.kind] || b.receivable.amount - a.receivable.amount);
 }
 
 /** How well the outlook made on `from` predicted the money that actually arrived before `to`. */

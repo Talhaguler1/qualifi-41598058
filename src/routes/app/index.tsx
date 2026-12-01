@@ -73,7 +73,7 @@ function AppHome() {
   if (identity.role === "banker" && identity.region && identity.bankerNo) {
     return <BankPanel region={identity.region} banker={identity.bankerNo} date={date} onDate={setDate} onBanker={() => undefined} lockBanker accountSlot={slot} />;
   }
-  if (identity.role === "blank") return <WorkspacePanel userId={session.user.id} token={token} title={identity.company ?? "Çalışma alanım"} accountSlot={slot} />;
+  if (identity.role === "blank") return <WorkspacePanel userId={session.user.id} token={token} title={identity.company ?? "Çalışma alanım"} accountSlot={slot} email={state.email} />;
 
   return (
     <div className="qd">

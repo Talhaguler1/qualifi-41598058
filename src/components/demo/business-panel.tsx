@@ -270,7 +270,7 @@ export function BusinessPanel({ tenant, date, onDate, accountSlot }: { tenant: s
       value: money(bankCash),
       text: offers.length
         ? L(`3 bankada toplam nakit (${money(balance)} Banka A'da). Banka A'dan yeni bir teklif var.`, `Total cash at 3 banks (${money(balance)} at Banka A). A new offer from Banka A is waiting.`)
-        : L(`3 bankada toplam nakit; ${money(balance)} Banka A ana hesabında. Teklif isteyin, karnenizi paylaşın.`, `Total cash at 3 banks; ${money(balance)} in the main Banka A account. Ask for quotes, share your scorecard.`),
+        : L(`3 bankada toplam nakit; ${money(balance)} Banka A ana hesabında. Teklif isteyin, karnenizi paylaşın. Banka paylaşımı ve teklif yalnız demoda; gerçek hesapta pilotta açılacak.`, `Total cash at 3 banks; ${money(balance)} in the main Banka A account. Ask for quotes, share your scorecard. Bank sharing and offers are demo-only; they open in the pilot.`),
       tone: "accent",
       cta: offers.length ? L("Teklifi gör", "See the offer") : L("Aç", "Open"),
     },
@@ -297,6 +297,7 @@ export function BusinessPanel({ tenant, date, onDate, accountSlot }: { tenant: s
       <main className="qd-home">
         <AgentHero
           title={L("QualiFi ajanı", "QualiFi agent")}
+          note={L("Demo · ajana soru sorma gerçek hesapta pilotta", "Demo · asking the agent opens in the pilot")}
           headline={briefing.headline}
           tone={briefing.tone}
           points={[]}

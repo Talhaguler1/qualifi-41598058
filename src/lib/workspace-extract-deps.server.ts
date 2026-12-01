@@ -3,7 +3,7 @@ import { Output, streamText, type ModelMessage } from "ai";
 import * as XLSX from "xlsx";
 import { createLovableAiGatewayRunIdFetch } from "@/lib/ai/run-id.server";
 import {
-  EXTRACT_INSTRUCTIONS, extractionSchema, type ExtractInput, type ExtractStore, type Extractor, type CommitmentRow,
+  EXTRACT_INSTRUCTIONS, contextText, extractionSchema, type ExtractInput, type ExtractStore, type Extractor, type CommitmentRow, type OwnerProfile, type OpenReceivable,
 } from "@/lib/workspace-extract.server";
 
 export const EXTRACT_TEXT_MODEL = "openai/gpt-6-luna";
@@ -11,8 +11,11 @@ export const EXTRACT_IMAGE_MODEL = "openai/gpt-6-luna";
 /** Kept for compatibility; text documents use this model. */
 export const EXTRACT_MODEL = EXTRACT_TEXT_MODEL;
 
-export function pickExtractModel(type: ExtractInput["type"]): { model: string; effort: "low" | "medium" } {
-  return type === "image" ? { model: EXTRACT_IMAGE_MODEL, effort: "medium" } : { model: EXTRACT_TEXT_MODEL, effort: "low" };
+export function pickExtractModel(type: ExtractInput["type"], kind?: ExtractInput["kind"]): { model: string; effort: "low" | "medium" } {
+  if (type === "image") return { model: EXTRACT_IMAGE_MODEL, effort: "medium" };
+  // Chats (relative dates, splits, matching to listed invoices) and contracts (which side pays) need more reasoning.
+  if (kind === "whatsapp" || kind === "contract") return { model: EXTRACT_TEXT_MODEL, effort: "medium" };
+  return { model: EXTRACT_TEXT_MODEL, effort: "low" };
 }
 
 export function spreadsheetToText(bytes: Uint8Array): string {
@@ -29,14 +32,15 @@ export function createExtractor(apiKey: string, signal?: AbortSignal): Extractor
       headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
       fetch: runIdFetch.fetch,
     });
-    const intro = `Dosya adı: ${input.name}\nDosya türü: ${input.kind}\nBu belgedeki taahhütleri çıkar.`;
+    const ctx = contextText(input.context);
+    const intro = `${ctx ? `${ctx}\n\n` : ""}Dosya adı: ${input.name}\nDosya türü: ${input.kind}\nBu belgedeki taahhütleri çıkar.`;
     const content: Extract<ModelMessage, { role: "user" }>["content"] =
       input.type === "text"
         ? [{ type: "text", text: `${intro}\n\n--- BELGE ---\n${input.text}` }]
         : input.type === "image"
           ? [{ type: "text", text: intro }, { type: "image", image: `data:${input.mediaType};base64,${input.base64}` }]
           : [{ type: "text", text: intro }, { type: "file", filename: input.name, data: input.base64, mediaType: "application/pdf" }];
-    const pick = pickExtractModel(input.type);
+    const pick = pickExtractModel(input.type, input.kind);
     let failure: unknown;
     const result = streamText({
       model: provider.responses(pick.model),
@@ -80,6 +84,31 @@ export async function createExtractStore(): Promise<ExtractStore> {
       const { data, error } = await supabaseAdmin.storage.from("workspace-files").download(path);
       if (error || !data) throw error ?? new Error("missing");
       return new Uint8Array(await data.arrayBuffer());
+    },
+    async ownerProfile(userId): Promise<OwnerProfile | null> {
+      const { data, error } = await supabaseAdmin.auth.admin.getUserById(userId);
+      if (error || !data.user) return null;
+      const um = (data.user.user_metadata ?? {}) as Record<string, unknown>;
+      const am = (data.user.app_metadata ?? {}) as Record<string, unknown>;
+      const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 160) : null);
+      return {
+        company: str(um["qualifi_profile_company"]) ?? str(am["qualifi_company"]) ?? str(um["company"]),
+        taxId: str(um["qualifi_profile_tax_id"]),
+        person: str(um["qualifi_profile_person"]),
+        phone: str(um["qualifi_profile_phone"]),
+      };
+    },
+    async openReceivables(userId, excludeFileId): Promise<OpenReceivable[]> {
+      const { data, error } = await supabaseAdmin.from("qualifi_commitments")
+        .select("id,counterparty,amount,due_date,evidence,file_id")
+        .eq("user_id", userId).eq("direction", "in").neq("status", "paid")
+        .order("due_date", { ascending: true }).limit(400);
+      if (error) throw error;
+      return ((data ?? []) as OpenReceivable[]).filter((r) => r.file_id !== excludeFileId);
+    },
+    async updateCommitment(id, userId, patch) {
+      const { error } = await supabaseAdmin.from("qualifi_commitments").update(patch).eq("id", id).eq("user_id", userId);
+      if (error) throw error;
     },
     async replaceCommitments(fileId, userId, rows: CommitmentRow[]) {
       const del = await supabaseAdmin.from("qualifi_commitments").delete().eq("file_id", fileId).eq("user_id", userId);

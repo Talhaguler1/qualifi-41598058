@@ -33,7 +33,7 @@ function PrivacyPage() {
       <div className="mx-auto max-w-3xl px-6 py-14">
         <a href="/" className="text-sm font-semibold underline-offset-4 hover:underline">← QualiFi</a>
         <h1 className="mt-6 text-3xl font-semibold tracking-tight">Gizlilik politikası</h1>
-        <p className="mt-2 text-sm opacity-70">Son güncelleme: 20 Kasım 2026</p>
+        <p className="mt-2 text-sm opacity-70">Son güncelleme: 1 Aralık 2026</p>
 
         <Section title="Kısaca">
           <p>
@@ -45,9 +45,9 @@ function PrivacyPage() {
 
         <Section title="Hangi verileri işliyoruz">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b>Hesap bilgileri:</b> hesap açarken verdiğiniz ad, e-posta adresi ve şirket bilgileri.</li>
+            <li><b>Hesap bilgileri:</b> hesap açarken ve panelde verdiğiniz ad, e-posta adresi, şirket unvanı, vergi numarası ve isteğe bağlı WhatsApp numarası. Belgelerde hangi tarafın siz olduğunu anlamak için kullanılır.</li>
             <li><b>Form bilgileri:</b> pilot ya da iletişim formlarına yazdığınız ad, e-posta, kurum ve mesaj.</li>
-            <li><b>Yüklediğiniz belgeler:</b> fatura, sözleşme ve benzeri belgelerden ödeme tarihi ve tutar gibi alanlar.</li>
+            <li><b>Yüklediğiniz belgeler:</b> fatura, sözleşme, alacak listesi ve dışa aktarılmış WhatsApp sohbeti gibi belgelerden ödeme tarihi, tutar ve karşı taraf gibi alanlar. Bu belgelerde işletmenizin müşterilerine ait bilgiler bulunabilir; bu bilgiler için veri sorumlusu işletmedir, QualiFi onları işletme adına ve yalnızca işletmenin nakit takibi için işler.</li>
             <li>
               <b>WhatsApp mesajları:</b> bir işletme WhatsApp Business hesabını QualiFi'ye bağlarsa, o hesaba gelen mesajlar
               Meta'nın WhatsApp Business Platformu üzerinden bize iletilir. Bu mesajlardan yalnızca ödeme sözü, tarih ve tutar
@@ -78,6 +78,24 @@ function PrivacyPage() {
           <p>
             Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Bankalarla paylaşım yalnızca işletme bunu açıkça seçtiğinde ve
             seçtiği kapsamda yapılır; müşteri isimleri, vergi numaraları ve ham konuşmalar paylaşılmaz.
+          </p>
+        </Section>
+
+        <Section id="banka" title="Banka paneli, sohbet ve görüşme analizi">
+          <p>
+            <b>Bugün:</b> banka paneli yalnızca demoda, örnek verilerle çalışır. QualiFi, bir banka ile müşterisi arasındaki WhatsApp
+            yazışmalarını ya da telefon görüşmelerini kaydetmez ve analiz etmez; sesli görüşme kaydı yapılmaz.
+          </p>
+          <p>
+            <b>İşletmenin bankayla paylaştığı özet:</b> bir işletme ödeme karnesini veya nakit özetini bir bankayla paylaşmayı seçerse
+            bu verinin sorumlusu işletmedir. Aktarım yalnızca işletmenin açık izniyle ve özet hâlinde yapılır; işletmenin
+            müşterilerinin isimleri, vergi numaraları ve ham mesajlar aktarılmaz. İşletme izni istediği an geri alabilir.
+          </p>
+          <p>
+            <b>Bir banka pilotunda:</b> bankanın kendi müşterileriyle yaptığı yazışma veya görüşmelerin analizi gündeme gelirse, bu
+            işlemler başlamadan önce banka ile birlikte veri sorumlusunun kim olacağı, hukuki sebep, saklama süresi ve ilgili
+            kişilere yapılacak aydınlatma yazılı olarak belirlenecek ve bu sayfa güncellenecektir. Sesli görüşme kaydı yapılacaksa
+            ilgili kişi kayıt başlamadan önce bilgilendirilir. Bu hazırlık tamamlanmadan böyle bir analiz yapılmaz.
           </p>
         </Section>
 

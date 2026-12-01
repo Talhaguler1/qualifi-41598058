@@ -49,12 +49,12 @@ export const DEFAULT_DEMO_DATE: DemoDate = "2026-11-24";
 export const DEMO_DATE_LABELS: Record<DemoDate, string> = {
   "2026-10-27": "4 hafta önce",
   "2026-11-10": "2 hafta önce",
-  "2026-11-24": "Bugün · sunum günü",
+  "2026-11-24": "Bugün",
 };
 const DEMO_DATE_LABELS_EN: Record<DemoDate, string> = {
   "2026-10-27": "4 weeks ago",
   "2026-11-10": "2 weeks ago",
-  "2026-11-24": "Today · presentation day",
+  "2026-11-24": "Today",
 };
 export const demoDateLabel = (d: DemoDate): string => (isEnglish() ? DEMO_DATE_LABELS_EN[d] : DEMO_DATE_LABELS[d]);
 

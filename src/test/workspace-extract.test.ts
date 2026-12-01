@@ -3,7 +3,7 @@ import { handleExtract, normalizeItems, trimEvidence, type ExtractStore, type Ex
 
 const FID = "11111111-2222-4333-8444-555555555555";
 const file = (over: Partial<WorkspaceFile> = {}): WorkspaceFile => ({ id: FID, user_id: "u1", kind: "whatsapp", storage_path: "u1/chat.txt", original_name: "chat.txt", status: "uploaded", ...over });
-const item = (over: Partial<ExtractedItem> = {}): ExtractedItem => ({ counterparty: "Rako Gıda", direction: "in", amount: 1000, currency: "TRY", due_date: "2026-11-20", kind: "promise", confidence: 0.9, evidence: "cuma gönderiyoruz", needs_review: false, ...over });
+const item = (over: Partial<ExtractedItem> = {}): ExtractedItem => ({ counterparty: "Rako Gıda", direction: "in", amount: 1000, currency: "TRY", due_date: "2026-11-20", kind: "promise", confidence: 0.9, evidence: "cuma gönderiyoruz", needs_review: false, reference: null, link_ref: null, instrument: null, paid_date: null, ...over });
 
 function setup(opts: { f?: WorkspaceFile | null; bytes?: Uint8Array; downloadFails?: boolean } = {}) {
   const statuses: [string, string | null][] = [];
@@ -50,7 +50,7 @@ describe("workspace extract", () => {
     const { store, statuses, db } = setup();
     const r = await handleExtract(req({ file_id: FID }, "good"), { store, extract: async () => [item(), item({ amount: 50 })], toText });
     expect(r.status).toBe(200);
-    expect(await r.json()).toEqual({ status: "extracted", count: 2 });
+    expect(await r.json()).toEqual({ status: "extracted", count: 2, linked: 0, unmatched: [] });
     expect(db.map((d) => d.counterparty)).toEqual(["Rako Gıda", "Rako Gıda"]);
     expect(statuses.map((s) => s[0])).toEqual(["processing", "extracted"]);
   });

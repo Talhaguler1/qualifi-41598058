@@ -247,7 +247,7 @@ export function askAgent(snap: Snapshot, question: string): AgentAnswer {
     }
     case "call":
     case "overdue": {
-      const actions = agentActions(snap, 5);
+      const actions = agentActions(snap, 8);
       return {
         intent,
         text: actions.length
