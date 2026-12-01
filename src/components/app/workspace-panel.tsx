@@ -203,6 +203,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
   const unmarkPaid = (c: CommitmentRow) => update(c.id, { status: "open", paid_at: null, evidence: withMeta(c.evidence, { paidMarkedAt: undefined }) });
 
   const remove = async (id: string) => {
+    if (!window.confirm("Bu satır kalıcı olarak silinecek. Devam edilsin mi?")) return;
     const { error } = await supabase.from("qualifi_commitments").delete().eq("id", id);
     if (error) setToast("Silinemedi.");
     void load();
@@ -230,7 +231,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
   };
 
   const deleteAll = async () => {
-    if (!window.confirm("Yüklediğiniz tüm dosyalar ve çıkarılan bütün taahhütler kalıcı olarak silinecek. Bu geri alınamaz. Devam edilsin mi?")) return;
+    if (!window.confirm("Yüklediğiniz tüm dosyalar, çıkarılan taahhütler (sözler ve vade değişiklikleri dahil) ve WhatsApp kayıtları kalıcı olarak silinecek. Şirket bilgileriniz ve bakiye ayarınız silinmez. Bu geri alınamaz. Devam edilsin mi?")) return;
     const listed = await supabase.storage.from("workspace-files").list(userId, { limit: 1000 });
     const paths = (listed.data ?? []).map((o) => `${userId}/${o.name}`);
     if (paths.length) await supabase.storage.from("workspace-files").remove(paths);
@@ -319,13 +320,13 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
                   <small>
                     {cover.ratio === null
                       ? "Önümüzdeki 4 haftada planlı ödeme yok."
-                      : `4 haftada beklenen ${money(cover.inflow)} tahsilat, ${money(cover.outflow)} ödemenin %${Math.round(cover.ratio * 100)}'ünü karşılıyor. Kontrol bekleyen ve vadesi geçmiş tahsilatlar sayılmazsa: %${Math.round((cover.ratioSure ?? 0) * 100)}.`}
+                      : `4 haftada beklenen ${money(cover.inflow)} tahsilat ile ${money(cover.outflow)} ödemenin karşılanma oranı %${Math.round(cover.ratio * 100)}. Kontrol bekleyen ve vadesi geçmiş tahsilatlar sayılmazsa oran %${Math.round((cover.ratioSure ?? 0) * 100)}.`}
                   </small>
                 </div>
                 <div className={`qd-decide__item${need ? " qd-decide__item--alert" : ""}`}>
                   <span>Finansman ihtiyacı</span>
                   <b className="qd-num">{need ? money(need.amount) : "Yok"}</b>
-                  <small>{need ? `${formatDateTr(need.weekStart)} haftasında, temkinli hesapla. Bankanızla şimdiden konuşun: kısa vadeli kredi, çek/senet iskontosu veya limit artışı genelde birkaç hafta sürer.` : `${OUTLOOK_WEEKS} hafta boyunca temkinli bakiye artıda kalıyor.`}</small>
+                  <small>{need ? `${formatDateTr(need.weekStart)} haftasında, temkinli hesapla. Bankanızla şimdiden konuşun; kısa vadeli kredi, çek/senet iskontosu veya limit artışının ne kadar süreceğini bankanız söyleyebilir.` : `${OUTLOOK_WEEKS} hafta boyunca temkinli bakiye artıda kalıyor.`}</small>
                 </div>
               </div>
             )}
@@ -374,7 +375,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
               Temkinli çizgi, kontrol bekleyen ve vadesi geçmiş tahsilatları saymaz. Tahminler şimdilik vade ve söz tarihlerine dayanıyor; ödenmiş faturaları (ödeme tarihiyle) yüklerseniz müşteri karnesi o geçmişten hesaplanır. Çekle verilen sözlerde para çekin vadesinde sayılır.
               {end && !empty ? ` ${OUTLOOK_WEEKS}. hafta sonunda: ${money(end.balance)}.` : ""}
               {outlook.undated.length ? ` ${outlook.undated.length} kalemin tarihi yok; tarih girince takvime eklenir.` : ""}
-              {outlook.foreign.length ? ` ${outlook.foreign.length} döviz kalemi (${[...new Set(outlook.foreign.map((c) => (c.currency ?? "").toUpperCase()))].join(", ")}) TL toplamlarına katılmadı; kur netleşince TL karşılığını yazabilirsiniz.` : ""}
+              {outlook.foreign.length ? ` ${outlook.foreign.length} döviz kalemi (${[...new Set(outlook.foreign.map((c) => (c.currency ?? "").toUpperCase()))].join(", ")}) TL toplamlarına katılmadı; TL olarak izlemek için bu kalemleri silip TL tutarıyla elle ekleyin.` : ""}
               {outlook.duplicates.size ? ` ${outlook.duplicates.size} kalem başka bir belgede de geçiyor gibi görünüyor; "Olası tekrar" satırlarını kontrol edip fazlasını silin.` : ""}
             </p>
           </section>
@@ -383,8 +384,8 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
             <div className="qd-card__head">
               <div>
                 <span className="qd-eyebrow">Taahhütler</span>
-                <h2>Ajanın belgelerden çıkardıkları</h2>
-                <p>Tutar ve tarihleri kontrol edin; yanlışsa üzerine yazın. Vade değişikliği onay ister ve kaydı tutulur. Sarı satırlar sizin onayınızı bekliyor.</p>
+                <h2>Alacak ve ödemeleriniz</h2>
+                <p>Belgelerden çıkarılanlar ve elle ekledikleriniz. Tutar ve tarihleri kontrol edin; yanlışsa üzerine yazın. Vade değişikliği onay ister ve kaydı tutulur. "Kontrol bekliyor" yazan (sarı) satırlar sizin onayınızı bekliyor.</p>
               </div>
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <label style={{ display: "inline-flex", gap: 6, alignItems: "center", fontSize: 13 }}>
@@ -431,7 +432,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
               <label className="qd-drop" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void upload(f); }}>
                 <input type="file" hidden accept=".pdf,.png,.jpg,.jpeg,.xlsx,.csv,.txt" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ""; }} disabled={step?.state === "uploading" || step?.state === "reading"} />
                 <b>Dosyayı buraya bırakın veya seçin</b>
-                <span>Sözleşme (PDF) · Fatura görseli (PNG/JPG) · Excel/CSV (ödenmişler ödeme tarihiyle) · WhatsApp sohbeti (.txt dışa aktarım) · en fazla 10 MB</span>
+                <span>Sözleşme (PDF) · Fatura görseli (PNG/JPG) · Excel/CSV alacak listesi (ödenmiş olanlara ödeme tarihini de ekleyin) · WhatsApp sohbeti (.txt dışa aktarım) · en fazla 10 MB</span>
               </label>
               {step ? (
                 <div className="qd-brief" data-tone={step.state === "failed" ? "alert" : "calm"} role="status">
@@ -443,12 +444,12 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
                 </div>
               ) : null}
               <p style={{ color: "#b9ccb4", fontSize: 12, marginTop: 10 }}>
-                Belgeleriniz yalnız sizin hesabınızda saklanır. Okuma için yapay zekâ kullanılır ve sonuçlar denemeden denemeye değişebilir; ajan emin olmadığı bilgiyi "kontrol bekliyor" olarak işaretler, uydurmaz.
+                Belgeleriniz hesabınıza bağlı saklanır; okunmak için bir yapay zekâ hizmetine gönderilir ve destek için QualiFi yöneticileri görebilir. Okuma sonuçları denemeden denemeye değişebilir; ajan emin olmadığı bilgiyi "kontrol bekliyor" olarak işaretlemeye çalışır, yine de her tutarı ve tarihi kendiniz kontrol edin.
               </p>
             </section>
           ) : null}
           {!readOnly ? <ProfileCard profile={profile} onSave={saveProfile} /> : null}
-          {!readOnly ? <Integrations onRequest={(name) => setToast(`${name} için talebiniz alındı. Bu bağlantı bugün hesabınızda çalışmıyor; pilot kapsamında sizinle birlikte kuracağız.`)} /> : null}
+          {!readOnly ? <Integrations onRequest={(name) => setToast(`${name} için talebinizi aldık; bu bağlantı bugün çalışmıyor. Pilot kapsamında kurulabilirse sizinle iletişime geçeceğiz.`)} /> : null}
           <section className="qd-card">
             <div className="qd-card__head"><h2>Yüklenen dosyalar</h2></div>
             {files.length ? (
@@ -473,7 +474,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
           {!readOnly ? (
             <section className="qd-card">
               <div className="qd-card__head"><h2>Verileriniz</h2></div>
-              <p style={{ color: "var(--qd-muted)", fontSize: 13 }}>Dosyalarınızı ve çıkarılan taahhütleri istediğiniz an tamamen silebilirsiniz. Sözler, vade değişiklikleri ve bakiye hesabınızda saklanır; telefon ve bilgisayarda aynı görünür.</p>
+              <p style={{ color: "var(--qd-muted)", fontSize: 13 }}>Yüklediğiniz dosyaları, çıkarılan taahhütleri (sözler ve vade değişiklikleri dahil) ve WhatsApp kayıtlarını buradan silebilirsiniz. Şirket bilgileriniz, bakiye ve faiz ayarınız hesabınızda kalır; onların da silinmesi için <a href="/gizlilik#veri-silme">gizlilik sayfasındaki adrese</a> yazın.</p>
               <button type="button" className="qd-btn qd-btn--sm" style={{ marginTop: 10, color: "var(--qd-bad)" }} onClick={() => void deleteAll()}>
                 <Trash2 size={13} /> Tüm verilerimi sil
               </button>
@@ -490,8 +491,8 @@ function Onboarding({ onPick }: { onPick: (target: string) => void }) {
   return (
     <section className="qd-card qd-enter qd-onboard">
       <span className="qd-eyebrow">Hoş geldiniz · ilk adım</span>
-      <h2>Ajanınız nasıl başlasın?</h2>
-      <p>Önce şirket bilgilerinizi girin, sonra üç yoldan biriyle başlayın.</p>
+      <h2>Nereden başlamak istersiniz?</h2>
+      <p>Önce <a href="#qd-profil">şirket bilgilerinizi</a> girin, sonra üç yoldan biriyle başlayın.</p>
       <div className="qd-onboard__grid">
         <button type="button" className="qd-onboard__opt" onClick={() => onPick("qd-upload")}>
           <FileUp size={18} />
@@ -501,7 +502,7 @@ function Onboarding({ onPick }: { onPick: (target: string) => void }) {
         <button type="button" className="qd-onboard__opt" onClick={() => onPick("qd-integrations")}>
           <Building2 size={18} />
           <b>Bağlantı talep et</b>
-          <span>ERP, ön muhasebe, e-fatura, banka hesabı veya WhatsApp Business. Bugün hesapta canlı bağlantı yok; pilotta birlikte kuruyoruz.</span>
+          <span>ERP, ön muhasebe, e-fatura, banka hesabı veya WhatsApp Business. Bugün hesapta canlı bağlantı yok; talebinizi alıp pilot kapsamında kurulabilirse sizinle iletişime geçiyoruz.</span>
         </button>
         <a className="qd-onboard__opt" href="/demo/isletme">
           <Sparkles size={18} />
@@ -545,7 +546,7 @@ function ProfileCard({ profile, onSave }: { profile: Profile; onSave: (p: Profil
         >
           {busy ? <Loader2 size={13} className="qd-spin" /> : <Check size={13} />} Kaydet
         </button>
-        <small className="qd-promise__hint">Sohbetlerde sizin yazdıklarınızı ayırmak için adınız ve numaranız kullanılır. Bilgiler yalnız hesabınızda saklanır.</small>
+        <small className="qd-promise__hint">Sohbetlerde sizin yazdıklarınızı ayırmak için adınız ve numaranız kullanılır. Bilgiler hesabınızda saklanır ve yalnızca belgelerinizi okurken kullanılır.</small>
       </div>
     </section>
   );
@@ -598,7 +599,7 @@ function CustomerCards({ cards }: { cards: ReturnType<typeof customerCards> }) {
         <div>
           <span className="qd-eyebrow"><UserCheck size={12} /> Müşteri ödeme karnesi</span>
           <h2>Kim ne kadar borçlu, ne kadar düzenli öder</h2>
-          <p>Yalnız sizin yüklediğiniz kayıtlardan. Not, en az {MIN_HISTORY_FOR_GRADE} ödenmiş fatura olunca verilir: A = %80+ zamanında, B = %60+, C = %40+, D = daha az.</p>
+          <p>Yalnız sizin yüklediğiniz kayıtlardan. Not, en az {MIN_HISTORY_FOR_GRADE} ödenmiş fatura olunca verilir: A = %80+ zamanında ve ortalama gecikme en fazla 5 gün, B = %60+ zamanında, C = %40+, D = daha az.</p>
         </div>
       </div>
       <div className="qd-table-wrap">
@@ -641,7 +642,7 @@ function Integrations({ onRequest }: { onRequest: (name: string) => void }) {
       <div className="qd-card__head">
         <div>
           <h2>Bağlantılar</h2>
-          <p><b>Bugün hesabınızda canlı bağlantı yok.</b> Buradaki düğmeler talep bırakır; bağlantıyı pilotta, sizin izninizle birlikte kuruyoruz. O zamana kadar Excel/CSV dışa aktarımı ve WhatsApp sohbet dışa aktarımıyla (.txt) çalışabilirsiniz.</p>
+          <p><b>Bugün hesabınızda canlı bağlantı yok.</b> Buradaki düğmeler talep bırakır; pilot kapsamında kurulabilirse sizin izninizle kurmak için iletişime geçeriz. O zamana kadar Excel/CSV dışa aktarımı ve WhatsApp sohbet dışa aktarımıyla (.txt) çalışabilirsiniz.</p>
         </div>
       </div>
       <ul className="qd-integrations">

@@ -38,20 +38,21 @@ function PrivacyPage() {
         <Section title="Kısaca">
           <p>
             QualiFi, işletmelerin alacak ve nakit takibini kolaylaştıran bir yazılımdır. Yalnızca hizmeti sunmak için gereken
-            veriyi işleriz, veriyi satmayız ve reklam amacıyla kimseyle paylaşmayız. İşletmenin verisi işletmenindir; bir bankayla
-            paylaşım yalnızca işletmenin açık izniyle yapılır.
+            veriyi işleriz, veriyi satmayız ve reklam amacıyla kimseyle paylaşmayız. İşletmenin verisi işletmenindir. Bugün panelde
+            bankayla paylaşım özelliği yoktur; ileride eklenirse paylaşım yalnızca işletmenin açık izniyle yapılır.
           </p>
         </Section>
 
         <Section title="Hangi verileri işliyoruz">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b>Hesap bilgileri:</b> hesap açarken ve panelde verdiğiniz ad, e-posta adresi, şirket unvanı, vergi numarası ve isteğe bağlı WhatsApp numarası. Belgelerde hangi tarafın siz olduğunu anlamak için kullanılır.</li>
+            <li><b>Hesap bilgileri:</b> hesap açarken ve panelde verdiğiniz ad, e-posta adresi, şirket unvanı, vergi numarası ve isteğe bağlı WhatsApp numarası; belgelerde hangi tarafın siz olduğunu anlamak için kullanılır. Panelde girdiğiniz banka bakiyesi ve kredi faizi de hesabınızla birlikte saklanır.</li>
             <li><b>Form bilgileri:</b> pilot ya da iletişim formlarına yazdığınız ad, e-posta, kurum ve mesaj.</li>
-            <li><b>Yüklediğiniz belgeler:</b> fatura, sözleşme, alacak listesi ve dışa aktarılmış WhatsApp sohbeti gibi belgelerden ödeme tarihi, tutar ve karşı taraf gibi alanlar. Bu belgelerde işletmenizin müşterilerine ait bilgiler bulunabilir; bu bilgiler için veri sorumlusu işletmedir, QualiFi onları işletme adına ve yalnızca işletmenin nakit takibi için işler.</li>
+            <li><b>Yüklediğiniz belgeler:</b> fatura, sözleşme, alacak listesi ve dışa aktarılmış WhatsApp sohbeti gibi belgelerin kendisi ve bunlardan çıkarılan ödeme tarihi, tutar ve karşı taraf gibi alanlar. Bu belgelerde işletmenizin müşterilerine ait bilgiler bulunabilir; bu bilgiler için veri sorumlusu işletmedir, QualiFi onları işletme adına ve yalnızca işletmenin nakit takibi için işler.</li>
             <li>
-              <b>WhatsApp mesajları:</b> bir işletme WhatsApp Business hesabını QualiFi'ye bağlarsa, o hesaba gelen mesajlar
-              Meta'nın WhatsApp Business Platformu üzerinden bize iletilir. Bu mesajlardan yalnızca ödeme sözü, tarih ve tutar
-              gibi bilgiler çıkarılır. İşletme onaylamadan müşterilerine hiçbir mesaj gönderilmez.
+              <b>WhatsApp mesajları:</b> bugün yalnızca işletmenin dışa aktarıp yüklediği sohbet dosyaları (.txt) işlenir. Pilotta bir
+              WhatsApp Business hesabı QualiFi'ye bağlanırsa, o hesaba gelen mesajlar Meta'nın WhatsApp Business Platformu üzerinden
+              bize iletilir. Her iki durumda da mesajlardan yalnızca ödeme sözü, tarih ve tutar gibi bilgiler çıkarılır ve işletme
+              onaylamadan müşterilerine hiçbir mesaj gönderilmez.
             </li>
             <li>
               <b>Site kullanımı:</b> sitenin hangi kaynaktan ziyaret edildiğini (ör. reklam bağlantısı) tarayıcınızda saklarız.
@@ -62,8 +63,8 @@ function PrivacyPage() {
 
         <Section title="Neden işliyoruz">
           <p>
-            Hesabınızı açmak ve korumak, ödeme sözlerini faturalarla eşleştirip nakit tahmini üretmek, sizin onayınızla mesaj
-            göndermek, başvurularınıza dönmek ve sitenin hangi kanaldan ziyaret edildiğini ölçmek için.
+            Hesabınızı açmak ve korumak, ödeme sözlerini faturalarla eşleştirip nakit tahmini üretmek, (bağlantı kurulursa) sizin onayınızla
+            mesaj göndermek, başvurularınıza dönmek ve sitenin hangi kanaldan ziyaret edildiğini ölçmek için.
           </p>
           <p>Mesajlarınızı ve belgelerinizi yapay zekâ modeli eğitmek için kullanmayız.</p>
         </Section>
@@ -76,8 +77,9 @@ function PrivacyPage() {
             <li>Belgelerden alan çıkarma için yapay zekâ hizmeti</li>
           </ul>
           <p>
-            Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Bankalarla paylaşım yalnızca işletme bunu açıkça seçtiğinde ve
-            seçtiği kapsamda yapılır; müşteri isimleri, vergi numaraları ve ham konuşmalar paylaşılmaz.
+            Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Bugün hiçbir bankayla veri paylaşılmaz. Bu özellik ileride
+            eklenirse paylaşım yalnızca işletme bunu açıkça seçtiğinde ve seçtiği kapsamda yapılır; müşteri isimleri, vergi
+            numaraları ve ham konuşmalar paylaşılmaz.
           </p>
         </Section>
 
@@ -87,7 +89,7 @@ function PrivacyPage() {
             yazışmalarını ya da telefon görüşmelerini kaydetmez ve analiz etmez; sesli görüşme kaydı yapılmaz.
           </p>
           <p>
-            <b>İşletmenin bankayla paylaştığı özet:</b> bir işletme ödeme karnesini veya nakit özetini bir bankayla paylaşmayı seçerse
+            <b>İşletmenin bankayla paylaştığı özet:</b> bugün panelde bankayla paylaşım özelliği yoktur. İleride eklenirse: bir işletme ödeme karnesini veya nakit özetini bir bankayla paylaşmayı seçerse
             bu verinin sorumlusu işletmedir. Aktarım yalnızca işletmenin açık izniyle ve özet hâlinde yapılır; işletmenin
             müşterilerinin isimleri, vergi numaraları ve ham mesajlar aktarılmaz. İşletme izni istediği an geri alabilir.
           </p>
@@ -104,6 +106,10 @@ function PrivacyPage() {
         </Section>
 
         <Section id="veri-silme" title="Verilerinizin silinmesi">
+          <p>
+            Yüklediğiniz dosyaları ve çıkarılan kayıtları panelde “Tüm verilerimi sil” düğmesiyle hemen silebilirsiniz. Hesabınız,
+            şirket bilgileriniz ve ayarlarınız dahil her şeyin silinmesi için aşağıdaki adrese yazın.
+          </p>
           <p>
             Verilerinizin silinmesini istemek için <a className="underline" href={`mailto:${CONTACT}?subject=Veri%20silme%20talebi`}>{CONTACT}</a>{" "}
             adresine, hesabınızda kullandığınız e-posta adresinden “Veri silme talebi” konulu bir e-posta gönderin. WhatsApp
