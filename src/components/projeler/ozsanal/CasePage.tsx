@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LabMark } from "../logos";
 import { LAYERS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS, TODAY_LABEL, TYPES, type Layer } from "./data";
 
@@ -14,11 +14,67 @@ const C = {
 };
 const display = { fontFamily: "'Schibsted Grotesk Variable', system-ui, sans-serif", letterSpacing: "-0.025em" };
 const layerColor = (l: Layer) => LAYERS.find((x) => x.id === l)!.color;
+const EASE = "cubic-bezier(.6,0,.2,1)";
+
+const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** True once the element has scrolled into view (immediately when the user prefers reduced motion). */
+function useInView<T extends Element>(threshold = 0.25) {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduced()) {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, seen] as const;
+}
+
+function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const [ref, seen] = useInView<HTMLDivElement>(0.15);
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: seen ? 1 : 0,
+        transform: seen ? "none" : "translateY(28px)",
+        transition: `opacity .8s ${EASE} ${delay}ms, transform .8s ${EASE} ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const MOTION_CSS = `
+@keyframes cfade { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.cfade { animation: cfade .5s ${EASE} both }
+@keyframes cbob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
+.cbob { animation: cbob 1.8s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .cfade, .cbob { animation: none } }
+`;
 
 export function CasePage() {
   return (
     <main lang="tr" className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: "'Onest Variable', system-ui, sans-serif" }}>
+      <style>{MOTION_CSS}</style>
       <Hero />
+      <Story />
       <Journey />
       <Scenarios />
       <HowItLinks />
@@ -41,9 +97,11 @@ function Band({ id, dark, kicker, title, children }: { id: string; dark?: boolea
   return (
     <section id={id} style={dark ? { background: C.ink, color: C.bg } : undefined}>
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>
-        <h2 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl" style={display}>{title}</h2>
-        <div className="mt-12">{children}</div>
+        <Reveal>
+          <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>
+          <h2 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl" style={display}>{title}</h2>
+        </Reveal>
+        <Reveal delay={150} className="mt-12">{children}</Reveal>
       </div>
     </section>
   );
@@ -72,12 +130,7 @@ function Tabs<T extends string>({ items, value, onChange, dark }: { items: [T, s
 /* ---------- 1. Hero ---------- */
 
 function Hero() {
-  const nodes = [
-    { x: 90, t: "Reklam", s: "gösterim" },
-    { x: 340, t: "Sayfa", s: "ziyaret" },
-    { x: 660, t: "Mağaza", s: "ziyaret" },
-    { x: 910, t: "Satış", s: "Nebim" },
-  ];
+  const d = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
   return (
     <section style={{ background: C.ink, color: C.bg }}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -91,36 +144,120 @@ function Hero() {
             <span className="hidden sm:inline">Tüm projeler</span>
           </a>
         </header>
-        <div className="pb-16 pt-10 sm:pb-24 sm:pt-16">
-          <p className="text-sm font-bold" style={{ color: C.accent }}>Özşanal Innovation Lab · Ölçüm tasarımı</p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-extrabold leading-[1] sm:text-7xl" style={display}>
+        <div className="flex min-h-[78vh] flex-col justify-center pb-16 pt-6">
+          <p className="cfade text-sm font-bold" style={{ color: C.accent, ...d(0) }}>Özşanal Innovation Lab · Ölçüm tasarımı</p>
+          <h1 className="cfade mt-4 max-w-4xl text-5xl font-extrabold leading-[1] sm:text-7xl" style={{ ...display, ...d(120) }}>
             Reklamı gören hiçbir müşteri ölçümün dışında kalmasın.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg opacity-70 sm:text-xl">
-            Bugün iz, form doldurulmazsa sayfa ile mağaza arasında kopuyor. Bu boşluğu iki senaryo ve dört alt senaryoyla kapatıyoruz.
+          <p className="cfade mt-6 max-w-2xl text-lg opacity-70 sm:text-xl" style={d(260)}>
+            Bugün iz, form doldurulmazsa sayfa ile mağaza arasında kopuyor. Bir müşterinin yolculuğunu birlikte izleyelim.
           </p>
+          <a href="#hikaye" className="cfade mt-14 flex items-center gap-3 text-sm font-semibold opacity-80 hover:opacity-100" style={d(420)}>
+            <span className="cbob flex h-10 w-10 items-center justify-center rounded-full border-2" style={{ borderColor: C.accent, color: C.accent }}>↓</span>
+            Aşağı kaydır
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-          <svg viewBox="0 0 1000 220" className="mt-14 h-auto w-full" role="img" aria-label="Reklamdan satışa yolculukta bugünkü kopuş noktası">
-            <line x1="90" y1="90" x2="340" y2="90" stroke={C.bg} strokeWidth="3" />
-            <line x1="660" y1="90" x2="910" y2="90" stroke={C.bg} strokeWidth="3" />
-            <line x1="340" y1="90" x2="460" y2="90" stroke={C.bg} strokeWidth="3" />
-            <line x1="540" y1="90" x2="660" y2="90" stroke={C.bg} strokeWidth="3" strokeDasharray="2 8" opacity="0.5" />
-            <path d="M470 70 L490 110 M490 70 L510 110 M510 70 L530 110" stroke={C.accent} strokeWidth="3" strokeLinecap="round" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <circle key={i} r="5" fill={C.accent}>
-                <animateMotion dur="3.2s" begin={`${i * 0.64}s`} repeatCount="indefinite" path="M90 90 L460 90 Q490 92 500 200" />
-                <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="3.2s" begin={`${i * 0.64}s`} repeatCount="indefinite" />
-              </circle>
-            ))}
-            {nodes.map((n, i) => (
-              <g key={n.t}>
-                <circle cx={n.x} cy="90" r="26" fill={i === 2 ? C.ink : C.bg} stroke={C.bg} strokeWidth="3" />
-                <text x={n.x} y="150" textAnchor="middle" fontSize="20" fontWeight="700" fill={C.bg}>{n.t}</text>
-                <text x={n.x} y="174" textAnchor="middle" fontSize="14" fill={C.faint}>{n.s}</text>
+/* ---------- 1b. Scroll story ---------- */
+
+const STORY = [
+  { t: "Ayşe reklamı görür", d: "Instagram'da taksitli bir kampanya. Platform gösterimi sayar ama Ayşe'yi tanımaz." },
+  { t: "Yönlendirme sayfasına gelir", d: "Ziyaret, kimliği bilinmeyen bir cihaz olarak kaydedilir." },
+  { t: "Form doldurmaz", d: "Telefon numarası yok. Bugünkü eşleştirmede iz tam burada kopar." },
+  { t: "Üç gün sonra mağazadan alır", d: "Satış Nebim'e düşer ama reklamla bağı kurulamaz. Bu satış “dijitalden gelmedi” sayılır." },
+  { t: "Senaryolar köprüyü kurar", d: "Sayfa kodu, WhatsApp referansı, DM kodu ya da kimlik grafiği: iz koptuğu yerden satışa yeniden bağlanır." },
+];
+
+function Story() {
+  const [step, setStep] = useState(0);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset["i"]))),
+      { rootMargin: "-58% 0px -38% 0px" },
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const X = [70, 230, 390, 540];
+  const Y = 150;
+  const pos: [number, number][] = [[X[0]!, Y], [X[1]!, Y], [310, 285], [X[3]!, Y], [X[3]!, Y]];
+  const [px, py] = pos[step] ?? pos[0]!;
+  const dotColor = step === 2 ? "#E5484D" : step === 3 ? C.faint : C.accent;
+  const lit = (on: boolean, color: string = C.accent) => ({ stroke: on ? color : "rgba(246,244,238,0.18)", transition: `stroke .6s ${EASE}` });
+  const names = ["Reklam", "Sayfa", "Mağaza", "Satış"];
+  const bridge = step === 4;
+
+  return (
+    <section id="hikaye" style={{ background: C.ink, color: C.bg }}>
+      <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+        <div className="sticky top-0 z-10 -mx-5 px-5 py-4 lg:top-16 lg:mx-0 lg:h-[calc(100vh-8rem)] lg:px-0 lg:py-0" style={{ background: C.ink }}>
+          <div className="flex h-full items-center">
+            <svg viewBox="0 0 610 340" className="h-auto w-full" role="img" aria-label="Bir müşterinin reklamdan satışa yolculuğu">
+              <line x1={X[0]} y1={Y} x2={X[1]} y2={Y} strokeWidth="4" style={lit(step >= 1)} />
+              <line x1={X[2]} y1={Y} x2={X[3]} y2={Y} strokeWidth="4" style={lit(step >= 3, bridge ? C.accent : C.faint)} />
+              <line x1={X[1]} y1={Y} x2={X[2]} y2={Y} strokeWidth="4" stroke="rgba(246,244,238,0.18)" strokeDasharray="3 9" />
+              <path
+                d={`M${X[1]} ${Y} L${X[2]} ${Y}`}
+                pathLength={1}
+                stroke={C.accent}
+                strokeWidth="6"
+                strokeDasharray="1"
+                strokeLinecap="round"
+                style={{ strokeDashoffset: bridge ? 0 : 1, transition: `stroke-dashoffset 1.1s ${EASE}` }}
+              />
+              <g style={{ opacity: step >= 2 && !bridge ? 1 : 0, transition: "opacity .5s" }}>
+                <path d="M290 132 L302 168 M306 132 L318 168" stroke="#E5484D" strokeWidth="4" strokeLinecap="round" />
+                <text x="310" y="115" textAnchor="middle" fontSize="15" fontWeight="700" fill="#E5484D">iz kopuyor</text>
               </g>
-            ))}
-            <text x="500" y="40" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.accent}>Form yoksa iz burada kopuyor</text>
-          </svg>
+              <g style={{ opacity: bridge ? 1 : 0, transform: bridge ? "none" : "translateY(10px)", transition: `all .7s ${EASE} .5s` }}>
+                {["A1", "A2", "B1", "B2"].map((s, i) => (
+                  <g key={s}>
+                    <rect x={248 + i * 32} y={98} width="28" height="24" rx="12" fill={C.accent} />
+                    <text x={262 + i * 32} y={115} textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">{s}</text>
+                  </g>
+                ))}
+              </g>
+              {names.map((n, i) => {
+                const on = (i === 0 && step >= 0) || (i === 1 && step >= 1) || (i >= 2 && step >= 3);
+                return (
+                  <g key={n}>
+                    <circle cx={X[i]} cy={Y} r="24" fill={C.ink} strokeWidth="3" style={lit(on, i >= 2 && !bridge ? C.faint : C.bg)} />
+                    <text x={X[i]} y={Y + 56} textAnchor="middle" fontSize="18" fontWeight="700" fill={C.bg} style={{ opacity: on ? 1 : 0.35, transition: "opacity .6s" }}>{n}</text>
+                  </g>
+                );
+              })}
+              <g style={{ transform: `translate(${px}px, ${py}px)`, transition: `transform .9s ${EASE}` }}>
+                <circle r="26" fill={dotColor} opacity="0.2" style={{ transition: "fill .6s" }} />
+                <circle r="12" fill={dotColor} style={{ transition: "fill .6s" }} />
+              </g>
+              <text x={X[3]} y={Y - 42} textAnchor="middle" fontSize="14" fontWeight="700" fill={bridge ? C.accent : C.faint} style={{ opacity: step >= 3 ? 1 : 0, transition: "all .6s" }}>
+                {bridge ? "reklama bağlandı" : "bağlantısız satış"}
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div className="pb-[30vh]">
+          {STORY.map((s, i) => (
+            <div
+              key={s.t}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              data-i={i}
+              className="flex min-h-[60vh] flex-col justify-center lg:min-h-[75vh]"
+              style={{ opacity: step === i ? 1 : 0.25, transition: `opacity .5s ${EASE}` }}
+            >
+              <span className="text-sm font-bold" style={{ color: C.accent }}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl" style={display}>{s.t}</h3>
+              <p className="mt-3 text-lg opacity-75">{s.d}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -131,6 +268,7 @@ function Hero() {
 
 function Journey() {
   const [type, setType] = useState<string | null>(null);
+  const [dotsRef, dotsIn] = useInView<HTMLDivElement>(0.2);
   const sel = TYPES.find((t) => t.id === type);
   return (
     <Band id="yolculuk" kicker="Müşteri yolculuğu" title="9 aşama, 19 müşteri tipi. Her nokta bir tipin geçtiği yer.">
@@ -151,12 +289,12 @@ function Journey() {
             })}
           </div>
 
-          <div className="mt-6 grid grid-cols-9">
-            {STAGES.map((s) => {
+          <div ref={dotsRef} className="mt-6 grid grid-cols-9">
+            {STAGES.map((s, col) => {
               const here = TYPES.filter((t) => t.stages.includes(s.n));
               return (
                 <div key={s.n} className="flex flex-col items-center gap-1.5 self-start">
-                  {here.map((t) => {
+                  {here.map((t, row) => {
                     const on = !type || type === t.id;
                     const c = type === t.id ? C.accent : layerColor(t.layers[0] ?? "L1");
                     return (
@@ -165,8 +303,13 @@ function Journey() {
                         title={`${t.id}: ${t.path}`}
                         onMouseEnter={() => setType(t.id)}
                         onClick={() => setType(t.id)}
-                        className="h-3.5 w-3.5 rounded-full transition-all"
-                        style={{ background: c, opacity: on ? 1 : 0.15, transform: type === t.id ? "scale(1.4)" : undefined }}
+                        className="h-3.5 w-3.5 rounded-full"
+                        style={{
+                          background: c,
+                          opacity: dotsIn ? (on ? 1 : 0.15) : 0,
+                          transform: dotsIn ? (type === t.id ? "scale(1.5)" : "scale(1)") : "scale(0)",
+                          transition: `all .45s ${EASE} ${type ? 0 : col * 70 + row * 35}ms`,
+                        }}
                       />
                     );
                   })}
@@ -282,6 +425,7 @@ function HowItLinks() {
 }
 
 function Graph() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   const N = {
     dev: { x: 110, y: 110, t: "Cihaz" },
     ig: { x: 110, y: 270, t: "Instagram" },
@@ -300,19 +444,49 @@ function Graph() {
   ];
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div ref={ref} className="overflow-x-auto">
       <svg viewBox="0 0 900 400" className="h-auto w-full min-w-[620px]" role="img" aria-label="Kimlik grafiği örneği">
-        <ellipse cx="190" cy="215" rx="160" ry="170" fill={`${C.teal}14`} />
-        <ellipse cx="710" cy="215" rx="160" ry="170" fill="#3D6BFF14" />
+        <g style={{ opacity: seen ? 1 : 0, transition: `opacity 1s ${EASE}` }}>
+          <ellipse cx="190" cy="215" rx="160" ry="170" fill={`${C.teal}14`} />
+          <ellipse cx="710" cy="215" rx="160" ry="170" fill="#3D6BFF14" />
+        </g>
         <text x="190" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.teal}>Kişi 1 · reklamı gördü</text>
         <text x="710" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill="#3D6BFF">Kişi 2 · mağazadan aldı</text>
-        {E.map(([a, b, sure]) => (
-          <line key={`${a}-${b}`} x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} stroke={sure ? C.ink : C.accent} strokeWidth={sure ? 2.5 : 3} strokeDasharray={sure ? undefined : "8 7"} />
-        ))}
-        {(Object.keys(N) as K[]).map((k) => {
+        {E.map(([a, b, sure], i) =>
+          sure ? (
+            <path
+              key={`${a}-${b}`}
+              d={`M${N[a].x} ${N[a].y} L${N[b].x} ${N[b].y}`}
+              pathLength={1}
+              stroke={C.ink}
+              strokeWidth="2.5"
+              strokeDasharray="1"
+              style={{ strokeDashoffset: seen ? 0 : 1, transition: `stroke-dashoffset .7s ${EASE} ${700 + i * 160}ms` }}
+            />
+          ) : (
+            <line
+              key={`${a}-${b}`}
+              x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y}
+              stroke={C.accent}
+              strokeWidth="3"
+              strokeDasharray="8 7"
+              style={{ opacity: seen ? 1 : 0, transition: `opacity .8s ${EASE} ${1900 + i * 150}ms` }}
+            />
+          ),
+        )}
+        {(Object.keys(N) as K[]).map((k, i) => {
           const hot = k === "sale";
           return (
-            <g key={k}>
+            <g
+              key={k}
+              style={{
+                opacity: seen ? 1 : 0,
+                transform: seen ? "scale(1)" : "scale(0.4)",
+                transformBox: "fill-box",
+                transformOrigin: "center",
+                transition: `all .55s ${EASE} ${i * 70}ms`,
+              }}
+            >
               <circle cx={N[k].x} cy={N[k].y} r="34" fill={hot ? C.accent : "#fff"} stroke={C.ink} strokeWidth="2.5" />
               <text x={N[k].x} y={N[k].y + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill={hot ? "#fff" : C.ink}>{N[k].t}</text>
             </g>
@@ -409,6 +583,7 @@ function Tests() {
 }
 
 function Rings() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   const dots = (cx: number, seed: number) =>
     Array.from({ length: 30 }, (_, i) => {
       const a = (i * 137.5 + seed) * (Math.PI / 180);
@@ -418,18 +593,29 @@ function Rings() {
   const Store = ({ cx, label, ad }: { cx: number; label: string; ad: boolean }) => (
     <g>
       <circle cx={cx} cy="140" r="122" fill="none" stroke={C.faint} strokeDasharray="4 6" />
-      <circle cx={cx} cy="140" r="58" fill={ad ? `${C.accent}40` : "transparent"} stroke={ad ? C.accent : C.faint} strokeWidth="2" />
-      {dots(cx, ad ? 11 : 47).map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="4" fill={d.inner && ad ? C.accent : C.faint} />)}
+      <circle cx={cx} cy="140" r="58" fill={ad && seen ? `${C.accent}40` : "transparent"} style={{ transition: `fill .8s ${EASE} 1.2s` }} stroke={ad ? C.accent : C.faint} strokeWidth="2" />
+      {dots(cx, ad ? 11 : 47).map((d, i) => (
+        <circle
+          key={i}
+          cx={d.x}
+          cy={d.y}
+          r="4"
+          fill={d.inner && ad && seen ? C.accent : C.faint}
+          style={{ opacity: seen ? 1 : 0, transition: `opacity .4s ${EASE} ${i * 40}ms, fill .6s ${EASE} ${1400 + i * 20}ms` }}
+        />
+      ))}
       <rect x={cx - 12} y="128" width="24" height="24" rx="5" fill={C.bg} />
       <text x={cx} y="292" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.bg}>{label}</text>
     </g>
   );
   return (
     <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+      <div ref={ref}>
       <svg viewBox="0 0 640 305" className="h-auto w-full" role="img" aria-label="Halka testi şeması">
-        <Store cx={160} label="Test mağazası · reklam açık" ad />
-        <Store cx={480} label="Kontrol mağazası · reklam yok" ad={false} />
+        {Store({ cx: 160, label: "Test mağazası · reklam açık", ad: true })}
+        {Store({ cx: 480, label: "Kontrol mağazası · reklam yok", ad: false })}
       </svg>
+      </div>
       <div className="space-y-5 text-xl leading-snug">
         <p>Reklam yalnızca mağazanın yakın çevresinde yayınlanır.</p>
         <p>Nebim'deki alıcı adreslerinde iç halkanın payı, kontrol mağazasına göre artıyor mu?</p>
