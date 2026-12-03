@@ -5,6 +5,7 @@ import {
   CODE_CONTROLS,
   CODE_QA,
   CODE_STEPS,
+  CREATIVE,
   CRITERIA,
   DEMO_HYPOTHESES,
   DEMO_ROWS,
@@ -19,6 +20,7 @@ import {
   MATRIX_SCORES,
   PERSONAS,
   QUESTIONS,
+  RESEARCH,
   RISKS,
   RULES,
   SCENARIOS,
@@ -148,10 +150,13 @@ export function CasePage() {
       <Mechanics />
       <Demographics />
       <Tests />
+      <Creative />
       <KpiChain />
       <Risk />
       <Pilot />
       <Verify />
+      <ResearchAreas />
+      <Progress />
       <footer className="mx-auto max-w-6xl px-5 py-10 text-sm sm:px-8" style={{ color: C.muted }}>
         <a href="/projeler" className="font-semibold hover:underline" style={{ color: C.ink }}>QualiFi Lab projesi</a>
         <p className="mt-2 max-w-3xl">
@@ -236,10 +241,12 @@ const NAV: [string, string][] = [
   ["isleyis", "İşleyiş"],
   ["demografi", "Demografi"],
   ["testler", "A/B testleri"],
+  ["kreatif", "Kreatif"],
   ["kpi", "KPI"],
   ["risk", "Risk"],
   ["pilot", "Pilot"],
   ["dogrulama", "Doğrulama"],
+  ["arastirma", "Araştırma"],
 ];
 
 function Hero() {
@@ -249,7 +256,7 @@ function Hero() {
     { n: "2", t: "Optimizasyon", d: "Doğru kitleye doğru görsel ve mesajla ulaşmak.", how: "Demografi farkları · kreatif, mesaj, kitle ve akış testleri", to: "#demografi" },
   ];
   return (
-    <section data-slide style={{ background: C.ink, color: C.bg }}>
+    <section data-slide style={{ background: `radial-gradient(60rem 30rem at 85% 10%, ${C.accent}26, transparent 60%), radial-gradient(40rem 30rem at 0% 100%, ${C.teal}22, transparent 60%), ${C.ink}`, color: C.bg }}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <header className="flex items-center justify-between py-6">
           <div className="flex items-center gap-2 text-lg font-bold" style={display}>
@@ -1180,6 +1187,188 @@ function Rings() {
         <p className="text-sm" style={{ color: C.muted }}>Destekleyici bir yöntem: tekil satış atfı yapmaz, toplu artışı gösterir.</p>
       </div>
     </div>
+  );
+}
+
+/* ---------- 7b. Creative example (brief s.11–13) ---------- */
+
+function RobotTop({ x, y, r = 46 }: { x: number; y: number; r?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx="0" cy={r * 0.18} rx={r * 1.02} ry={r * 0.32} fill="rgba(0,0,0,0.12)" />
+      <circle r={r} fill="#2A2E45" />
+      <circle r={r * 0.92} fill="#3A3F5C" />
+      <circle r={r * 0.3} cy={-r * 0.28} fill="#1B1F3B" />
+      <circle r={r * 0.14} cy={-r * 0.28} fill={C.teal} />
+      <rect x={-r * 0.5} y={r * 0.38} width={r} height={r * 0.12} rx={r * 0.06} fill="#565C7E" />
+    </g>
+  );
+}
+
+function AdFrame({ label, children, caption }: { label: string; children: ReactNode; caption: ReactNode }) {
+  return (
+    <figure className="w-full max-w-[300px]">
+      <div className="overflow-hidden rounded-[22px] border shadow-[0_18px_40px_-20px_rgba(27,31,59,0.45)]" style={{ borderColor: C.line, background: "#fff" }}>
+        <div className="flex items-center gap-2 px-3 py-2 text-xs">
+          <span className="h-6 w-6 rounded-full" style={{ background: `linear-gradient(135deg, ${C.accent}, #FFB347)` }} />
+          <span className="font-bold">magaza_ornek</span>
+          <span style={{ color: C.faint }}>· Sponsorlu</span>
+        </div>
+        {children}
+        <div className="flex items-center justify-between px-3 py-2.5 text-sm" style={{ background: "#F3F4F8" }}>
+          <span className="font-semibold">Hemen başvur</span>
+          <span style={{ color: C.muted }}>›</span>
+        </div>
+        <p className="px-3 py-2 text-xs leading-snug" style={{ color: C.muted }}>{caption}</p>
+      </div>
+      <figcaption className="mt-2 text-center text-sm font-bold">{label}</figcaption>
+    </figure>
+  );
+}
+
+function Creative() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  return (
+    <Band id="kreatif" tone="white" kicker={<Kick goal={2} text="Kreatif örneği" page="s.11–13" />} title="Aynı ürün, aynı teklif. Değişen yalnız görselin anlattığı.">
+      <div ref={ref} className="grid gap-8 lg:grid-cols-[auto_auto_1fr] lg:items-start">
+        <AdFrame label="A · Ürün / fiyat" caption={<>{CREATIVE.product}: {CREATIVE.spec}. Kredi kartsız taksit, mağazada teslim.</>}>
+          <svg viewBox="0 0 300 375" className="block w-full" role="img" aria-label="Ürün ve fiyat odaklı reklam taslağı">
+            <rect width="300" height="375" fill="#F1EFE9" />
+            <rect y="0" width="300" height="70" fill={C.ink} />
+            <text x="16" y="31" fontSize="13" fontWeight="700" fill={C.accent}>KREDİ KARTSIZ TAKSİT</text>
+            <text x="16" y="54" fontSize="18" fontWeight="800" fill="#fff">{CREATIVE.product}</text>
+            <RobotTop x={150} y={175} r={68} />
+            <rect x="196" y="196" width="76" height="60" rx="10" fill="#fff" stroke={C.line} />
+            <rect x="214" y="208" width="40" height="34" rx="5" fill="#E7E5DF" />
+            <text x="16" y="292" fontSize="12" fontWeight="600" fill={C.muted}>{CREATIVE.price}</text>
+            <text x="16" y="326" fontSize="30" fontWeight="800" fill={C.ink}>{CREATIVE.plan}</text>
+            <text x="16" y="352" fontSize="12" fontWeight="600" fill={C.muted}>Mağazada aynı gün teslim</text>
+          </svg>
+        </AdFrame>
+        <AdFrame label="B · Fayda / deneyim (kısa video)" caption={<>Eve geldiğinizde yerler temiz. {CREATIVE.product}, {CREATIVE.plan} kredi kartsız taksitle.</>}>
+          <svg viewBox="0 0 300 375" className="block w-full" role="img" aria-label="Kullanım sahnesi odaklı reklam taslağı">
+            <rect width="300" height="375" fill="#FBE9DD" />
+            <rect y="235" width="300" height="140" fill="#E9CFBC" />
+            <rect x="196" y="40" width="74" height="96" rx="6" fill="#fff" opacity="0.7" />
+            <line x1="233" y1="40" x2="233" y2="136" stroke="#E9CFBC" strokeWidth="3" />
+            <rect x="24" y="150" width="150" height="62" rx="16" fill={C.ink2} />
+            <rect x="16" y="176" width="166" height="48" rx="14" fill="#3A3F5C" />
+            <rect x="30" y="224" width="8" height="14" fill={C.ink2} />
+            <rect x="160" y="224" width="8" height="14" fill={C.ink2} />
+            <path d="M40 300 C 110 270, 190 330, 260 290" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" />
+            <g style={{ transform: seen ? "translateX(170px)" : "translateX(0px)", transition: reduced() ? "none" : "transform 4s ease-in-out .4s" }}>
+              <g transform="translate(0 0) scale(1 0.55)">
+                <RobotTop x={70} y={530} r={30} />
+              </g>
+            </g>
+            <text x="20" y="58" fontSize="20" fontWeight="800" fill={C.ink}>Eve geldiğinde</text>
+            <text x="20" y="84" fontSize="20" fontWeight="800" fill={C.ink}>yerler temiz.</text>
+            <rect x="20" y="335" width="150" height="26" rx="13" fill={C.ink} />
+            <text x="32" y="352" fontSize="12" fontWeight="700" fill="#fff">{CREATIVE.plan}</text>
+            <circle cx="275" cy="22" r="11" fill="rgba(0,0,0,0.35)" />
+            <path d="M271 16 L281 22 L271 28 Z" fill="#fff" />
+          </svg>
+        </AdFrame>
+        <div className="space-y-5 text-sm">
+          <div>
+            <Label>Neden {CREATIVE.product.toLowerCase()}</Label>
+            <ul className="mt-2 space-y-1">
+              {CREATIVE.why.map((w) => <li key={w}>· {w}</li>)}
+            </ul>
+            <p className="mt-1.5 text-xs" style={{ color: C.muted }}>{CREATIVE.alt} Fiyatlar örnektir.</p>
+          </div>
+          <div>
+            <Label>Sabit tutulanlar</Label>
+            <div className="mt-2 flex flex-wrap gap-1.5">{CREATIVE.same.map((x) => <Chip key={x} tone="soft">{x}</Chip>)}</div>
+          </div>
+          <div>
+            <Label>Değişen</Label>
+            <p className="mt-1">{CREATIVE.diff}</p>
+          </div>
+          <div className="rounded-xl p-3" style={{ background: C.bg }}>
+            <p><b>Birincil KPI:</b> nitelikli başvuru oranı. <b>İkincil:</b> bağlantı tıklaması, form tamamlama, eşleşen satış.</p>
+            <p className="mt-1" style={{ color: C.muted }}>Kazanan tıklamaya göre seçilmez. Tam test kartı: <a href="#testler" className="font-semibold underline" style={{ color: C.ink }}>A/B testleri</a></p>
+          </div>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 12. Research areas (outside the brief) ---------- */
+
+function ResearchAreas() {
+  const [id, setId] = useState(RESEARCH[0]!.id);
+  const r = RESEARCH.find((x) => x.id === id) ?? RESEARCH[0]!;
+  const mine = r.tag === "Benim projem";
+  return (
+    <Band id="arastirma" tone="dark" kicker={<>Brif dışı <span style={{ opacity: 0.55 }}>·</span> QualiFi Lab araştırma alanları</>} title="Bu vakadan doğan, benim de sahada yer alacağım sorular">
+      <Tabs dark items={RESEARCH.map((x) => [x.id, x.tab] as [string, string])} value={id} onChange={setId} />
+      <div key={r.id} className="cfade mt-5 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <Chip tone={mine ? "accent" : "soft"}>{r.tag}</Chip>
+          <p className="mt-3 text-2xl font-extrabold leading-snug" style={display}>{r.question}</p>
+          <div className="mt-5 grid gap-2 sm:grid-cols-2">
+            <div className="rounded-xl p-3" style={{ background: C.ink2 }}>
+              <p className="text-xs font-bold opacity-60">KONTROL</p>
+              <p className="mt-1 text-sm font-semibold">{r.a}</p>
+            </div>
+            <div className="rounded-xl p-3" style={{ background: C.ink2, boxShadow: `inset 0 0 0 2px ${C.accent}` }}>
+              <p className="text-xs font-bold" style={{ color: C.accent }}>ALTERNATİF</p>
+              <p className="mt-1 text-sm font-semibold">{r.b}</p>
+            </div>
+          </div>
+        </div>
+        <dl className="space-y-4 text-sm">
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>Nasıl ölçülür</dt>
+            <dd className="mt-1 opacity-90">{r.measure}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>Kanıt durumu</dt>
+            <dd className="mt-1 opacity-90">{r.evidence}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>Benim rolüm</dt>
+            <dd className="mt-1 opacity-90">{r.role}</dd>
+          </div>
+        </dl>
+      </div>
+      <p className="mt-6 text-xs opacity-50">Bu bölüm Özşanal brifinin parçası değildir; vaka sonrası araştırma önerileridir.</p>
+    </Band>
+  );
+}
+
+/* ---------- Side progress (desktop) ---------- */
+
+function Progress() {
+  const [active, setActive] = useState<string>("");
+  useEffect(() => {
+    const els = NAV.map(([id]) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav aria-label="Bölümler" className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-2 xl:flex" style={{ opacity: active ? 1 : 0, transition: "opacity .4s" }}>
+      {NAV.map(([id, t]) => {
+        const on = id === active;
+        return (
+          <a key={id} href={`#${id}`} className="group flex items-center gap-2" aria-current={on ? "true" : undefined}>
+            <span
+              className="rounded-full px-2 py-0.5 text-xs font-semibold opacity-0 transition-opacity group-hover:opacity-100"
+              style={{ background: C.ink, color: "#fff", opacity: on ? 1 : undefined }}
+            >
+              {t}
+            </span>
+            <span className="block rounded-full transition-all" style={{ width: on ? 10 : 6, height: on ? 10 : 6, background: on ? C.accent : C.faint, boxShadow: "0 0 0 2px rgba(255,255,255,0.7)" }} />
+          </a>
+        );
+      })}
+    </nav>
   );
 }
 

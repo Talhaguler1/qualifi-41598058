@@ -415,19 +415,6 @@ export const TEST_CARDS: TestCard[] = [
     note: "Brif s.12: kaynak etiketleme ve veri kayıt standardı eşitlenmeden başlatılmaz. Önce tüm kanallarda kaynak referansı toplanır.",
   },
   {
-    id: "fiyat", tab: "Fiyat sunumu (araştırma)", goal: "Optimizasyon",
-    a: "Yuvarlak taksit: aylık 1.000 TL",
-    b: "Sol basamak etkisi: aylık 999 TL, toplam fiyat aynı kalacak şekilde",
-    hypothesis: "Taksitli alışverişte göze çarpan sayı aylık tutardır; sol basamağı düşük tutar başvuruyu artırır, nitelikli başvuruyu düşürmez.",
-    fixed: "Ürün, kreatif, mesaj, kitle, kanal; kreatif testinden ayrı dönemde yapılır (brif kreatif testinde fiyatı sabit tutar)",
-    kpi1: "Nitelikli başvuru oranı",
-    kpi2: "Form tamamlama, eşleşen satış, sepet değeri, marka güveni (kısa anket)",
-    source: "Meta / Google raporu, T-Soft, CRM, Nebim, anket",
-    stop: "Örneklem dolunca; hukuk onayı olmadan başlamaz",
-    read: "Aynı ürüne aynı anda iki fiyat gösterilmez: kollar bölgeye ya da döneme göre ayrılır. Etki yoksa ya da güveni düşürüyorsa yuvarlak fiyatta kalınır.",
-    note: "Türkiye'deki çalışmalar karışık: 9 ile biten fiyatın tercihi değiştirmediğini ve fiyat bilinci yüksek tüketicide güveni zedeleyebildiğini bulanlar var. Araştırma fikri: anlamlı tarih sonları (ör. 19 Mayıs döneminde ,19 ile biten fiyat). Önce küçük bir anketle algı ölçülür, sonra teste girer.",
-  },
-  {
     id: "olcum", tab: "Ölçüm yöntemi", goal: "Ölçüm",
     a: "Yalnız telefonla eşleştirme",
     b: "A1 mağaza sorgusu / A2 kural seti (Senaryo A testi)",
@@ -502,4 +489,79 @@ export const QUESTIONS = [
   "Haftada kaç başvuru ve test ürünü kategorisinde kaç mağaza satışı oluyor? Test süresi buna göre hesaplanacak.",
   "Önümüzdeki 3–4 ayın kampanya takvimi nedir; test için istek dışı alınan, taksitli hangi ürün uygun?",
   "KVKK değerlendirmesini kim yapacak; 10 müşteri görüşmesi için müşteriye sizin üzerinizden ulaşabilir miyiz?",
+];
+
+/* ---------- Creative test example (brief s.11–13: "kreatif örneği") ---------- */
+
+export const CREATIVE = {
+  product: "Robot süpürge",
+  spec: "Lazer navigasyonlu, otomatik boşaltma istasyonlu",
+  price: "Peşin 24.999 TL",
+  plan: "12 ay × 2.299 TL",
+  why: [
+    "İstek dışı alınır: bozulan bir ürünün yerine değil, kararla alınır",
+    "Taksitle satılır, orta-üst fiyatlıdır",
+    "Kullanımı kısa bir videoda gösterilebilir",
+    "Mevsimselliği zayıf, yenileme döngüsü yok",
+  ],
+  alt: "Yedek aday: 55 inç televizyon. Seçim Nebim kategori verisiyle teyit edilir.",
+  same: ["Ürün ve model", "Fiyat ve taksit teklifi", "CTA: Hemen başvur", "Yerleşim: Instagram akışı, 4:5", "Kitle ve bütçe payı", "Yayın dönemi", "Yönlendirilen sayfa"],
+  diff: "Yalnız görsel çerçeve: A'da ürün ve fiyat öne çıkar, B'de ürünün evde kullanıldığı an.",
+};
+
+/* ---------- Research areas: outside the brief, for QualiFi Lab ---------- */
+
+export type Research = {
+  id: string;
+  tab: string;
+  tag: string;
+  question: string;
+  a: string;
+  b: string;
+  measure: string;
+  evidence: string;
+  role: string;
+};
+
+export const RESEARCH: Research[] = [
+  {
+    id: "fiyat", tab: "Fiyat sonu", tag: "Davranışsal fiyat",
+    question: "Aylık taksit 999 TL mi, 1.000 TL mi yazılmalı? Anlamlı tarih sonları (19 Mayıs döneminde ,19 ile biten fiyat) bir etki yaratır mı?",
+    a: "Aylık 1.000 TL", b: "Aylık 999 TL (toplam fiyat aynı)",
+    measure: "Nitelikli başvuru oranı, eşleşen satış; kısa anketle marka güveni. Kollar bölge ya da döneme göre ayrılır, aynı ürüne aynı anda iki fiyat gösterilmez.",
+    evidence: "Türkiye'de karışık: 9 ile biten fiyatın tercihi değiştirmediğini ve fiyat bilinci yüksek tüketicide güveni zedeleyebildiğini bulan çalışmalar var. Tarih sonları için kanıt bulamadım; önce küçük bir algı anketi.",
+    role: "Anketi tasarlar, testi kurar ve analiz ederim.",
+  },
+  {
+    id: "taksit", tab: "Taksit çerçevesi", tag: "Davranışsal fiyat",
+    question: "Reklamda öne çıkan sayı aylık taksit mi olmalı, toplam fiyat mı?",
+    a: "Peşin fiyat büyük, taksit küçük", b: "Aylık taksit büyük, peşin fiyat küçük",
+    measure: "Nitelikli başvuru oranı ve taksit değerlendirmesinden geçme oranı. Aylık tutara çekilenler daha az mı onay alıyor?",
+    evidence: "Uluslararası çalışmalar taksit vurgusunun ilgiyi artırdığını, toplam maliyet algısını zayıflattığını gösteriyor. Kredi kartsız taksit müşterisinde ayrıca ölçülmeli.",
+    role: "Kreatifi hazırlar, başvuru ve onay verisini eşleştiririm.",
+  },
+  {
+    id: "porsuk", tab: "Porsuk Su", tag: "Benim projem",
+    question: "Sponsorlu ücretsiz su şişesindeki sürpriz QR, mağaza ziyaretine ölçülebilir şekilde dönüşür mü?",
+    a: "Şişede düz QR: kampanya sayfası", b: "Şişede sürpriz QR: kişisel ön başvuru kodu (B'nin kod altyapısı, Q öneki)",
+    measure: "Tarama oranı, koddan başvuru, kasada okunan kod. Şişe dağıtılan semt ile benzer semt karşılaştırılır.",
+    evidence: "Ödüllü ve sürprizli QR'ın taramayı artırdığına dair saha kanıtı az; Porsuk prototipindeki tarama verisi ilk ipucu olur.",
+    role: "Porsuk Su'yu ben geliştirdim: QR sistemi, sponsor paneli ve dağıtım bende.",
+  },
+  {
+    id: "spotra", tab: "Spotra", tag: "Benim projem",
+    question: "Mağaza çevresindeki mekân yüzeylerinde yerel reklam (kafe masa standı, kuaför aynası), Meta'nın zor ulaştığı 45–54 kadın kitleye daha iyi ulaşır mı?",
+    a: "Yalnız Meta reklamı", b: "Meta + mağazanın 2 km çevresinde Spotra yerleşimleri, her yerleşime özel QR",
+    measure: "Halka testi: iç halkadaki satış payı ve yaş/cinsiyet dağılımı; yerleşim başına tarama ve kod okunması.",
+    evidence: "Demografi farkı (Meta 25–34 erkek, mağaza 45–54 kadın) bu soruyu doğrudan doğuruyor. Fiziksel yerel reklamın atıf kanıtı zayıf; QR bu boşluğu kapatır.",
+    role: "Mekân anlaşmalarını sahada ben yaparım; QR ve kanıt fotoğrafı Spotra'da hazır.",
+  },
+  {
+    id: "capa", tab: "Çapa fiyat", tag: "Davranışsal fiyat",
+    question: "Üstü çizili eski fiyat, nitelikli başvuruyu artırır mı yoksa yalnız tıklamayı mı?",
+    a: "Yalnız güncel fiyat", b: "Üstü çizili eski fiyat + güncel fiyat",
+    measure: "Tıklama ile nitelikli başvuru ayrı ayrı; fark yalnız tıklamadaysa çapa etkisi niteliksiz ilgi getiriyor demektir.",
+    evidence: "Çapa etkisi literatürde güçlü. Türkiye'de indirim öncesi fiyat gösterimi mevzuata tabi; hukuk onayı şart.",
+    role: "Test kurgusu ve analiz.",
+  },
 ];
