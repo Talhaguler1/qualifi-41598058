@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LabMark } from "../logos";
-import { LAYERS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS, TODAY_LABEL, TYPES, type Layer } from "./data";
+import { PERSONAS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS } from "./data";
 
 const C = {
   bg: "#F6F4EE",
@@ -13,7 +13,6 @@ const C = {
   teal: "#0F9D8A",
 };
 const display = { fontFamily: "'Schibsted Grotesk Variable', system-ui, sans-serif", letterSpacing: "-0.025em" };
-const layerColor = (l: Layer) => LAYERS.find((x) => x.id === l)!.color;
 const EASE = "cubic-bezier(.6,0,.2,1)";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,10 +65,49 @@ const MOTION_CSS = `
 .cfade { animation: cfade .5s ${EASE} both }
 @keyframes cbob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
 .cbob { animation: cbob 1.8s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .cfade, .cbob { animation: none } }
+@keyframes cdraw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+.cdraw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cdraw .55s cubic-bezier(.4,0,.2,1) forwards }
+@media (prefers-reduced-motion: reduce) { .cfade, .cbob { animation: none } .cdraw { animation: none; stroke-dashoffset: 0 } }
 `;
 
+/** Space / PageDown / ArrowDown moves to the next slide and centres it; Shift+Space / PageUp / ArrowUp goes back. */
+function useSlideKeys() {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const fwd = (e.key === " " && !e.shiftKey) || e.key === "PageDown" || e.key === "ArrowDown";
+      const back = (e.key === " " && e.shiftKey) || e.key === "PageUp" || e.key === "ArrowUp";
+      if (!fwd && !back) return;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const targets = [...document.querySelectorAll<HTMLElement>("[data-slide]")]
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          const top = r.top + y;
+          return r.height <= vh ? Math.max(0, top - (vh - r.height) / 2) : top;
+        })
+        .sort((a, b) => a - b);
+      let to: number;
+      if (fwd) {
+        const next = targets.find((v) => v > y + 4);
+        // Inside a section taller than the screen: page through it before jumping on.
+        to = next !== undefined && next - y <= vh * 1.15 ? next : y + vh * 0.85;
+      } else {
+        const prev = [...targets].reverse().find((v) => v < y - 4);
+        to = prev !== undefined && y - prev <= vh * 1.15 ? prev : Math.max(0, y - vh * 0.85);
+      }
+      e.preventDefault();
+      window.scrollTo({ top: to, behavior: reduced() ? "auto" : "smooth" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+}
+
 export function CasePage() {
+  useSlideKeys();
   return (
     <main lang="tr" className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: "'Onest Variable', system-ui, sans-serif" }}>
       <style>{MOTION_CSS}</style>
@@ -95,13 +133,13 @@ export function CasePage() {
 
 function Band({ id, dark, kicker, title, children }: { id: string; dark?: boolean; kicker: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} style={dark ? { background: C.ink, color: C.bg } : undefined}>
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section id={id} data-slide className="flex min-h-screen items-center" style={dark ? { background: C.ink, color: C.bg } : undefined}>
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <Reveal>
           <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>
-          <h2 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl" style={display}>{title}</h2>
+          <h2 className="mt-3 max-w-4xl text-3xl font-extrabold leading-[1.05] sm:text-[2.75rem]" style={display}>{title}</h2>
         </Reveal>
-        <Reveal delay={150} className="mt-12">{children}</Reveal>
+        <Reveal delay={150} className="mt-10">{children}</Reveal>
       </div>
     </section>
   );
@@ -132,7 +170,7 @@ function Tabs<T extends string>({ items, value, onChange, dark }: { items: [T, s
 function Hero() {
   const d = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
   return (
-    <section style={{ background: C.ink, color: C.bg }}>
+    <section data-slide style={{ background: C.ink, color: C.bg }}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <header className="flex items-center justify-between py-6">
           <div className="flex items-center gap-2 text-lg font-bold" style={display}>
@@ -178,7 +216,7 @@ function Story() {
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset["i"]))),
-      { rootMargin: "-58% 0px -38% 0px" },
+      { rootMargin: "-48% 0px -48% 0px" },
     );
     refs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
@@ -196,7 +234,7 @@ function Story() {
   return (
     <section id="hikaye" style={{ background: C.ink, color: C.bg }}>
       <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-        <div className="sticky top-0 z-10 -mx-5 px-5 py-4 lg:top-16 lg:mx-0 lg:h-[calc(100vh-8rem)] lg:px-0 lg:py-0" style={{ background: C.ink }}>
+        <div className="sticky top-0 z-10 -mx-5 px-5 py-4 lg:mx-0 lg:h-screen lg:px-0 lg:py-0" style={{ background: C.ink }}>
           <div className="flex h-full items-center">
             <svg viewBox="0 0 610 340" className="h-auto w-full" role="img" aria-label="Bir müşterinin reklamdan satışa yolculuğu">
               <line x1={X[0]} y1={Y} x2={X[1]} y2={Y} strokeWidth="4" style={lit(step >= 1)} />
@@ -242,7 +280,7 @@ function Story() {
             </svg>
           </div>
         </div>
-        <div className="pb-[30vh]">
+        <div>
           {STORY.map((s, i) => (
             <div
               key={s.t}
@@ -250,7 +288,8 @@ function Story() {
                 refs.current[i] = el;
               }}
               data-i={i}
-              className="flex min-h-[60vh] flex-col justify-center lg:min-h-[75vh]"
+              data-slide
+              className="flex min-h-[85vh] flex-col justify-center lg:min-h-screen"
               style={{ opacity: step === i ? 1 : 0.25, transition: `opacity .5s ${EASE}` }}
             >
               <span className="text-sm font-bold" style={{ color: C.accent }}>{String(i + 1).padStart(2, "0")}</span>
@@ -266,78 +305,136 @@ function Story() {
 
 /* ---------- 2. Journey + coverage ---------- */
 
-function Journey() {
-  const [type, setType] = useState<string | null>(null);
-  const [dotsRef, dotsIn] = useInView<HTMLDivElement>(0.2);
-  const sel = TYPES.find((t) => t.id === type);
-  return (
-    <Band id="yolculuk" kicker="Müşteri yolculuğu" title="9 aşama, 19 müşteri tipi. Her nokta bir tipin geçtiği yer.">
-      <div className="overflow-x-auto pb-2">
-        <div className="min-w-[760px]">
-          <div className="relative grid grid-cols-9">
-            <span className="absolute left-[5.5%] right-[5.5%] top-6 h-0.5" style={{ background: C.ink }} />
-            {STAGES.map((s) => {
-              const st = TODAY_LABEL[s.today];
-              return (
-                <div key={s.n} className="relative flex flex-col items-center text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 text-sm font-bold" style={{ background: C.bg, borderColor: st.color }}>
-                    {s.n}
-                  </span>
-                  <span className="mt-3 px-1 text-sm font-bold leading-tight">{s.name}</span>
-                </div>
-              );
-            })}
-          </div>
+const RING = { cx: 300, cy: 300, r: 210 };
+/** Stage 0 (taban) sits in the centre; stages 1–8 go clockwise from the top. */
+function stagePoint(n: number, r = RING.r) {
+  if (n === 0) return { x: RING.cx, y: RING.cy, a: 0 };
+  const a = -Math.PI / 2 + ((n - 1) * 2 * Math.PI) / 8;
+  return { x: RING.cx + Math.cos(a) * r, y: RING.cy + Math.sin(a) * r, a };
+}
 
-          <div ref={dotsRef} className="mt-6 grid grid-cols-9">
-            {STAGES.map((s, col) => {
-              const here = TYPES.filter((t) => t.stages.includes(s.n));
-              return (
-                <div key={s.n} className="flex flex-col items-center gap-1.5 self-start">
-                  {here.map((t, row) => {
-                    const on = !type || type === t.id;
-                    const c = type === t.id ? C.accent : layerColor(t.layers[0] ?? "L1");
-                    return (
-                      <button
-                        key={t.id}
-                        title={`${t.id}: ${t.path}`}
-                        onMouseEnter={() => setType(t.id)}
-                        onClick={() => setType(t.id)}
-                        className="h-3.5 w-3.5 rounded-full"
-                        style={{
-                          background: c,
-                          opacity: dotsIn ? (on ? 1 : 0.15) : 0,
-                          transform: dotsIn ? (type === t.id ? "scale(1.5)" : "scale(1)") : "scale(0)",
-                          transition: `all .45s ${EASE} ${type ? 0 : col * 70 + row * 35}ms`,
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-              );
-            })}
+function segmentPath(from: number, to: number) {
+  const p = stagePoint(from);
+  const q = stagePoint(to);
+  if (from === to) {
+    const k = 0.32;
+    const x1 = RING.cx + Math.cos(p.a - k) * (RING.r + 95);
+    const y1 = RING.cy + Math.sin(p.a - k) * (RING.r + 95);
+    const x2 = RING.cx + Math.cos(p.a + k) * (RING.r + 95);
+    const y2 = RING.cy + Math.sin(p.a + k) * (RING.r + 95);
+    return `M${p.x} ${p.y} C${x1} ${y1} ${x2} ${y2} ${p.x} ${p.y}`;
+  }
+  if (from === 0 || to === 0) return `M${p.x} ${p.y} L${q.x} ${q.y}`;
+  const fwd = (to - from + 8) % 8;
+  if (fwd === 1) return `M${p.x} ${p.y} A${RING.r} ${RING.r} 0 0 1 ${q.x} ${q.y}`;
+  const back = fwd > 4;
+  const mx = (p.x + q.x) / 2;
+  const my = (p.y + q.y) / 2;
+  const t = back ? 0.75 : 0.35;
+  const cx = mx + (RING.cx - mx) * t;
+  const cy = my + (RING.cy - my) * t;
+  return `M${p.x} ${p.y} Q${cx} ${cy} ${q.x} ${q.y}`;
+}
+
+const SHORT: Record<number, string> = { 0: "Taban", 1: "Gösterim", 2: "Etkileşim", 3: "Sayfa", 4: "Talep", 5: "Mağaza", 6: "Taksit", 7: "Satış", 8: "Satış sonrası" };
+
+function Journey() {
+  const [id, setId] = useState(PERSONAS[0]!.id);
+  const p = PERSONAS.find((x) => x.id === id) ?? PERSONAS[0]!;
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const seg = 0.55;
+  const visits: Record<number, number> = {};
+  const badges = p.steps.map(([s], i) => {
+    const k = visits[s] ?? 0;
+    visits[s] = k + 1;
+    const pt = s === 0 ? { x: RING.cx + 26 + k * 26, y: RING.cy - 30 } : stagePoint(s, RING.r - 52 - k * 26);
+    return { i, x: pt.x, y: pt.y };
+  });
+  return (
+    <Band id="yolculuk" kicker="Müşteri yolculuğu" title="Yolculuk bir döngü: satış tek ziyarette gelmez, satıştan sonra da bitmez.">
+      <div ref={ref} className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <svg viewBox="-20 -20 640 640" className="mx-auto h-auto w-full max-w-[520px]" style={{ maxHeight: "62vh" }} role="img" aria-label={`${p.name} yolculuğu`}>
+          <circle cx={RING.cx} cy={RING.cy} r={RING.r} fill="none" stroke={C.line} strokeWidth="10" />
+          {STAGES.filter((s) => s.n > 0).map((s) => {
+            const m = stagePoint(s.n + 0.5 > 8 ? 0.5 : s.n + 0.5);
+            const a = m.a + Math.PI / 2;
+            return <path key={`ar${s.n}`} d="M-5 -6 L4 0 L-5 6" transform={`translate(${m.x} ${m.y}) rotate(${(a * 180) / Math.PI})`} fill="none" stroke={C.faint} strokeWidth="2.5" />;
+          })}
+          <g key={p.id}>
+            {p.steps.slice(1).map(([s], i) => (
+              <path
+                key={i}
+                d={segmentPath(p.steps[i]![0], s)}
+                pathLength={1}
+                fill="none"
+                stroke={p.color}
+                strokeWidth="4"
+                strokeLinecap="round"
+                className="cdraw"
+                style={{ animationDelay: `${i * seg * 1000}ms`, animationPlayState: seen ? "running" : "paused" }}
+              />
+            ))}
+          </g>
+          {STAGES.map((s) => {
+            const pt = stagePoint(s.n);
+            const on = p.steps.some(([x]) => x === s.n);
+            const lab = stagePoint(s.n, RING.r + 58);
+            return (
+              <g key={s.n}>
+                <circle cx={pt.x} cy={pt.y} r={s.n === 0 ? 40 : 30} fill={on ? "#fff" : C.bg} stroke={on ? C.ink : C.faint} strokeWidth="3" style={{ transition: "all .4s" }} />
+                {s.n === 0 ? (
+                  <text x={pt.x} y={pt.y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={on ? C.ink : C.faint}>Taban</text>
+                ) : (
+                  <text x={lab.x} y={lab.y + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill={on ? C.ink : C.faint}>{SHORT[s.n]}</text>
+                )}
+              </g>
+            );
+          })}
+          <g key={`b${p.id}`}>
+            {badges.map((b) => (
+              <g key={b.i} className="cfade" style={{ animationDelay: `${b.i * seg * 1000}ms`, animationPlayState: seen ? "running" : "paused" }}>
+                <circle cx={b.x} cy={b.y} r="12" fill={p.color} />
+                <text x={b.x} y={b.y + 4.5} textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">{b.i + 1}</text>
+              </g>
+            ))}
+          </g>
+        </svg>
+
+        <div>
+          <div className="flex flex-wrap gap-2">
+            {PERSONAS.map((x) => (
+              <button
+                key={x.id}
+                onClick={() => setId(x.id)}
+                className="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-semibold transition-colors"
+                style={x.id === id ? { background: C.ink, color: "#fff" } : { background: "rgba(27,31,59,0.06)" }}
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: x.color }}>
+                  {x.name.charAt(0)}
+                </span>
+                {x.name.split(",")[0]}
+              </button>
+            ))}
+          </div>
+          <div key={p.id} className="cfade mt-6">
+            <p className="text-2xl font-extrabold" style={display}>
+              {p.name} <span style={{ color: C.muted }}>· {p.product}</span>
+            </p>
+            <ol className="mt-4 space-y-2">
+              {p.steps.map(([s, day, text], i) => (
+                <li key={i} className="cfade flex items-baseline gap-3" style={{ animationDelay: `${i * seg * 1000}ms`, animationPlayState: seen ? "running" : "paused" }}>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: p.color }}>{i + 1}</span>
+                  <span className="w-16 shrink-0 text-sm font-semibold" style={{ color: C.muted }}>{day}</span>
+                  <span>{text} <span className="text-sm" style={{ color: C.faint }}>· {SHORT[s]}</span></span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-5 flex flex-wrap gap-2 text-sm">
+              <span className="rounded-full px-3 py-1 font-semibold" style={{ background: "#FDECEC", color: "#C0392B" }}>Bugün: {p.today.toLowerCase()}</span>
+              <span className="rounded-full px-3 py-1 font-semibold" style={{ background: "#E6F4F1", color: C.teal }}>Yakalayan: {p.fix}</span>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="mt-8 flex min-h-[64px] flex-wrap items-center gap-x-8 gap-y-3 border-t pt-6" style={{ borderColor: C.line }}>
-        {sel ? (
-          <p className="text-xl font-semibold sm:text-2xl" style={display}>
-            <span style={{ color: C.accent }}>{sel.id}</span> {sel.path}
-            <span className="ml-3 align-middle text-sm font-medium" style={{ color: C.muted }}>ölçen: {sel.layers.map((l) => LAYERS.find((x) => x.id === l)!.name.toLowerCase()).join(", ")}</span>
-          </p>
-        ) : (
-          <p className="text-lg" style={{ color: C.muted }}>Bir noktanın üzerine gel: o müşteri tipinin yolu yanar.</p>
-        )}
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: C.muted }}>
-        {Object.values(TODAY_LABEL).map((s) => (
-          <span key={s.label} className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full border-[3px]" style={{ borderColor: s.color }} />
-            Bugün: {s.label === "Teyit" ? "4 Aralık'ta sorulacak" : s.label.toLowerCase()}
-          </span>
-        ))}
       </div>
     </Band>
   );
@@ -349,63 +446,66 @@ function Scenarios() {
   const subs = SCENARIOS.filter((s) => s.role !== "Kontrol");
   const [open, setOpen] = useState("A1");
   const sel = SCENARIOS.find((s) => s.id === open)!;
+  const control = SCENARIOS.find((s) => s.id === (sel.group === "A" ? "A0" : "B0"))!;
+  const people = PERSONAS.filter((x) => x.fix.includes(sel.id));
   return (
     <Band id="senaryolar" dark kicker="Senaryolar" title="Brifin iki senaryosu kontrol grubu. Dört alt senaryo onu yenmeye çalışıyor.">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {subs.map((s) => {
           const on = s.id === open;
           return (
             <button
               key={s.id}
               onClick={() => setOpen(s.id)}
-              className="group rounded-3xl p-7 text-left transition-colors"
+              className="rounded-2xl p-5 text-left transition-colors"
               style={{ background: on ? C.accent : C.ink2 }}
             >
-              <div className="flex items-baseline justify-between">
-                <span className="text-6xl font-extrabold" style={display}>{s.id}</span>
-                <span className="text-sm opacity-70">{s.group === "A" ? "Telefon dışı eşleştirme" : "Kişisel kod"}</span>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-4xl font-extrabold" style={display}>{s.id}</span>
+                <span className="text-xs opacity-70">{s.group === "A" ? "Telefon dışı" : "Kişisel kod"}</span>
               </div>
-              <div className="mt-6 text-2xl font-bold" style={display}>{s.name}</div>
-              <p className="mt-2 opacity-80">{s.idea}</p>
+              <div className="mt-3 text-lg font-bold leading-tight" style={display}>{s.name}</div>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-6 grid gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-[1fr_1fr]" style={{ background: C.bg, color: C.ink }}>
+      <div key={sel.id} className="cfade mt-4 grid gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr_1fr]" style={{ background: C.bg, color: C.ink }}>
         <div>
-          <p className="text-sm font-bold" style={{ color: C.accent }}>{sel.id} nasıl çalışır</p>
-          <ol className="mt-4 space-y-4">
+          <p className="text-lg font-bold" style={display}>{sel.idea}</p>
+          <ol className="mt-4 space-y-2.5">
             {sel.parts.map((p, i) => (
-              <li key={p} className="flex gap-4 text-lg">
+              <li key={p} className="flex gap-3">
                 <span className="font-extrabold" style={{ ...display, color: C.accent }}>{i + 1}</span>
                 <span>{p}</span>
               </li>
             ))}
           </ol>
         </div>
-        <div className="flex flex-col justify-between gap-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-sm font-bold" style={{ color: C.teal }}>Güçlü</p>
-              <p className="mt-1 text-lg">{sel.plus}</p>
-            </div>
-            <div>
-              <p className="text-sm font-bold" style={{ color: "#E5484D" }}>Zayıf</p>
-              <p className="mt-1 text-lg">{sel.minus}</p>
-            </div>
+        <div className="space-y-4">
+          <div>
+            <p className="text-sm font-bold" style={{ color: C.teal }}>Güçlü</p>
+            <p className="mt-1">{sel.plus}</p>
           </div>
           <div>
-            <p className="text-sm font-bold" style={{ color: C.muted }}>Ölçüme kattığı müşteri tipleri</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {sel.covers.map((c) => (
-                <span key={c} className="rounded-full px-3 py-1 text-sm font-semibold" style={{ background: C.ink, color: C.bg }} title={TYPES.find((t) => t.id === c)?.path}>{c}</span>
-              ))}
-            </div>
+            <p className="text-sm font-bold" style={{ color: "#E5484D" }}>Zayıf</p>
+            <p className="mt-1">{sel.minus}</p>
           </div>
-          <p className="text-sm" style={{ color: C.muted }}>
-            Kontrol: {sel.group === "A" ? SCENARIOS.find((s) => s.id === "A0")!.name : SCENARIOS.find((s) => s.id === "B0")!.name}.
-          </p>
+          <div>
+            <p className="text-sm font-bold" style={{ color: C.muted }}>Karşılaştırıldığı kontrol</p>
+            <p className="mt-1">{control.name}</p>
+          </div>
+        </div>
+        <div>
+          <p className="text-sm font-bold" style={{ color: C.muted }}>Ölçüme kattığı kişiler</p>
+          <ul className="mt-3 space-y-2.5">
+            {people.map((x) => (
+              <li key={x.id} className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: x.color }}>{x.name.charAt(0)}</span>
+                <span className="leading-tight"><b>{x.name.split(",")[0]}</b><br /><span className="text-sm" style={{ color: C.muted }}>{x.product}</span></span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Band>
@@ -531,7 +631,7 @@ function CodeFlow() {
         </ol>
       </div>
       <p className="mt-10 max-w-3xl text-lg" style={{ color: C.muted }}>
-        Aynı kasa, beş farklı kapıdan gelen kodu okur. İade olursa kod yeniden açılır.
+        Aynı kasa, beş farklı kapıdan gelen kodu okur.
       </p>
     </div>
   );

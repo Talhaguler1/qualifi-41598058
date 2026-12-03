@@ -23,7 +23,7 @@ export const STAGES: { n: number; name: string; touch: string; events: string; l
   { n: 5, name: "Mağaza ziyareti", touch: "Sayılan (sayaç) / tanınan (QR, kod, Wi-Fi)", events: "store_visit_counted · _identified", level: "Toplu / kişi", today: "yok" },
   { n: 6, name: "Taksit değerlendirmesi", touch: "Uygun / uygun değil / vazgeçti", events: "installment_check", level: "Kişi (güçlü)", today: "teyit" },
   { n: 7, name: "Satış", touch: "Mağaza, farklı mağaza, e-ticaret", events: "purchase · code_redeemed", level: "Kişi", today: "var" },
-  { n: 8, name: "Satış sonrası", touch: "İptal, iade, tekrar alım", events: "refund · cancel", level: "Kişi", today: "teyit" },
+  { n: 8, name: "Satış sonrası", touch: "Memnuniyet, tekrar alım", events: "refund · cancel", level: "Kişi", today: "teyit" },
 ];
 
 export const TODAY_LABEL: Record<Today, { label: string; color: string }> = {
@@ -70,7 +70,7 @@ export const SCENARIOS: Scenario[] = [
   { id: "A0", group: "A", role: "Kontrol", name: "Telefon + kurallı eşleştirme", idea: "Bugünkü yöntem, temel altyapıyla güçlendirilmiş hâli.", parts: ["Talep ID, CRM ID", "Normalize e-posta", "Telefon: son 10 hane"], covers: ["P8", "P9", "P10", "P19"], plus: "Basit ve doğru", minus: "Hane ve form dışını kaçırır" },
   { id: "A1", group: "A", role: "Alt senaryo 1", name: "Kanal izli eşleştirme", idea: "Her kanal kendi izini bıraksın; satıştan sonra geriye bağla.", parts: ["WhatsApp hazır mesajında referans kodu", "Aramada dinamik numara", "JivoChat'e ziyaretçi ID'si", "Satış sonrası SMS linkiyle cihaz çerezini bulma"], covers: ["P7", "P8", "P9", "P10", "P11", "P12", "P14", "P19"], plus: "Müşteriye ve personele ek yük yok", minus: "Rıza vermeyen cihazlarda çalışmaz" },
   { id: "A2", group: "A", role: "Alt senaryo 2", name: "Kimlik ve konum grafiği", idea: "Bütün kimlik parçalarını bir grafta birleştir; kişiyi ve haneyi bul.", parts: ["Kesin ve olası bağlarla kişi / hane kümeleri", "Ad-soyad, ilçe, zaman benzerlik puanı", "Adresin reklam bölgesiyle eşleşmesi (halka)", "Ortak telefon ve büyük küme korumaları"], covers: ["P4", "P9", "P10", "P13"], plus: "Kapsamı en geniş, haneyi ölçer", minus: "Yanlış hane riski, bakım yükü" },
-  { id: "B0", group: "B", role: "Kontrol", name: "Klasik form kodu", idea: "Brifin istediği temel çözüm: forma kişisel kod.", parts: ["Form sonrası SMS ile kod", "Kasada personel girer", "İade sonrası kod yeniden aktif"], covers: ["P8", "P9", "P10", "P19"], plus: "Doğruluk en yüksek", minus: "Yalnızca form dolduranlar" },
+  { id: "B0", group: "B", role: "Kontrol", name: "Klasik form kodu", idea: "Brifin istediği temel çözüm: forma kişisel kod.", parts: ["Form sonrası SMS ile kod", "Kasada personel girer", "Süre ve tek kullanım sınırı"], covers: ["P8", "P9", "P10", "P19"], plus: "Doğruluk en yüksek", minus: "Yalnızca form dolduranlar" },
   { id: "B1", group: "B", role: "Alt senaryo 1", name: "Sosyal kod", idea: "Etkileşimi, kişinin kendi isteğiyle ölçülebilir yap.", parts: ["“TAKSİT yaz” yorumuna otomatik DM ile kod ve link (7 gün, tek mesaj)", "“Eşinle paylaş” kodu: hane aktarımı", "Link açılınca Instagram, cihaz ve kod birleşir"], covers: ["P12", "P13", "P7"], plus: "Instagram etkileşimi satışa bağlanır", minus: "DM istekler klasörüne düşebilir" },
   { id: "B2", group: "B", role: "Alt senaryo 2", name: "Mekân kodu", idea: "Kimlik istemeden koda bağla; mağazada cihazı yakala.", parts: ["Formsuz sayfa kodu ve QR", "Rafta “taksit hesapla”, “personeli değerlendir” QR'ları", "Cüzdan kartı, mağazaya yaklaşınca hatırlatma"], covers: ["P6", "P7", "P2"], plus: "Form doldurmayanı ölçer", minus: "Form sayısını düşürebilir (koruyucu metrik)" },
 ];
@@ -204,4 +204,88 @@ export const SCHEMA = [
   { table: "entity_map", fields: ["node_id", "person_id", "household_id"], note: "Kümeleme sonucu" },
   { table: "codes", fields: ["code", "prefix", "issued_to", "expires_at", "status"], note: "F · S · D · Q · P" },
   { table: "sales", fields: ["sale_id", "store_id", "category", "net_amount", "code", "person_id"], note: "Nebim, net satış" },
+];
+
+/** Fictional people for the circular journey. Steps reference STAGES by n; revisits are allowed. */
+export type Persona = {
+  id: string;
+  name: string;
+  product: string;
+  color: string;
+  today: "Ölçülmüyor" | "Kısmen ölçülüyor";
+  fix: string;
+  steps: [stage: number, day: string, text: string][];
+};
+
+export const PERSONAS: Persona[] = [
+  {
+    id: "ayse", name: "Ayşe, 34", product: "Robot süpürge", color: "#FF5A36", today: "Ölçülmüyor", fix: "B2 sayfa kodu · A2 kimlik grafiği",
+    steps: [
+      [1, "1. gün", "Instagram'da reklamı görür"],
+      [3, "1. gün", "Sayfaya gelir, fiyata bakar, form doldurmaz"],
+      [1, "4. gün", "Aynı reklamı yeniden görür"],
+      [5, "6. gün", "Mağazaya uğrar, sadece bakar"],
+      [5, "9. gün", "Eşiyle tekrar gelir"],
+      [6, "9. gün", "Taksit değerlendirmesi uygun çıkar"],
+      [7, "9. gün", "Satın alır"],
+    ],
+  },
+  {
+    id: "mehmet", name: "Mehmet, 41", product: "Televizyon", color: "#3D6BFF", today: "Kısmen ölçülüyor", fix: "B1 sosyal kod",
+    steps: [
+      [1, "1. gün", "Reels'te reklamı görür"],
+      [2, "1. gün", "“TAKSİT” yazıp yorum yapar"],
+      [4, "1. gün", "DM'den gelen kişisel kodu alır"],
+      [5, "3. gün", "Koduyla mağazaya gelir"],
+      [7, "3. gün", "Satın alır, kod kasada okunur"],
+      [8, "2. ay", "Memnuniyet mesajı ve aksesuar önerisi alır"],
+      [1, "6. ay", "Ses sistemi reklamını görür, döngü yeniden başlar"],
+    ],
+  },
+  {
+    id: "hane", name: "Burak ve Elif", product: "Koltuk takımı", color: "#8E44EC", today: "Ölçülmüyor", fix: "B1 paylaşım kodu · A2 hane eşleşmesi",
+    steps: [
+      [1, "1. gün", "Burak reklamı görür"],
+      [3, "1. gün", "Sayfayı açar, linki Elif'e gönderir"],
+      [3, "2. gün", "Elif aynı sayfayı kendi telefonundan açar"],
+      [5, "5. gün", "Elif mağazaya gelir, kumaşlara bakar"],
+      [5, "12. gün", "Birlikte tekrar gelirler"],
+      [7, "12. gün", "Satış Elif'in adına yapılır"],
+    ],
+  },
+  {
+    id: "zeynep", name: "Zeynep, 27", product: "Kahve makinesi", color: "#0F9D8A", today: "Kısmen ölçülüyor", fix: "A1 kanal izleri",
+    steps: [
+      [1, "1. gün", "Google'da arama reklamını görür"],
+      [3, "1. gün", "Sayfaya gelir"],
+      [4, "1. gün", "Form doldurur, aranınca açamaz"],
+      [1, "8. gün", "Instagram'da yeniden reklam görür"],
+      [4, "8. gün", "Bu kez WhatsApp'tan yazar"],
+      [5, "10. gün", "Başka bir mağazaya gider"],
+      [7, "10. gün", "Satın alır; telefonu farklı olduğu için bugün eşleşmez"],
+    ],
+  },
+  {
+    id: "emre", name: "Emre, 22", product: "Oyun konsolu", color: "#F2A541", today: "Ölçülmüyor", fix: "B2 mağaza QR'ı · taksit kaydı",
+    steps: [
+      [1, "1. gün", "YouTube'da reklamı görür"],
+      [3, "2. gün", "Sayfaya gelir"],
+      [5, "4. gün", "Mağazada konsolu dener, raftaki QR'ı okutur"],
+      [6, "4. gün", "Taksit değerlendirmesi uygun çıkmaz"],
+      [1, "20. gün", "Kampanya reklamını yeniden görür"],
+      [5, "23. gün", "Kefiliyle mağazaya döner"],
+      [6, "23. gün", "Taksit uygun çıkar"],
+      [7, "23. gün", "Satın alır"],
+    ],
+  },
+  {
+    id: "hasan", name: "Hasan, 58", product: "Kurutma makinesi", color: "#6B7280", today: "Ölçülmüyor", fix: "Halka testi (kimse tanınmadan)",
+    steps: [
+      [0, "Önce", "Yıllardır mağazanın müşterisi"],
+      [1, "1. gün", "Facebook'ta reklamı görür, tıklamaz"],
+      [5, "5. gün", "Bildiği mağazaya gelir"],
+      [7, "5. gün", "Satın alır; kayıtta reklamla bağ yok"],
+      [8, "1. ay", "Kurulum ve memnuniyet araması"],
+    ],
+  },
 ];
