@@ -57,6 +57,16 @@ export const LAB_PROJECTS: LabProject[] = [
     colors: { bg: "#073B4C", fg: "#E6F4FF", accent: "#06D6A0" },
   },
   {
+    slug: "ozsanal-case001",
+    name: "CASE #001",
+    kind: "Vaka çalışması · Ölçüm tasarımı",
+    tagline: "Özşanal için: reklam gösteriminden mağaza satışına, form doldurmayan müşteri de dahil ölçülebilir yolculuk.",
+    stage: "İlerleme: çerçeve ve senaryolar",
+    lang: "tr",
+    paths: [""],
+    colors: { bg: "#1B1F3B", fg: "#F6F4EE", accent: "#FF5A36" },
+  },
+  {
     slug: "endgame-arena",
     name: "Endgame Arena",
     kind: "Satranç · Yayında",
