@@ -1,9 +1,34 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LabMark } from "../logos";
-import { BASES, PERSONAS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS } from "./data";
+import {
+  ALT_PLAN,
+  CODE_CONTROLS,
+  CODE_QA,
+  CODE_STEPS,
+  CRITERIA,
+  DEMO_HYPOTHESES,
+  DEMO_ROWS,
+  DEMO_TO_TESTS,
+  DEMO_WARNINGS,
+  EXCEPTIONS,
+  GATES,
+  KPIS,
+  KVKK_CONTROLS,
+  MATRIX_ROWS,
+  MATRIX_SCORES,
+  PERSONAS,
+  QUESTIONS,
+  RISKS,
+  RULES,
+  SHEETS,
+  STAGES,
+  TEST_CARDS,
+  VERIFY,
+} from "./data";
 
 const C = {
   bg: "#F6F4EE",
+  white: "#FFFFFF",
   ink: "#1B1F3B",
   ink2: "#262B4F",
   muted: "#5B6078",
@@ -11,6 +36,7 @@ const C = {
   line: "#E3E0D6",
   accent: "#FF5A36",
   teal: "#0F9D8A",
+  red: "#C0392B",
 };
 const display = { fontFamily: "'Schibsted Grotesk Variable', system-ui, sans-serif", letterSpacing: "-0.025em" };
 const EASE = "cubic-bezier(.6,0,.2,1)";
@@ -114,15 +140,20 @@ export function CasePage() {
       <Hero />
       <Story />
       <Journey />
-      <Scenarios />
-      <HowItLinks />
+      <Matrix />
+      <Simulation />
+      <Sheets />
+      <Mechanics />
+      <Demographics />
       <Tests />
-      <Roadmap />
-      <Questions />
+      <KpiChain />
+      <Risk />
+      <Pilot />
+      <Verify />
       <footer className="mx-auto max-w-6xl px-5 py-10 text-sm sm:px-8" style={{ color: C.muted }}>
         <a href="/projeler" className="font-semibold hover:underline" style={{ color: C.ink }}>QualiFi Lab projesi</a>
         <p className="mt-2 max-w-3xl">
-          Çalışma taslağıdır. Özşanal'ın gerçek müşteri ve reklam verileri burada yer almaz; örnekler, kodlar ve kişiler kurgusaldır.
+          Çalışma taslağıdır. Özşanal'ın gerçek müşteri ve reklam verileri burada yer almaz; örnekler, kodlar, kişiler ve simülasyon değerleri kurgusaldır.
         </p>
       </footer>
     </main>
@@ -131,17 +162,30 @@ export function CasePage() {
 
 /* ---------- Layout ---------- */
 
-function Band({ id, dark, kicker, title, children }: { id: string; dark?: boolean; kicker: string; title: string; children: ReactNode }) {
+type Tone = "dark" | "light" | "white";
+
+function Band({ id, tone = "light", kicker, title, children }: { id: string; tone?: Tone; kicker: ReactNode; title: string; children: ReactNode }) {
+  const style = tone === "dark" ? { background: C.ink, color: C.bg } : tone === "white" ? { background: C.white } : undefined;
   return (
-    <section id={id} data-slide className="flex min-h-screen items-center" style={dark ? { background: C.ink, color: C.bg } : undefined}>
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+    <section id={id} data-slide className="flex min-h-screen items-center" style={style}>
+      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <Reveal>
           <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>
-          <h2 className="mt-3 max-w-4xl text-3xl font-extrabold leading-[1.05] sm:text-[2.75rem]" style={display}>{title}</h2>
+          <h2 className="mt-2 max-w-4xl text-3xl font-extrabold leading-[1.05] sm:text-[2.4rem]" style={display}>{title}</h2>
         </Reveal>
-        <Reveal delay={150} className="mt-10">{children}</Reveal>
+        <Reveal delay={150} className="mt-7">{children}</Reveal>
       </div>
     </section>
+  );
+}
+
+/** "Hedef 1 · Ölçüm" style kicker plus the brief page it answers. */
+function Kick({ goal, text, page }: { goal: 0 | 1 | 2; text: string; page: string }) {
+  const g = goal === 1 ? "Hedef 1 · Ölçüm" : goal === 2 ? "Hedef 2 · Optimizasyon" : "Hedef 1 + 2";
+  return (
+    <>
+      {g} <span style={{ opacity: 0.55 }}>·</span> {text} <span style={{ opacity: 0.55 }}>· brif {page}</span>
+    </>
   );
 }
 
@@ -154,7 +198,7 @@ function Tabs<T extends string>({ items, value, onChange, dark }: { items: [T, s
           <button
             key={id}
             onClick={() => onChange(id)}
-            className="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
+            className="rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors"
             style={on ? { background: C.accent, color: "#fff" } : { background: dark ? "rgba(255,255,255,0.08)" : "rgba(27,31,59,0.06)" }}
           >
             {label}
@@ -165,10 +209,43 @@ function Tabs<T extends string>({ items, value, onChange, dark }: { items: [T, s
   );
 }
 
-/* ---------- 1. Hero ---------- */
+function Label({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return <p className="text-xs font-bold uppercase tracking-wider" style={{ color: dark ? C.faint : C.muted }}>{children}</p>;
+}
+
+function Chip({ children, tone = "ink" }: { children: ReactNode; tone?: "ink" | "soft" | "teal" | "red" | "accent" }) {
+  const s: Record<string, CSSProperties> = {
+    ink: { background: C.ink, color: C.bg },
+    soft: { background: "rgba(27,31,59,0.06)", color: C.ink },
+    teal: { background: "#E6F4F1", color: C.teal },
+    red: { background: "#FDECEC", color: C.red },
+    accent: { background: C.accent, color: "#fff" },
+  };
+  return <span className="inline-block rounded-lg px-2.5 py-1 text-sm font-medium" style={s[tone]}>{children}</span>;
+}
+
+/* ---------- 1. Hero: the two goals ---------- */
+
+const NAV: [string, string][] = [
+  ["yolculuk", "Yolculuk"],
+  ["karar", "Karar"],
+  ["simulasyon", "Simülasyon"],
+  ["senaryolar", "Senaryolar"],
+  ["isleyis", "İşleyiş"],
+  ["demografi", "Demografi"],
+  ["testler", "A/B testleri"],
+  ["kpi", "KPI"],
+  ["risk", "Risk"],
+  ["pilot", "Pilot"],
+  ["dogrulama", "Doğrulama"],
+];
 
 function Hero() {
   const d = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+  const goals = [
+    { n: "1", t: "Ölçüm", d: "Dijital başvuru ve temas ile Nebim satış kaydını güvenilir eşleştirmek.", how: "Senaryo A: telefon dışı alanlar · Senaryo B: kişisel kod", to: "#karar" },
+    { n: "2", t: "Optimizasyon", d: "Doğru kitleye doğru görsel ve mesajla ulaşmak.", how: "Demografi farkları · kreatif, mesaj, kitle ve akış testleri", to: "#demografi" },
+  ];
   return (
     <section data-slide style={{ background: C.ink, color: C.bg }}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -182,32 +259,48 @@ function Hero() {
             <span className="hidden sm:inline">Tüm projeler</span>
           </a>
         </header>
-        <div className="flex min-h-[78vh] flex-col justify-center pb-16 pt-6">
-          <p className="cfade text-sm font-bold" style={{ color: C.accent, ...d(0) }}>Özşanal Innovation Lab · Ölçüm tasarımı</p>
-          <h1 className="cfade mt-4 max-w-4xl text-5xl font-extrabold leading-[1] sm:text-7xl" style={{ ...display, ...d(120) }}>
-            Reklamı gören hiçbir müşteri ölçümün dışında kalmasın.
+        <div className="flex min-h-[80vh] flex-col justify-center pb-12 pt-2">
+          <p className="cfade text-sm font-bold" style={{ color: C.accent, ...d(0) }}>Özşanal Innovation Lab · Dijital temas → mağaza satışı</p>
+          <h1 className="cfade mt-4 max-w-4xl text-5xl font-extrabold leading-[1] sm:text-6xl" style={{ ...display, ...d(120) }}>
+            Hangi dijital temas, hangi nitelikli başvuruya ve hangi mağaza satışına katkı sağladı?
           </h1>
-          <p className="cfade mt-6 max-w-2xl text-lg opacity-70 sm:text-xl" style={d(260)}>
-            Bugün iz, form doldurulmazsa sayfa ile mağaza arasında kopuyor. Bir müşterinin yolculuğunu birlikte izleyelim.
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {goals.map((g, i) => (
+              <a key={g.n} href={g.to} className="cfade block rounded-2xl p-5 transition-colors hover:bg-white/10" style={{ background: C.ink2, ...d(260 + i * 120) }}>
+                <div className="flex items-baseline gap-3">
+                  <span className="text-3xl font-extrabold" style={{ ...display, color: C.accent }}>{g.n}</span>
+                  <span className="text-2xl font-extrabold" style={display}>{g.t}</span>
+                </div>
+                <p className="mt-2 text-lg opacity-90">{g.d}</p>
+                <p className="mt-2 text-sm opacity-60">{g.how}</p>
+              </a>
+            ))}
+          </div>
+          <p className="cfade mt-5 max-w-3xl text-sm opacity-60" style={d(520)}>
+            Bu sayfa brifin istediği uygulanabilirlik analizini, örnek veri akışını, risk matrisini, ölçüm planını ve simülasyonu içerir. Canlı entegrasyon ve gerçek satış sonucu içermez. Reklam bütçesi kapsam dışıdır.
           </p>
-          <a href="#hikaye" className="cfade mt-14 flex items-center gap-3 text-sm font-semibold opacity-80 hover:opacity-100" style={d(420)}>
-            <span className="cbob flex h-10 w-10 items-center justify-center rounded-full border-2" style={{ borderColor: C.accent, color: C.accent }}>↓</span>
-            Aşağı kaydır
-          </a>
+          <nav className="cfade mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold" style={d(620)}>
+            {NAV.map(([id, t], i) => (
+              <a key={id} href={`#${id}`} className="opacity-70 hover:opacity-100">
+                <span style={{ color: C.accent }}>{i + 1}</span> {t}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 1b. Scroll story ---------- */
+/* ---------- 1b. Scroll story: two break points ---------- */
 
 const STORY = [
-  { t: "Ayşe reklamı görür", d: "Instagram'da taksitli bir kampanya. Platform gösterimi sayar ama Ayşe'yi tanımaz." },
-  { t: "Yönlendirme sayfasına gelir", d: "Ziyaret, kimliği bilinmeyen bir cihaz olarak kaydedilir." },
-  { t: "Form doldurmaz", d: "Telefon numarası yok. Bugünkü eşleştirmede iz tam burada kopar." },
-  { t: "Üç gün sonra mağazadan alır", d: "Satış Nebim'e düşer ama reklamla bağı kurulamaz. Bu satış “dijitalden gelmedi” sayılır." },
-  { t: "Senaryolar köprüyü kurar", d: "Sayfa kodu, WhatsApp referansı, DM kodu ya da kimlik grafiği: iz koptuğu yerden satışa yeniden bağlanır." },
+  { t: "Reklamı görür", d: "Meta ya da Google reklamı. Platform gösterimi sayar ama kişiyi mağaza kaydına bağlayamaz." },
+  { t: "Sayfaya gelir", d: "Yönlendirme sayfası T-Soft'ta. Ziyaret, kimliği bilinmeyen bir cihaz olarak kalır." },
+  { t: "Başvurur, ama başka numarayla", d: "Formda iş telefonu, kasada kişisel numara. Tek anahtar telefon olduğu için bağ kopar. Brifin kopma noktası budur (s.3)." },
+  { t: "Ya da hiç başvurmaz", d: "Sayfadan çıkar, birkaç gün sonra mağazaya gelir. Eşleştirilecek bir başvuru kaydı bile yoktur. E-postadaki ek istek budur." },
+  { t: "Satış Nebim'e düşer, bağsız", d: "İki durumda da satış “dijitalden gelmedi” sayılır. Reklamın mağazaya katkısı eksik görünür." },
+  { t: "İki köprü", d: "A, var olan alanlarla farklı numarayı yakalar. B, başvurudan kasaya bir kod taşır; B1 ve B2 bu kodu form doldurmayana da verir." },
 ];
 
 function Story() {
@@ -222,60 +315,65 @@ function Story() {
     return () => io.disconnect();
   }, []);
 
-  const X = [70, 230, 390, 540];
-  const Y = 150;
-  const pos: [number, number][] = [[X[0]!, Y], [X[1]!, Y], [310, 285], [X[3]!, Y], [X[3]!, Y]];
+  const Y = 120;
+  const X = { ad: 60, page: 200, app: 370, sale: 550 };
+  const LOW = 255;
+  const bypass = `M${X.page} ${Y} C ${X.page + 40} ${LOW}, ${X.page + 120} ${LOW}, ${X.app} ${LOW} S ${X.sale - 30} ${LOW - 10}, ${X.sale} ${Y}`;
+  const pos: [number, number][] = [[X.ad, Y], [X.page, Y], [X.app, Y], [X.app, LOW], [X.sale, Y], [X.sale, Y]];
   const [px, py] = pos[step] ?? pos[0]!;
-  const dotColor = step === 2 ? "#E5484D" : step === 3 ? C.faint : C.accent;
-  const lit = (on: boolean, color: string = C.accent) => ({ stroke: on ? color : "rgba(246,244,238,0.18)", transition: `stroke .6s ${EASE}` });
-  const names = ["Reklam", "Sayfa", "Mağaza", "Satış"];
-  const bridge = step === 4;
+  const bridge = step === 5;
+  const broken = step >= 2 && step <= 4;
+  const dotColor = step === 2 || step === 3 ? "#E5484D" : step === 4 ? C.faint : C.accent;
+  const dim = "rgba(246,244,238,0.18)";
+  const lit = (on: boolean) => ({ stroke: on ? C.accent : dim, transition: `stroke .6s ${EASE}` });
+  const nodes: [keyof typeof X, string, boolean][] = [
+    ["ad", "Reklam", true],
+    ["page", "Sayfa", step >= 1],
+    ["app", "Başvuru", step >= 2 && step !== 3],
+    ["sale", "Satış", step >= 4],
+  ];
+  const Cut = ({ x, y, show, label }: { x: number; y: number; show: boolean; label: string }) => (
+    <g style={{ opacity: show ? 1 : 0, transition: "opacity .5s" }}>
+      <path d={`M${x - 10} ${y - 16} L${x - 2} ${y + 16} M${x + 4} ${y - 16} L${x + 12} ${y + 16}`} stroke="#E5484D" strokeWidth="4" strokeLinecap="round" />
+      <text x={x} y={y - 26} textAnchor="middle" fontSize="13" fontWeight="700" fill="#E5484D">{label}</text>
+    </g>
+  );
+  const Bridge = ({ d, label, x, y }: { d: string; label: string; x: number; y: number }) => (
+    <g>
+      <path d={d} pathLength={1} fill="none" stroke={C.accent} strokeWidth="6" strokeLinecap="round" strokeDasharray="1" style={{ strokeDashoffset: bridge ? 0 : 1, transition: `stroke-dashoffset 1.1s ${EASE}` }} />
+      <g style={{ opacity: bridge ? 1 : 0, transition: `opacity .6s ${EASE} .6s` }}>
+        <rect x={x - 62} y={y - 15} width="124" height="28" rx="14" fill={C.accent} />
+        <text x={x} y={y + 4} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{label}</text>
+      </g>
+    </g>
+  );
 
   return (
     <section id="hikaye" style={{ background: C.ink, color: C.bg }}>
       <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
         <div className="sticky top-0 z-10 -mx-5 px-5 py-4 lg:mx-0 lg:h-screen lg:px-0 lg:py-0" style={{ background: C.ink }}>
           <div className="flex h-full items-center">
-            <svg viewBox="0 0 610 340" className="h-auto w-full" role="img" aria-label="Bir müşterinin reklamdan satışa yolculuğu">
-              <line x1={X[0]} y1={Y} x2={X[1]} y2={Y} strokeWidth="4" style={lit(step >= 1)} />
-              <line x1={X[2]} y1={Y} x2={X[3]} y2={Y} strokeWidth="4" style={lit(step >= 3, bridge ? C.accent : C.faint)} />
-              <line x1={X[1]} y1={Y} x2={X[2]} y2={Y} strokeWidth="4" stroke="rgba(246,244,238,0.18)" strokeDasharray="3 9" />
-              <path
-                d={`M${X[1]} ${Y} L${X[2]} ${Y}`}
-                pathLength={1}
-                stroke={C.accent}
-                strokeWidth="6"
-                strokeDasharray="1"
-                strokeLinecap="round"
-                style={{ strokeDashoffset: bridge ? 0 : 1, transition: `stroke-dashoffset 1.1s ${EASE}` }}
-              />
-              <g style={{ opacity: step >= 2 && !bridge ? 1 : 0, transition: "opacity .5s" }}>
-                <path d="M290 132 L302 168 M306 132 L318 168" stroke="#E5484D" strokeWidth="4" strokeLinecap="round" />
-                <text x="310" y="115" textAnchor="middle" fontSize="15" fontWeight="700" fill="#E5484D">iz kopuyor</text>
-              </g>
-              <g style={{ opacity: bridge ? 1 : 0, transform: bridge ? "none" : "translateY(10px)", transition: `all .7s ${EASE} .5s` }}>
-                {["A1", "A2", "B1", "B2"].map((s, i) => (
-                  <g key={s}>
-                    <rect x={248 + i * 32} y={98} width="28" height="24" rx="12" fill={C.accent} />
-                    <text x={262 + i * 32} y={115} textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">{s}</text>
-                  </g>
-                ))}
-              </g>
-              {names.map((n, i) => {
-                const on = (i === 0 && step >= 0) || (i === 1 && step >= 1) || (i >= 2 && step >= 3);
-                return (
-                  <g key={n}>
-                    <circle cx={X[i]} cy={Y} r="24" fill={C.ink} strokeWidth="3" style={lit(on, i >= 2 && !bridge ? C.faint : C.bg)} />
-                    <text x={X[i]} y={Y + 56} textAnchor="middle" fontSize="18" fontWeight="700" fill={C.bg} style={{ opacity: on ? 1 : 0.35, transition: "opacity .6s" }}>{n}</text>
-                  </g>
-                );
-              })}
+            <svg viewBox="0 0 610 330" className="h-auto w-full" role="img" aria-label="Reklamdan satışa iki kopma noktası">
+              <line x1={X.ad} y1={Y} x2={X.page} y2={Y} strokeWidth="4" style={lit(step >= 1)} />
+              <line x1={X.page} y1={Y} x2={X.app} y2={Y} strokeWidth="4" style={lit(step >= 2 && step !== 3)} />
+              <line x1={X.app} y1={Y} x2={X.sale} y2={Y} strokeWidth="4" stroke={dim} strokeDasharray="3 9" />
+              <path d={bypass} fill="none" strokeWidth="4" strokeDasharray="3 9" stroke={dim} style={{ opacity: step >= 3 ? 1 : 0, transition: "opacity .6s" }} />
+              <Cut x={(X.app + X.sale) / 2} y={Y} show={broken && step !== 3} label="farklı numara" />
+              <Cut x={X.app + 95} y={LOW - 18} show={step >= 3 && step <= 4} label="başvuru yok" />
+              <Bridge d={`M${X.app} ${Y} L${X.sale} ${Y}`} label="A kuralları · B kodu" x={(X.app + X.sale) / 2} y={Y - 30} />
+              <Bridge d={bypass} label="B1 · B2 kodu" x={X.app + 20} y={LOW + 30} />
+              {nodes.map(([k, n, on]) => (
+                <g key={k}>
+                  <circle cx={X[k]} cy={Y} r="24" fill={C.ink} strokeWidth="3" style={{ stroke: on ? C.bg : dim, transition: "stroke .6s" }} />
+                  <text x={X[k]} y={Y + 52} textAnchor="middle" fontSize="17" fontWeight="700" fill={C.bg} style={{ opacity: on ? 1 : 0.35, transition: "opacity .6s" }}>{n}</text>
+                </g>
+              ))}
               <g style={{ transform: `translate(${px}px, ${py}px)`, transition: `transform .9s ${EASE}` }}>
                 <circle r="26" fill={dotColor} opacity="0.2" style={{ transition: "fill .6s" }} />
                 <circle r="12" fill={dotColor} style={{ transition: "fill .6s" }} />
               </g>
-              <text x={X[3]} y={Y - 42} textAnchor="middle" fontSize="14" fontWeight="700" fill={bridge ? C.accent : C.faint} style={{ opacity: step >= 3 ? 1 : 0, transition: "all .6s" }}>
-                {bridge ? "reklama bağlandı" : "bağlantısız satış"}
+              <text x={X.sale} y={Y - 40} textAnchor="middle" fontSize="14" fontWeight="700" fill={bridge ? C.accent : C.faint} style={{ opacity: step >= 4 && !bridge ? 1 : 0, transition: "all .6s" }}>
+                bağlantısız satış
               </text>
             </svg>
           </div>
@@ -292,7 +390,10 @@ function Story() {
               className="flex min-h-[85vh] flex-col justify-center lg:min-h-screen"
               style={{ opacity: step === i ? 1 : 0.25, transition: `opacity .5s ${EASE}` }}
             >
-              <span className="text-sm font-bold" style={{ color: C.accent }}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-sm font-bold" style={{ color: i === 2 || i === 3 ? "#E5484D" : C.accent }}>
+                {String(i + 1).padStart(2, "0")}
+                {i === 2 ? " · Kopuş 1" : i === 3 ? " · Kopuş 2" : ""}
+              </span>
               <h3 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl" style={display}>{s.t}</h3>
               <p className="mt-3 text-lg opacity-75">{s.d}</p>
             </div>
@@ -303,13 +404,14 @@ function Story() {
   );
 }
 
-/* ---------- 2. Journey + coverage ---------- */
+/* ---------- 2. Circular journey ---------- */
 
 const RING = { cx: 300, cy: 300, r: 210 };
-/** Stage 0 (taban) sits in the centre; stages 1–8 go clockwise from the top. */
+const RN = STAGES.length - 1; // stages on the ring (1..RN)
+/** Stage 0 (taban) sits in the centre; stages 1..RN go clockwise from the top. */
 function stagePoint(n: number, r = RING.r) {
   if (n === 0) return { x: RING.cx, y: RING.cy, a: 0 };
-  const a = -Math.PI / 2 + ((n - 1) * 2 * Math.PI) / 8;
+  const a = -Math.PI / 2 + ((n - 1) * 2 * Math.PI) / RN;
   return { x: RING.cx + Math.cos(a) * r, y: RING.cy + Math.sin(a) * r, a };
 }
 
@@ -317,7 +419,7 @@ function segmentPath(from: number, to: number) {
   const p = stagePoint(from);
   const q = stagePoint(to);
   if (from === to) {
-    const k = 0.32;
+    const k = 0.3;
     const x1 = RING.cx + Math.cos(p.a - k) * (RING.r + 95);
     const y1 = RING.cy + Math.sin(p.a - k) * (RING.r + 95);
     const x2 = RING.cx + Math.cos(p.a + k) * (RING.r + 95);
@@ -325,9 +427,9 @@ function segmentPath(from: number, to: number) {
     return `M${p.x} ${p.y} C${x1} ${y1} ${x2} ${y2} ${p.x} ${p.y}`;
   }
   if (from === 0 || to === 0) return `M${p.x} ${p.y} L${q.x} ${q.y}`;
-  const fwd = (to - from + 8) % 8;
+  const fwd = (to - from + RN) % RN;
   if (fwd === 1) return `M${p.x} ${p.y} A${RING.r} ${RING.r} 0 0 1 ${q.x} ${q.y}`;
-  const back = fwd > 4;
+  const back = fwd > RN / 2;
   const mx = (p.x + q.x) / 2;
   const my = (p.y + q.y) / 2;
   const t = back ? 0.75 : 0.35;
@@ -336,27 +438,28 @@ function segmentPath(from: number, to: number) {
   return `M${p.x} ${p.y} Q${cx} ${cy} ${q.x} ${q.y}`;
 }
 
-const SHORT: Record<number, string> = { 0: "Taban", 1: "Gösterim", 2: "Etkileşim", 3: "Sayfa", 4: "Talep", 5: "Mağaza", 6: "Taksit", 7: "Satış", 8: "Satış sonrası" };
+const SHORT: Record<number, string> = Object.fromEntries(STAGES.map((s) => [s.n, s.short]));
 
 function Journey() {
-  const [id, setId] = useState(PERSONAS[0]!.id);
+  const [id, setId] = useState(PERSONAS[1]!.id);
   const p = PERSONAS.find((x) => x.id === id) ?? PERSONAS[0]!;
   const [ref, seen] = useInView<HTMLDivElement>(0.3);
-  const seg = 0.55;
+  const seg = 0.5;
   const visits: Record<number, number> = {};
   const badges = p.steps.map(([s], i) => {
     const k = visits[s] ?? 0;
     visits[s] = k + 1;
-    const pt = s === 0 ? { x: RING.cx + 26 + k * 26, y: RING.cy - 30 } : stagePoint(s, RING.r - 52 - k * 26);
+    const pt = s === 0 ? { x: RING.cx + 26 + k * 26, y: RING.cy - 30 } : stagePoint(s, RING.r - 50 - k * 25);
     return { i, x: pt.x, y: pt.y };
   });
+  const ok = p.phoneOnly === "kurulur";
   return (
-    <Band id="yolculuk" kicker="Müşteri yolculuğu" title="Yolculuk bir döngü: satış tek ziyarette gelmez, satıştan sonra da bitmez.">
+    <Band id="yolculuk" kicker={<Kick goal={1} text="Müşteri yolculuğu" page="s.3" />} title="Yolculuk bir döngü: satış tek ziyarette gelmez, satıştan sonra da bitmez.">
       <div ref={ref} className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <svg viewBox="-20 -20 640 640" className="mx-auto h-auto w-full max-w-[520px]" style={{ maxHeight: "62vh" }} role="img" aria-label={`${p.name} yolculuğu`}>
+        <svg viewBox="-30 -30 660 660" className="mx-auto h-auto w-full max-w-[500px]" style={{ maxHeight: "60vh" }} role="img" aria-label={`${p.name} yolculuğu`}>
           <circle cx={RING.cx} cy={RING.cy} r={RING.r} fill="none" stroke={C.line} strokeWidth="10" />
           {STAGES.filter((s) => s.n > 0).map((s) => {
-            const m = stagePoint(s.n + 0.5 > 8 ? 0.5 : s.n + 0.5);
+            const m = stagePoint(s.n + 0.5);
             const a = m.a + Math.PI / 2;
             return <path key={`ar${s.n}`} d="M-5 -6 L4 0 L-5 6" transform={`translate(${m.x} ${m.y}) rotate(${(a * 180) / Math.PI})`} fill="none" stroke={C.faint} strokeWidth="2.5" />;
           })}
@@ -378,14 +481,14 @@ function Journey() {
           {STAGES.map((s) => {
             const pt = stagePoint(s.n);
             const on = p.steps.some(([x]) => x === s.n);
-            const lab = stagePoint(s.n, RING.r + 58);
+            const lab = stagePoint(s.n, RING.r + 60);
             return (
               <g key={s.n}>
-                <circle cx={pt.x} cy={pt.y} r={s.n === 0 ? 40 : 30} fill={on ? "#fff" : C.bg} stroke={on ? C.ink : C.faint} strokeWidth="3" style={{ transition: "all .4s" }} />
+                <circle cx={pt.x} cy={pt.y} r={s.n === 0 ? 40 : 28} fill={on ? "#fff" : C.bg} stroke={on ? C.ink : C.faint} strokeWidth="3" style={{ transition: "all .4s" }} />
                 {s.n === 0 ? (
                   <text x={pt.x} y={pt.y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={on ? C.ink : C.faint}>Taban</text>
                 ) : (
-                  <text x={lab.x} y={lab.y + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill={on ? C.ink : C.faint}>{SHORT[s.n]}</text>
+                  <text x={lab.x} y={lab.y + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill={on ? C.ink : C.faint}>{s.short}</text>
                 )}
               </g>
             );
@@ -406,32 +509,36 @@ function Journey() {
               <button
                 key={x.id}
                 onClick={() => setId(x.id)}
-                className="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-semibold transition-colors"
+                className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold transition-colors"
                 style={x.id === id ? { background: C.ink, color: "#fff" } : { background: "rgba(27,31,59,0.06)" }}
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: x.color }}>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: x.color }}>
                   {x.name.charAt(0)}
                 </span>
                 {x.name.split(",")[0]}
               </button>
             ))}
           </div>
-          <div key={p.id} className="cfade mt-6">
+          <div key={p.id} className="cfade mt-5">
             <p className="text-2xl font-extrabold" style={display}>
               {p.name} <span style={{ color: C.muted }}>· {p.product}</span>
             </p>
-            <ol className="mt-4 space-y-2">
+            <ol className="mt-3 space-y-1.5">
               {p.steps.map(([s, day, text], i) => (
                 <li key={i} className="cfade flex items-baseline gap-3" style={{ animationDelay: `${i * seg * 1000}ms`, animationPlayState: seen ? "running" : "paused" }}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: p.color }}>{i + 1}</span>
-                  <span className="w-16 shrink-0 text-sm font-semibold" style={{ color: C.muted }}>{day}</span>
+                  <span className="w-14 shrink-0 text-sm font-semibold" style={{ color: C.muted }}>{day}</span>
                   <span>{text} <span className="text-sm" style={{ color: C.faint }}>· {SHORT[s]}</span></span>
                 </li>
               ))}
             </ol>
-            <div className="mt-5 flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full px-3 py-1 font-semibold" style={{ background: "#FDECEC", color: "#C0392B" }}>Bugün: {p.today.toLowerCase()}</span>
-              <span className="rounded-full px-3 py-1 font-semibold" style={{ background: "#E6F4F1", color: C.teal }}>Yakalayan: {p.fix}</span>
+            <div className="mt-4 space-y-2 text-sm">
+              <p className="rounded-xl px-3 py-2" style={ok ? { background: "#E6F4F1", color: C.teal } : { background: "#FDECEC", color: C.red }}>
+                <b>Yalnız telefonla eşleştirmede bağ {p.phoneOnly}.</b> {p.why}.
+              </p>
+              <p className="rounded-xl px-3 py-2" style={{ background: "rgba(27,31,59,0.06)" }}>
+                <b>Yakalayan:</b> {p.fix}
+              </p>
             </div>
           </div>
         </div>
@@ -440,104 +547,375 @@ function Journey() {
   );
 }
 
-/* ---------- 3. Scenarios ---------- */
+/* ---------- 3. Decision matrix + preference (brief s.7) ---------- */
 
-function Scenarios() {
-  const [open, setOpen] = useState("A1");
-  const sel = SCENARIOS.find((s) => s.id === open)!;
-  const who = PERSONAS.find((x) => x.id === sel.persona);
-  const Label = ({ children }: { children: ReactNode }) => (
-    <p className="text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>{children}</p>
-  );
+function Matrix() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   return (
-    <Band id="senaryolar" dark kicker="Senaryolar" title="İki senaryo, dört çözüm. Her biri bir kopuşu kapatır.">
-      <div className="mb-4 grid gap-2 text-sm sm:grid-cols-2">
-        {(["A", "B"] as const).map((g) => (
-          <p key={g} className="opacity-70">
-            <b>Temel {g} (brif):</b> {BASES[g].name}: {BASES[g].text}
-          </p>
-        ))}
-      </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {SCENARIOS.map((s) => {
-          const on = s.id === open;
-          return (
-            <button key={s.id} onClick={() => setOpen(s.id)} className="rounded-2xl p-4 text-left transition-colors" style={{ background: on ? C.accent : C.ink2 }}>
-              <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-extrabold" style={display}>{s.id}</span>
-                <span className="text-base font-bold leading-tight" style={display}>{s.name}</span>
+    <Band id="karar" tone="dark" kicker={<Kick goal={1} text="Karar matrisi" page="s.7" />} title="İki teknik senaryo yan yana. Tercihimiz: B ana yol, A arka plan.">
+      <div ref={ref} className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
+        <div className="overflow-hidden rounded-2xl" style={{ background: C.ink2 }}>
+          <div className="grid grid-cols-[0.8fr_1fr_1fr] gap-x-4 px-5 py-3 text-sm font-bold">
+            <span />
+            <span>A · Telefon dışı eşleştirme</span>
+            <span style={{ color: C.accent }}>B · Kişisel kod</span>
+          </div>
+          {MATRIX_ROWS.map(([l, a, b]) => (
+            <div key={l} className="grid grid-cols-[0.8fr_1fr_1fr] gap-x-4 border-t px-5 py-2.5 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+              <span className="font-semibold opacity-60">{l}</span>
+              <span className="opacity-90">{a}</span>
+              <span className="opacity-90">{b}</span>
+            </div>
+          ))}
+        </div>
+        <div>
+          <Label dark>Beş kriter · nitel taslak, 1–5</Label>
+          <div className="mt-3 space-y-2.5">
+            {CRITERIA.map((c, i) => (
+              <div key={c} className="grid grid-cols-[7.5rem_1fr] items-center gap-3 text-sm">
+                <span className="font-semibold">{c}</span>
+                <div className="space-y-1">
+                  {(["A", "B"] as const).map((k) => {
+                    const v = MATRIX_SCORES[k][i] ?? 0;
+                    return (
+                      <div key={k} className="flex items-center gap-2">
+                        <span className="w-3 text-xs font-bold opacity-60">{k}</span>
+                        <span className="h-2 flex-1 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }}>
+                          <span
+                            className="block h-2 rounded-full"
+                            style={{ width: seen ? `${v * 20}%` : 0, background: k === "B" ? C.accent : C.faint, transition: `width .9s ${EASE} ${i * 90}ms` }}
+                          />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="mt-2 text-sm opacity-80">Sorun: {s.gap}</p>
+            ))}
+          </div>
+          <div className="mt-5 rounded-2xl p-4 text-sm" style={{ background: C.bg, color: C.ink }}>
+            <p className="font-bold">Öneri</p>
+            <p className="mt-1">
+              <b style={{ color: C.accent }}>B</b> ölçümün ana yolu: kod kasada doğrulanınca eşleşme kesin. <b>A</b> arka planda çalışır: kodu kullanmayan satışları da kurallarla yakalar.
+              Pilot 1. dalga: B + A (+A1). 2. dalga: B1, B2. A2 yalnız analiz.
+            </p>
+            <p className="mt-2 text-xs" style={{ color: C.muted }}>Puanlar teknik teyitten (s.14) sonra güncellenir.</p>
+          </div>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 3b. Simulation (brief s.2, s.13, s.14: sample data, not a real result) ---------- */
+
+function Slider({ label, value, onChange, hint }: { label: string; value: number; onChange: (v: number) => void; hint: string }) {
+  return (
+    <label className="block">
+      <span className="flex items-baseline justify-between text-sm font-semibold">
+        {label}
+        <span className="text-lg font-extrabold" style={{ ...display, color: C.accent }}>%{value}</span>
+      </span>
+      <input type="range" min={0} max={100} step={5} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" style={{ accentColor: C.accent }} />
+      <span className="text-xs" style={{ color: C.muted }}>{hint}</span>
+    </label>
+  );
+}
+
+function Simulation() {
+  const [diff, setDiff] = useState(30);
+  const [rescue, setRescue] = useState(50);
+  const [code, setCode] = useState(60);
+  const N = 100;
+  const d = diff / 100;
+  const r = rescue / 100;
+  const k = code / 100;
+  const phone = N * (1 - d);
+  const aRule = N * (1 - d) + N * d * r;
+  const bPlusA = N * k + N * (1 - k) * ((1 - d) + d * r);
+  const rows: [string, number, string][] = [
+    ["Yalnız telefon (bugünkü anahtar)", phone, C.faint],
+    ["A · çok alanlı kurallar", aRule, C.ink],
+    ["B kodu + A arka planda", bPlusA, C.accent],
+  ];
+  const fmt = (v: number) => Math.round(v);
+  return (
+    <Band id="simulasyon" kicker={<Kick goal={1} text="Örnek veriyle simülasyon" page="s.13–14" />} title="100 kurgusal satış: hangi yöntem kaçını başvuruya bağlar?">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+        <div className="space-y-5">
+          <Slider label="Kasada farklı numara veren" value={diff} onChange={setDiff} hint="Brifin kopma noktası: eksik ya da farklı numara" />
+          <Slider label="A'nın ikinci alanla bulduğu" value={rescue} onChange={setRescue} hint="Farklı numaralılardan başvuru ID, CRM ID ya da e-postayla bulunan" />
+          <Slider label="Kasada okunan kod" value={code} onChange={setCode} hint="Kodla gelen müşterilerin payı; okunmayanlar A'ya kalır" />
+        </div>
+        <div>
+          <div className="space-y-4">
+            {rows.map(([l, v, c]) => (
+              <div key={l}>
+                <div className="flex items-baseline justify-between text-sm font-semibold">
+                  <span>{l}</span>
+                  <span className="text-2xl font-extrabold" style={{ ...display, color: c === C.faint ? C.muted : c }}>{fmt(v)}</span>
+                </div>
+                <div className="mt-1 h-4 rounded-full" style={{ background: "rgba(27,31,59,0.07)" }}>
+                  <div className="h-4 rounded-full" style={{ width: `${v}%`, background: c, transition: `width .5s ${EASE}` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <p className="rounded-xl p-3" style={{ background: "#FDECEC", color: C.red }}>
+              <b>Gerçek sonuç değildir.</b> Değerler varsayımdır; brif s.14'teki alanlar doğrulanınca gerçek veriyle yeniden hesaplanır.
+            </p>
+            <p className="rounded-xl p-3" style={{ background: "rgba(27,31,59,0.06)" }}>
+              Simülasyon yalnız kapsamı gösterir. Doğruluk denetim örneklemiyle ölçülür. Form doldurmayanlar bu 100'ün dışında: onları B1, B2 ve halka testi görür.
+            </p>
+          </div>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 4. Scenario sheets (brief s.13 headings) ---------- */
+
+type Part = "problem" | "akis" | "vaka" | "ab" | "kpi" | "risk" | "karar";
+const PARTS: [Part, string][] = [
+  ["problem", "Problem / hipotez"],
+  ["akis", "Veri akışı"],
+  ["vaka", "Örnek vakalar"],
+  ["ab", "A/B tasarımı"],
+  ["kpi", "KPI"],
+  ["risk", "Risk / KVKK"],
+  ["karar", "Karar önerisi"],
+];
+
+function Sheets() {
+  const [open, setOpen] = useState("B");
+  const [part, setPart] = useState<Part>("problem");
+  const s = SHEETS.find((x) => x.id === open) ?? SHEETS[0]!;
+  return (
+    <Band id="senaryolar" tone="dark" kicker={<Kick goal={1} text="Senaryo dosyaları" page="s.5–6, s.13" />} title="İki temel senaryo, dört uzantı. Her biri brifin yedi başlığıyla.">
+      <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
+        {SHEETS.map((x) => {
+          const on = x.id === open;
+          return (
+            <button key={x.id} onClick={() => setOpen(x.id)} className="rounded-xl p-3 text-left transition-colors" style={{ background: on ? C.accent : C.ink2 }}>
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-extrabold" style={display}>{x.id}</span>
+                <span className="text-xs font-bold opacity-70">{x.base ? "brif" : "uzantı"}</span>
+              </div>
+              <p className="mt-0.5 text-sm font-bold leading-tight">{x.name}</p>
+              <p className="mt-1 text-xs opacity-70">{x.gap}</p>
             </button>
           );
         })}
       </div>
-
-      <div key={sel.id} className="cfade mt-4 rounded-2xl p-6 sm:p-7" style={{ background: C.bg, color: C.ink }}>
-        <div className="grid gap-7 lg:grid-cols-[1fr_1.35fr_0.9fr]">
-          <div>
-            <Label>1 · Problem</Label>
-            <p className="mt-2 leading-relaxed">{sel.problem}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              {who ? (
-                <span className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 font-semibold" style={{ background: "rgba(27,31,59,0.06)" }}>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: who.color }}>{who.name.charAt(0)}</span>
-                  Örnek: {who.name.split(",")[0]}
-                </span>
-              ) : null}
-              <span style={{ color: C.muted }}>{sel.brief}</span>
-            </div>
-          </div>
-          <div>
-            <Label>2 · Çözüm</Label>
-            <ol className="relative mt-2 space-y-2.5 border-l-2 pl-5" style={{ borderColor: C.accent }}>
-              {sel.flow.map(([verb, text], i) => (
-                <li key={verb} className="cfade relative" style={{ animationDelay: `${i * 120}ms` }}>
-                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full" style={{ background: C.accent }} />
-                  <b>{verb}.</b> {text}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <Label>3 · Ne kullanacağız</Label>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {sel.tools.map((t) => (
-                <span key={t} className="rounded-lg px-2.5 py-1 text-sm font-medium" style={{ background: C.ink, color: C.bg }}>{t}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-6 grid gap-4 border-t pt-4 text-sm sm:grid-cols-3" style={{ borderColor: C.line }}>
-          <p><b style={{ color: C.teal }}>Nasıl ölçeriz:</b> {sel.kpi}</p>
-          <p><b style={{ color: C.ink }}>Kontrol:</b> {sel.control}</p>
-          <p><b style={{ color: "#C0392B" }}>Dikkat:</b> {sel.watch}</p>
-        </div>
+      <div className="mt-4">
+        <Tabs dark items={PARTS} value={part} onChange={setPart} />
+      </div>
+      <div key={`${s.id}-${part}`} className="cfade mt-3 min-h-[13.5rem] rounded-2xl p-5 sm:p-6" style={{ background: C.bg, color: C.ink }}>
+        <SheetPart s={s} part={part} />
       </div>
     </Band>
   );
 }
 
-/* ---------- 4. How it links: identity graph + code ---------- */
-
-function HowItLinks() {
-  const [v, setV] = useState<"graf" | "kod">("graf");
+function SheetPart({ s, part }: { s: (typeof SHEETS)[number]; part: Part }) {
+  if (part === "problem")
+    return (
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <Label>Hangi sorunu çözüyor</Label>
+          <p className="mt-2 text-lg leading-snug">{s.problem}</p>
+        </div>
+        <div>
+          <Label>Başarı varsayımı</Label>
+          <p className="mt-2 text-lg leading-snug">{s.hypothesis}</p>
+        </div>
+      </div>
+    );
+  if (part === "akis")
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {s.flow.map((f, i) => (
+            <span key={f} className="flex items-center gap-2">
+              <span className="rounded-lg px-3 py-1.5 text-sm font-semibold" style={{ background: i === s.flow.length - 1 ? C.accent : C.ink, color: "#fff" }}>{f}</span>
+              {i < s.flow.length - 1 ? <span style={{ color: C.faint }}>→</span> : null}
+            </span>
+          ))}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <Label>Gerekli alanlar</Label>
+            <div className="mt-2 flex flex-wrap gap-1.5">{s.fields.map((f) => <Chip key={f} tone="soft"><span className="font-mono text-[13px]">{f}</span></Chip>)}</div>
+          </div>
+          <div>
+            <Label>Sistemler</Label>
+            <div className="mt-2 flex flex-wrap gap-1.5">{s.systems.map((f) => <Chip key={f}>{f}</Chip>)}</div>
+          </div>
+        </div>
+      </div>
+    );
+  if (part === "vaka")
+    return (
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {s.cases.map(([l, t], i) => (
+          <div key={l} className="rounded-xl border p-3" style={{ borderColor: C.line, background: C.white }}>
+            <p className="text-sm font-bold" style={{ color: [C.teal, C.muted, C.ink, C.red][i] }}>{l}</p>
+            <p className="mt-1 text-sm leading-snug">{t}</p>
+          </div>
+        ))}
+      </div>
+    );
+  if (part === "ab")
+    return (
+      <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+        <div>
+          <Label>Kontrol / alternatif</Label>
+          <p className="mt-2 text-lg leading-snug">{s.ab}</p>
+        </div>
+        <p className="text-sm" style={{ color: C.muted }}>
+          Kreatif ve mesaj testlerinin tam kartları (sabit değişkenler, hedef kitle, kreatif örneği, durdurma kuralı) Hedef 2 bölümünde. <a href="#testler" className="font-semibold underline" style={{ color: C.ink }}>A/B testlerine git</a>
+        </p>
+      </div>
+    );
+  if (part === "kpi")
+    return (
+      <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
+        <div>
+          <Label>{s.kpi.name}</Label>
+          <div className="mt-3 inline-flex flex-col items-center text-center">
+            <span className="px-3 text-lg font-bold">{s.kpi.num}</span>
+            <span className="my-1 h-0.5 w-full" style={{ background: C.ink }} />
+            <span className="px-3 text-lg font-bold" style={{ color: C.muted }}>{s.kpi.den}</span>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p><b>Veri kaynağı:</b> {s.kpi.src}</p>
+          <p><b>Örnek yorum:</b> {s.kpi.read}</p>
+        </div>
+      </div>
+    );
+  if (part === "risk")
+    return (
+      <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
+        <p className="text-lg leading-snug">{s.risk}</p>
+        <div>
+          <Label>Ortak KVKK kontrolleri</Label>
+          <div className="mt-2 flex flex-wrap gap-1.5">{KVKK_CONTROLS.map((k) => <Chip key={k} tone="teal">{k}</Chip>)}</div>
+        </div>
+      </div>
+    );
   return (
-    <Band id="baglanti" kicker="Altta ne çalışıyor" title="Dağınık izleri tek bir kişiye, tek bir haneye bağlamak">
-      <Tabs items={[["graf", "A2 · Kimlik grafiği"], ["kod", "B · Kodun yolculuğu"]]} value={v} onChange={setV} />
-      <div className="mt-8">{v === "graf" ? <Graph /> : <CodeFlow />}</div>
+    <div className="grid gap-5 md:grid-cols-2">
+      <div>
+        <Label>Pilot önerisi</Label>
+        <p className="mt-2 text-lg font-semibold leading-snug">{s.decision}</p>
+        <p className="mt-3 text-sm"><b>Teknik bağımlılık:</b> {s.systems.join(", ")}</p>
+      </div>
+      <div className="space-y-3 text-sm">
+        <p><b>Başarı eşiği:</b> {s.kpi.name} için eşik, pilot öncesi ekip ve ilgili departmanlarla birlikte belirlenir (brif s.15).</p>
+        <p><b>Alternatif plan:</b> {ALT_PLAN[s.id]}</p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 5. How it works: A rules, A2 graph, B code lifecycle ---------- */
+
+function Mechanics() {
+  const [v, setV] = useState<"kural" | "kod" | "graf">("kural");
+  return (
+    <Band id="isleyis" tone="white" kicker={<Kick goal={1} text="İşleyiş" page="s.5–6, s.16" />} title="Kurallar, istisnalar ve kodun üretimden iptale yolculuğu">
+      <Tabs items={[["kural", "A · Eşleştirme kuralları"], ["kod", "B · Kodun yaşam döngüsü"], ["graf", "A2 · Kimlik grafiği"]]} value={v} onChange={setV} />
+      <div key={v} className="cfade mt-6">{v === "kural" ? <RulesView /> : v === "kod" ? <CodeView /> : <Graph />}</div>
     </Band>
   );
 }
 
+function RulesView() {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <Label>Öncelik sırası · ilk tutan kural kazanır</Label>
+        <div className="mt-3 overflow-hidden rounded-2xl border" style={{ borderColor: C.line }}>
+          {RULES.map(([o, k, lvl, act]) => (
+            <div key={o} className="grid grid-cols-[2rem_1.3fr_5rem_1.3fr] items-center gap-3 border-b px-4 py-2.5 text-sm last:border-b-0" style={{ borderColor: C.line }}>
+              <span className="text-lg font-extrabold" style={{ ...display, color: C.accent }}>{o}</span>
+              <span className="font-semibold">{k}</span>
+              <Chip tone={lvl === "Kesin" ? "teal" : "red"}>{lvl}</Chip>
+              <span style={{ color: C.muted }}>{act}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-sm" style={{ color: C.muted }}>
+          Alanlar karşılaştırmadan önce normalize edilir: telefon tek biçime, e-posta küçük harfe, ad soyad Türkçe karakter eşlemesiyle.
+        </p>
+      </div>
+      <div>
+        <Label>İstisnalar</Label>
+        <ul className="mt-3 space-y-2">
+          {EXCEPTIONS.map((e) => (
+            <li key={e} className="flex gap-3 rounded-xl p-3 text-sm" style={{ background: C.bg }}>
+              <span style={{ color: C.accent }}>●</span>
+              {e}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm"><b>Bağımlılık:</b> T-Soft, CRM ve Nebim'de başvuru ID ile CRM ID alanının okunabilmesi (teknik teyit).</p>
+      </div>
+    </div>
+  );
+}
+
+function CodeView() {
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <div className="shrink-0 whitespace-nowrap rounded-xl px-5 py-3 font-mono text-2xl font-bold tracking-widest text-white" style={{ background: C.accent }}>F-3XW8Q1</div>
+        <p className="text-sm" style={{ color: C.muted }}>Ön ek kaynağı söyler (F form, S sayfa, D DM, Q mağaza QR). Son karakter kontrol karakteri. Kodun indirim sağlaması gerekmez; amaç güvenli satış referansıdır.</p>
+      </div>
+      <ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {CODE_STEPS.map(([t, d], i) => {
+          const last = i === CODE_STEPS.length - 1;
+          return (
+            <li key={t} className="relative rounded-xl p-3" style={{ background: last ? "#FDECEC" : C.bg }}>
+              <span className="text-xs font-bold" style={{ color: last ? C.red : C.accent }}>{i + 1}</span>
+              <p className="font-bold">{t}</p>
+              <p className="mt-1 text-sm leading-snug" style={{ color: C.muted }}>{d}</p>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+        <div>
+          <Label>Kontroller</Label>
+          <div className="mt-2 flex flex-wrap gap-1.5">{CODE_CONTROLS.map((c) => <Chip key={c} tone="teal">{c}</Chip>)}</div>
+        </div>
+        <div>
+          <Label>Operasyonel sorular</Label>
+          <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+            {CODE_QA.map(([q, a]) => (
+              <div key={q}>
+                <dt className="font-bold">{q}</dt>
+                <dd style={{ color: C.muted }}>{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Graph() {
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const [ref, seen] = useInView<HTMLDivElement>(0.2);
   const N = {
     dev: { x: 110, y: 110, t: "Cihaz" },
     ig: { x: 110, y: 270, t: "Instagram" },
     t1: { x: 270, y: 190, t: "Telefon 1" },
-    lead: { x: 270, y: 330, t: "Talep" },
-    adr: { x: 450, y: 80, t: "Adres + soyad" },
+    lead: { x: 270, y: 330, t: "Başvuru" },
+    adr: { x: 450, y: 80, t: "Adres+soyad" },
     t2: { x: 630, y: 190, t: "Telefon 2" },
     mail: { x: 790, y: 110, t: "E-posta" },
     code: { x: 630, y: 330, t: "Kod" },
@@ -549,133 +927,162 @@ function Graph() {
     ["code", "sale", true], ["t2", "sale", true], ["mail", "sale", true], ["t1", "adr", false], ["adr", "t2", false],
   ];
   return (
-    <div>
+    <div className="grid gap-6 lg:grid-cols-[1.8fr_1fr] lg:items-center">
       <div ref={ref} className="overflow-x-auto">
-      <svg viewBox="0 0 900 400" className="h-auto w-full min-w-[620px]" role="img" aria-label="Kimlik grafiği örneği">
-        <g style={{ opacity: seen ? 1 : 0, transition: `opacity 1s ${EASE}` }}>
-          <ellipse cx="190" cy="215" rx="160" ry="170" fill={`${C.teal}14`} />
-          <ellipse cx="710" cy="215" rx="160" ry="170" fill="#3D6BFF14" />
-        </g>
-        <text x="190" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.teal}>Kişi 1 · reklamı gördü</text>
-        <text x="710" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill="#3D6BFF">Kişi 2 · mağazadan aldı</text>
-        {E.map(([a, b, sure], i) =>
-          sure ? (
-            <path
-              key={`${a}-${b}`}
-              d={`M${N[a].x} ${N[a].y} L${N[b].x} ${N[b].y}`}
-              pathLength={1}
-              stroke={C.ink}
-              strokeWidth="2.5"
-              strokeDasharray="1"
-              style={{ strokeDashoffset: seen ? 0 : 1, transition: `stroke-dashoffset .7s ${EASE} ${700 + i * 160}ms` }}
-            />
-          ) : (
-            <line
-              key={`${a}-${b}`}
-              x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y}
-              stroke={C.accent}
-              strokeWidth="3"
-              strokeDasharray="8 7"
-              style={{ opacity: seen ? 1 : 0, transition: `opacity .8s ${EASE} ${1900 + i * 150}ms` }}
-            />
-          ),
-        )}
-        {(Object.keys(N) as K[]).map((k, i) => {
-          const hot = k === "sale";
-          return (
-            <g
-              key={k}
-              style={{
-                opacity: seen ? 1 : 0,
-                transform: seen ? "scale(1)" : "scale(0.4)",
-                transformBox: "fill-box",
-                transformOrigin: "center",
-                transition: `all .55s ${EASE} ${i * 70}ms`,
-              }}
-            >
-              <circle cx={N[k].x} cy={N[k].y} r="34" fill={hot ? C.accent : "#fff"} stroke={C.ink} strokeWidth="2.5" />
-              <text x={N[k].x} y={N[k].y + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill={hot ? "#fff" : C.ink}>{N[k].t}</text>
-            </g>
-          );
-        })}
-      </svg>
+        <svg viewBox="0 0 900 400" className="h-auto w-full min-w-[560px]" style={{ maxHeight: "46vh" }} role="img" aria-label="Kimlik grafiği örneği">
+          <g style={{ opacity: seen ? 1 : 0, transition: `opacity 1s ${EASE}` }}>
+            <ellipse cx="190" cy="215" rx="160" ry="170" fill={`${C.teal}14`} />
+            <ellipse cx="710" cy="215" rx="160" ry="170" fill="#3D6BFF14" />
+          </g>
+          <text x="190" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.teal}>Burak · başvurdu</text>
+          <text x="710" y="30" textAnchor="middle" fontSize="16" fontWeight="700" fill="#3D6BFF">Elif · satın aldı</text>
+          {E.map(([a, b, sure], i) =>
+            sure ? (
+              <path
+                key={`${a}-${b}`}
+                d={`M${N[a].x} ${N[a].y} L${N[b].x} ${N[b].y}`}
+                pathLength={1}
+                stroke={C.ink}
+                strokeWidth="2.5"
+                strokeDasharray="1"
+                style={{ strokeDashoffset: seen ? 0 : 1, transition: `stroke-dashoffset .7s ${EASE} ${700 + i * 160}ms` }}
+              />
+            ) : (
+              <line
+                key={`${a}-${b}`}
+                x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y}
+                stroke={C.accent}
+                strokeWidth="3"
+                strokeDasharray="8 7"
+                style={{ opacity: seen ? 1 : 0, transition: `opacity .8s ${EASE} ${1900 + i * 150}ms` }}
+              />
+            ),
+          )}
+          {(Object.keys(N) as K[]).map((k, i) => {
+            const hot = k === "sale";
+            return (
+              <g
+                key={k}
+                style={{
+                  opacity: seen ? 1 : 0,
+                  transform: seen ? "scale(1)" : "scale(0.4)",
+                  transformBox: "fill-box",
+                  transformOrigin: "center",
+                  transition: `all .55s ${EASE} ${i * 70}ms`,
+                }}
+              >
+                <circle cx={N[k].x} cy={N[k].y} r="36" fill={hot ? C.accent : "#fff"} stroke={C.ink} strokeWidth="2.5" />
+                <text x={N[k].x} y={N[k].y + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill={hot ? "#fff" : C.ink}>{N[k].t}</text>
+              </g>
+            );
+          })}
+        </svg>
       </div>
-      <div className="mt-6 grid gap-6 text-lg sm:grid-cols-3">
-        <p><b>Düz çizgi:</b> kesin bağ. Kişiyi yalnızca bunlar oluşturur.</p>
-        <p><b style={{ color: C.accent }}>Kesikli çizgi:</b> olası bağ. Haneyi bulur, ayrı raporlanır.</p>
-        <p><b>Koruma:</b> ortak telefonlar anahtar olmaz, büyük kümeler denetime düşer.</p>
+      <div className="space-y-3">
+        <p><b>Düz çizgi:</b> kesin bağ. Kişiyi yalnız bunlar oluşturur. Burak'ın kodu Elif'in satışında okununca satış başvuruya bağlanır.</p>
+        <p><b style={{ color: C.accent }}>Kesikli çizgi:</b> olası bağ (ortak adres, soyad). Haneyi gösterir, satış atfına girmez, ayrı raporlanır.</p>
+        <p><b>Koruma:</b> üç kişiden fazlasında görünen telefon anahtar olmaz; büyük kümeler denetime düşer.</p>
       </div>
     </div>
   );
 }
 
-function CodeFlow() {
-  const steps = ["Üret", "İlet", "Hatırlat", "Kasada oku", "Satışa bağla"];
-  const doors = [["F", "Form"], ["S", "Sayfa"], ["D", "Instagram DM"], ["Q", "Mağaza QR"], ["P", "Paylaşım"]];
+/* ---------- 6. Demographics (Hedef 2) ---------- */
+
+function Demographics() {
   return (
-    <div>
-      <div className="grid gap-10 lg:grid-cols-[1fr_auto_1.3fr] lg:items-center">
-        <div className="space-y-3">
-          {doors.map(([p, n]) => (
-            <div key={p} className="flex items-center gap-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl font-mono text-lg font-bold text-white" style={{ background: C.ink }}>{p}</span>
-              <span className="text-lg">{n}</span>
+    <Band id="demografi" tone="dark" kicker={<Kick goal={2} text="Demografi" page="s.8–10, s.17" />} title="Reklamı gören ile mağazadan alan aynı profil değil. Neden olabilir, nasıl test ederiz?">
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr_1fr]">
+        <div>
+          <Label dark>Gözlem · yalnız yön</Label>
+          <div className="mt-3 overflow-hidden rounded-2xl" style={{ background: C.ink2 }}>
+            <div className="grid grid-cols-[1fr_1fr_1fr] gap-2 px-4 py-2 text-xs font-bold opacity-70">
+              <span />
+              <span>Meta</span>
+              <span>Mağaza</span>
             </div>
-          ))}
+            {DEMO_ROWS.map(([l, m, s]) => (
+              <div key={l} className="grid grid-cols-[1fr_1fr_1fr] gap-2 border-t px-4 py-2 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+                <span className="opacity-60">{l}</span>
+                <span className="font-semibold">{m}</span>
+                <span className="font-semibold" style={{ color: C.accent }}>{s}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs opacity-60">Rakamlar Özşanal verisidir, burada yayımlanmaz. Mağaza kayıtlarının bir kısmında yaş ve cinsiyet eksik.</p>
         </div>
-        <div className="text-center">
-          <div className="rounded-2xl px-6 py-5 font-mono text-3xl font-bold tracking-widest text-white" style={{ background: C.accent }}>P-3XW8Q1</div>
-          <p className="mt-2 text-sm" style={{ color: C.muted }}>ilk harf kodun nereden geldiğini söyler</p>
+        <div>
+          <Label dark>Olası açıklamalar · hipotez</Label>
+          <ul className="mt-3 space-y-2">
+            {DEMO_HYPOTHESES.map(([id, n, t]) => (
+              <li key={id} className="rounded-xl px-3 py-2" style={{ background: C.ink2 }}>
+                <p className="text-sm font-bold"><span style={{ color: C.accent }}>{id}</span> {n}</p>
+                <p className="text-xs opacity-70">Nasıl sınanır: {t}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ol className="relative space-y-5 border-l-2 pl-6" style={{ borderColor: C.ink }}>
-          {steps.map((s, i) => (
-            <li key={s} className="relative text-lg font-semibold">
-              <span className="absolute -left-[33px] top-1.5 h-4 w-4 rounded-full border-2" style={{ background: i === steps.length - 1 ? C.accent : C.bg, borderColor: C.ink }} />
-              {s}
-            </li>
-          ))}
-        </ol>
+        <div>
+          <Label dark>Teste dönüşür</Label>
+          <ul className="mt-3 space-y-2">
+            {DEMO_TO_TESTS.map(([o, t]) => (
+              <li key={o} className="text-sm">
+                <b>{o}</b> <span style={{ color: C.accent }}>→</span> <span className="opacity-85">{t}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 rounded-2xl p-4" style={{ background: "rgba(229,72,77,0.14)" }}>
+            <p className="text-sm font-bold" style={{ color: "#FF8A80" }}>Sınırlılıklar</p>
+            <ul className="mt-2 space-y-1 text-sm opacity-90">
+              {DEMO_WARNINGS.map((w) => <li key={w}>· {w}</li>)}
+            </ul>
+          </div>
+        </div>
       </div>
-      <p className="mt-10 max-w-3xl text-lg" style={{ color: C.muted }}>
-        Aynı kasa, beş farklı kapıdan gelen kodu okur.
-      </p>
-    </div>
+    </Band>
   );
 }
 
-/* ---------- 5. Tests ---------- */
+/* ---------- 7. Tests (Hedef 2, brief s.11–12) ---------- */
 
 function Tests() {
-  type T = "A" | "B-I" | "B-II" | "halka";
-  const [t, setT] = useState<T>("A");
-  const sel = TESTS.find((x) => x.id === t);
-  const pick = (k: string) => sel?.rows.find((r) => r[0] === k)?.[1];
+  const [t, setT] = useState<string>(TEST_CARDS[0]!.id);
+  const sel = TEST_CARDS.find((x) => x.id === t);
+  const fields: [string, keyof (typeof TEST_CARDS)[number]][] = [
+    ["Hipotez", "hypothesis"],
+    ["Sabit tutulanlar", "fixed"],
+    ["Birincil KPI", "kpi1"],
+    ["İkincil metrikler", "kpi2"],
+    ["Veri kaynağı", "source"],
+    ["Durdurma kuralı", "stop"],
+    ["Yorumlama", "read"],
+  ];
   return (
-    <Band id="testler" dark kicker="A/B testleri" title="Her alt senaryo kontrolüne karşı test edilir">
-      <Tabs dark items={[["A", "A: aynı kayıt, üç yöntem"], ["B-I", "B-I: sayfa kodu"], ["B-II", "B-II: sosyal kod"], ["halka", "Destek: halka testi"]]} value={t} onChange={setT} />
-      <div className="mt-10">
+    <Band id="testler" kicker={<Kick goal={2} text="A/B test kartları" page="s.11–12" />} title="Kazanan tıklamaya göre değil, nitelikli başvuruya göre seçilir.">
+      <Tabs items={[...TEST_CARDS.map((c) => [c.id, c.tab] as [string, string]), ["halka", "Destek: halka testi"]]} value={t} onChange={setT} />
+      <div key={t} className="cfade mt-5">
         {sel ? (
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <svg viewBox="0 0 360 240" className="h-auto w-full" aria-hidden>
-              <circle cx="60" cy="120" r="44" fill={C.accent} />
-              <text x="60" y="125" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff">{sel.id === "A" ? "Kayıtlar" : "Trafik"}</text>
-              {sel.arms.map((a, i) => {
-                const y = sel.arms.length === 3 ? 45 + i * 75 : 70 + i * 100;
-                const short = i === 0 ? "Kontrol" : (a.split(":")[0] ?? a);
-                return (
-                  <g key={a}>
-                    <path d={`M104 120 C 160 120, 160 ${y}, 205 ${y}`} fill="none" stroke={i === 0 ? C.faint : C.bg} strokeWidth="3" />
-                    <rect x="205" y={y - 24} width="150" height="48" rx="24" fill={i === 0 ? "transparent" : C.bg} stroke={i === 0 ? C.faint : C.bg} strokeWidth="2" />
-                    <text x="280" y={y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={i === 0 ? C.bg : C.ink}>{short.length > 18 ? `${short.slice(0, 17)}…` : short}</text>
-                  </g>
-                );
-              })}
-            </svg>
-            <dl className="space-y-6">
-              {(["Hipotez", "Birincil KPI", "Yorumlama"] as const).map((k) => (
-                <div key={k}>
-                  <dt className="text-sm font-bold" style={{ color: C.accent }}>{k === "Yorumlama" ? "Karar" : k}</dt>
-                  <dd className="mt-1 text-xl leading-snug">{pick(k)}</dd>
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr]">
+            <div>
+              <Chip tone={sel.goal === "Optimizasyon" ? "accent" : "ink"}>{sel.goal === "Optimizasyon" ? "Hedef 2 · Optimizasyon" : "Hedef 1 · Ölçüm"}</Chip>
+              <div className="mt-3 space-y-2">
+                {([["A", "Kontrol", sel.a], ["B", "Alternatif", sel.b]] as const).map(([k, l, v]) => (
+                  <div key={k} className="flex gap-3 rounded-2xl p-4" style={k === "A" ? { background: C.white, border: `1px solid ${C.line}` } : { background: C.ink, color: C.bg }}>
+                    <span className="text-3xl font-extrabold leading-none" style={{ ...display, color: k === "B" ? C.accent : C.ink }}>{k}</span>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider opacity-60">{l}</p>
+                      <p className="mt-0.5 font-semibold leading-snug">{v}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {sel.note ? <p className="mt-3 text-sm" style={{ color: C.muted }}>{sel.note}</p> : null}
+            </div>
+            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {fields.map(([l, k]) => (
+                <div key={l} className={k === "read" ? "sm:col-span-2" : undefined}>
+                  <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>{l}</dt>
+                  <dd className="mt-0.5 text-[15px] leading-snug">{String(sel[k] ?? "")}</dd>
                 </div>
               ))}
             </dl>
@@ -699,7 +1106,7 @@ function Rings() {
   const Store = ({ cx, label, ad }: { cx: number; label: string; ad: boolean }) => (
     <g>
       <circle cx={cx} cy="140" r="122" fill="none" stroke={C.faint} strokeDasharray="4 6" />
-      <circle cx={cx} cy="140" r="58" fill={ad && seen ? `${C.accent}40` : "transparent"} style={{ transition: `fill .8s ${EASE} 1.2s` }} stroke={ad ? C.accent : C.faint} strokeWidth="2" />
+      <circle cx={cx} cy="140" r="58" fill={ad && seen ? `${C.accent}30` : "transparent"} style={{ transition: `fill .8s ${EASE} 1.2s` }} stroke={ad ? C.accent : C.faint} strokeWidth="2" />
       {dots(cx, ad ? 11 : 47).map((d, i) => (
         <circle
           key={i}
@@ -710,69 +1117,164 @@ function Rings() {
           style={{ opacity: seen ? 1 : 0, transition: `opacity .4s ${EASE} ${i * 40}ms, fill .6s ${EASE} ${1400 + i * 20}ms` }}
         />
       ))}
-      <rect x={cx - 12} y="128" width="24" height="24" rx="5" fill={C.bg} />
-      <text x={cx} y="292" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.bg}>{label}</text>
+      <rect x={cx - 12} y="128" width="24" height="24" rx="5" fill={C.ink} />
+      <text x={cx} y="292" textAnchor="middle" fontSize="16" fontWeight="700" fill={C.ink}>{label}</text>
     </g>
   );
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+    <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
       <div ref={ref}>
-      <svg viewBox="0 0 640 305" className="h-auto w-full" role="img" aria-label="Halka testi şeması">
-        {Store({ cx: 160, label: "Test mağazası · reklam açık", ad: true })}
-        {Store({ cx: 480, label: "Kontrol mağazası · reklam yok", ad: false })}
-      </svg>
+        <svg viewBox="0 0 640 305" className="h-auto w-full" style={{ maxHeight: "46vh" }} role="img" aria-label="Halka testi şeması">
+          {Store({ cx: 160, label: "Test mağazası · reklam açık", ad: true })}
+          {Store({ cx: 480, label: "Kontrol mağazası · reklam yok", ad: false })}
+        </svg>
       </div>
-      <div className="space-y-5 text-xl leading-snug">
-        <p>Reklam yalnızca mağazanın yakın çevresinde yayınlanır.</p>
-        <p>Nebim'deki alıcı adreslerinde iç halkanın payı, kontrol mağazasına göre artıyor mu?</p>
-        <p style={{ color: C.accent }}>Kimse tanınmadan, tıklamayan müşteri de ölçülür.</p>
+      <div className="space-y-4 text-lg leading-snug">
+        <p>Reklam yalnız mağazanın yakın çevresinde yayınlanır.</p>
+        <p>Nebim'deki satışlarda iç halkanın payı, kontrol mağazasına göre artıyor mu?</p>
+        <p style={{ color: C.accent }}>Kimse tanınmadan, tıklamayan ve başvurmayan müşterinin katkısı da görülür.</p>
+        <p className="text-sm" style={{ color: C.muted }}>Destekleyici bir yöntem: tekil satış atfı yapmaz, toplu artışı gösterir.</p>
       </div>
     </div>
   );
 }
 
-/* ---------- 6. Roadmap ---------- */
+/* ---------- 8. KPI chain (brief s.4) ---------- */
 
-function Roadmap() {
-  const color = { done: C.teal, now: C.accent, next: C.ink, later: C.faint } as const;
-  const label = { done: "Tamam", now: "Bugün", next: "Sırada", later: "Sonra" } as const;
+function KpiChain() {
   return (
-    <Band id="yol" kicker="Yol haritası" title="Görüşmelerden pilota sekiz adım">
-      <div className="overflow-x-auto pb-2">
-        <ol className="relative grid min-w-[760px] grid-cols-8">
-          <span className="absolute left-[6%] right-[6%] top-5 h-0.5" style={{ background: C.line }} />
-          {ROADMAP.map((r) => (
-            <li key={r.n} className="relative flex flex-col items-center px-2 text-center">
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
-                style={r.state === "later" ? { background: C.bg, border: `2px solid ${C.faint}`, color: C.faint } : { background: color[r.state], color: "#fff" }}
-              >
-                {r.n}
-              </span>
-              <span className="mt-3 text-xs font-bold" style={{ color: color[r.state] }}>{label[r.state]}</span>
-              <span className="mt-1 font-bold leading-tight">{r.name}</span>
-              <span className="mt-1 text-sm leading-snug" style={{ color: C.muted }}>{r.text}</span>
-            </li>
-          ))}
-        </ol>
+    <Band id="kpi" tone="dark" kicker={<Kick goal={0} text="KPI zinciri" page="s.4" />} title="Tıklama → nitelikli başvuru → eşleşen satış. Her halka ayrı ölçülür.">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        {KPIS.map((k, i) => (
+          <li key={k.stage} className="relative flex flex-col rounded-2xl p-4" style={{ background: k.stage === "Eşleşme" ? C.accent : C.ink2 }}>
+            <span className="text-xs font-bold opacity-70">{i + 1}</span>
+            <p className="text-lg font-extrabold" style={display}>{k.stage}</p>
+            <p className="mt-2 text-sm font-semibold leading-snug">{k.metric}</p>
+            <p className="mt-2 font-mono text-xs opacity-80">{k.formula}</p>
+            <p className="mt-auto pt-3 text-xs opacity-70">{k.src}</p>
+            <p className="mt-1 text-sm italic opacity-90">{k.meaning}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <span className="rounded-xl px-4 py-3 text-lg font-bold" style={{ background: C.bg, color: C.ink }}>
+          Eşleşme oranının artması tek başına satış artışı değildir.
+        </span>
+        <span className="text-sm opacity-70">Daha çok satışı görebildiğimizi gösterir. Satış etkisi kontrollü A/B ve halka testiyle ayrıca ölçülür.</span>
       </div>
     </Band>
   );
 }
 
-/* ---------- 7. Questions ---------- */
+/* ---------- 9. Risk matrix + KVKK ---------- */
 
-function Questions() {
+function Risk() {
+  const levels = ["Düşük", "Orta", "Yüksek"];
+  const bg = (p: number, i: number) => {
+    const s = p + i;
+    return s >= 4 ? "#FDECEC" : s >= 2 ? "#FFF4E0" : "#E6F4F1";
+  };
   return (
-    <Band id="sorular" dark kicker="4 Aralık" title="Tahmin etmek yerine soruyoruz">
-      <ol className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-        {QUESTIONS.map((q, i) => (
-          <li key={q} className="flex gap-5">
-            <span className="text-4xl font-extrabold leading-none" style={{ ...display, color: C.accent }}>{i + 1}</span>
-            <span className="text-lg leading-relaxed opacity-90">{q}</span>
+    <Band id="risk" kicker={<Kick goal={0} text="Risk matrisi ve KVKK" page="s.2, s.13" />} title="Yapmayacaklarımız da kararın parçası">
+      <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-[2rem_1fr] gap-2">
+          <div className="flex items-center justify-center">
+            <span className="-rotate-90 whitespace-nowrap text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>Olasılık →</span>
+          </div>
+          <div>
+            <div className="grid grid-cols-3 gap-2">
+              {[2, 1, 0].map((p) =>
+                [0, 1, 2].map((i) => (
+                  <div key={`${p}-${i}`} className="min-h-[5.5rem] rounded-xl p-2" style={{ background: bg(p, i) }}>
+                    <div className="flex flex-wrap gap-1">
+                      {RISKS.filter((r) => r.p === p && r.i === i).map((r) => (
+                        <span key={r.name} className="rounded-md px-2 py-0.5 text-xs font-semibold" style={r.avoid ? { background: C.ink, color: "#fff" } : { background: "rgba(255,255,255,0.85)" }}>
+                          {r.avoid ? "✕ " : ""}{r.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )),
+              )}
+            </div>
+            <div className="mt-2 grid grid-cols-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>
+              {levels.map((l) => <span key={l}>{l}</span>)}
+            </div>
+            <p className="mt-1 text-center text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>Etki →</p>
+          </div>
+        </div>
+        <div>
+          <p className="text-sm"><Chip>✕</Chip> <b>Önermiyoruz:</b> beğenenleri toplu çekmek ve kamerayla yaş tahmini. Rıza ve güven riski kazanımdan büyük.</p>
+          <Label>
+            <span className="mt-5 block">KVKK kontrolleri</span>
+          </Label>
+          <ul className="mt-3 grid grid-cols-2 gap-2">
+            {KVKK_CONTROLS.map((k) => (
+              <li key={k} className="rounded-xl p-3 text-sm font-semibold" style={{ background: "#E6F4F1", color: C.teal }}>{k}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm" style={{ color: C.muted }}>Yetki, erişim, saklama, kod suistimali ve yanlış eşleşme her senaryo dosyasında ayrıca ele alınır.</p>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 10. Pilot gates (brief s.15) ---------- */
+
+function Pilot() {
+  return (
+    <Band id="pilot" tone="dark" kicker={<Kick goal={0} text="Pilot ve karar kapıları" page="s.15–16" />} title="Beş kapı. Her kapı geçilmeden bir sonrakine geçilmez.">
+      <ol className="grid gap-3 md:grid-cols-5">
+        {GATES.map((g) => (
+          <li key={g.n} className="flex flex-col rounded-2xl p-4" style={{ background: g.now ? C.accent : C.ink2 }}>
+            <div className="flex items-center justify-between">
+              <span className="text-3xl font-extrabold" style={display}>{g.n}</span>
+              {g.now ? <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">Şu an</span> : null}
+            </div>
+            <p className="mt-1 text-lg font-extrabold" style={display}>{g.name}</p>
+            <p className="mt-2 text-sm leading-snug opacity-90">{g.what}</p>
+            <p className="mt-3 text-xs opacity-70">Sorumlu: {g.who}</p>
+            <p className="mt-auto border-t pt-2 text-sm font-semibold" style={{ borderColor: "rgba(255,255,255,0.15)" }}>Kapı: {g.gate}</p>
           </li>
         ))}
       </ol>
+      <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>1. dalga:</b> B form kodu + A kuralları (+A1 kanal izleri), kreatif A/B testi.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>2. dalga:</b> B1 Instagram DM kodu, B2 formsuz ön başvuru kodu.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>Sürekli:</b> A2 yalnız analiz. Mağaza, süre ve başarı eşiği ekiple belirlenir.</p>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 11. Verification list (brief s.14) + questions ---------- */
+
+function Verify() {
+  const tone = { Mevcut: "teal", İstenecek: "soft", "Teyit gerekli": "red" } as const;
+  return (
+    <Band id="dogrulama" kicker={<Kick goal={0} text="4 Aralık · Doğrulama listesi" page="s.14" />} title="Bunlar netleşmeden sonuç, gerçek satış performansı diye sunulmaz.">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr]">
+        <ul className="space-y-2">
+          {VERIFY.map(([item, st]) => (
+            <li key={item} className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5" style={{ background: C.white }}>
+              <span className="text-sm font-semibold">{item}</span>
+              <Chip tone={tone[st]}>{st}</Chip>
+            </li>
+          ))}
+        </ul>
+        <div>
+          <Label>Toplantıda soracaklarımız</Label>
+          <ol className="mt-3 space-y-3">
+            {QUESTIONS.map((q, i) => (
+              <li key={q} className="flex gap-4">
+                <span className="text-2xl font-extrabold leading-none" style={{ ...display, color: C.accent }}>{i + 1}</span>
+                <span className="leading-snug">{q}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </Band>
   );
 }
