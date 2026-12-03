@@ -11,6 +11,7 @@ import {
   DEMO_TO_TESTS,
   DEMO_WARNINGS,
   EXCEPTIONS,
+  EXTENSION,
   GATES,
   KPIS,
   KVKK_CONTROLS,
@@ -20,6 +21,7 @@ import {
   QUESTIONS,
   RISKS,
   RULES,
+  SCENARIOS,
   SHEETS,
   STAGES,
   TEST_CARDS,
@@ -300,7 +302,7 @@ const STORY = [
   { t: "Başvurur, ama başka numarayla", d: "Formda iş telefonu, kasada kişisel numara. Tek anahtar telefon olduğu için bağ kopar. Brifin kopma noktası budur (s.3)." },
   { t: "Ya da hiç başvurmaz", d: "Sayfadan çıkar, birkaç gün sonra mağazaya gelir. Eşleştirilecek bir başvuru kaydı bile yoktur. E-postadaki ek istek budur." },
   { t: "Satış Nebim'e düşer, bağsız", d: "İki durumda da satış “dijitalden gelmedi” sayılır. Reklamın mağazaya katkısı eksik görünür." },
-  { t: "İki köprü", d: "A, var olan alanlarla farklı numarayı yakalar. B, başvurudan kasaya bir kod taşır; B1 ve B2 bu kodu form doldurmayana da verir." },
+  { t: "İki köprü", d: "Senaryo A, var olan alanlarla farklı numarayı yakalar. Senaryo B, başvurudan kasaya bir kod taşır. Aynı kod altyapısı 2. dalgada form doldurmayana da açılır." },
 ];
 
 function Story() {
@@ -360,8 +362,8 @@ function Story() {
               <path d={bypass} fill="none" strokeWidth="4" strokeDasharray="3 9" stroke={dim} style={{ opacity: step >= 3 ? 1 : 0, transition: "opacity .6s" }} />
               <Cut x={(X.app + X.sale) / 2} y={Y} show={broken && step !== 3} label="farklı numara" />
               <Cut x={X.app + 95} y={LOW - 18} show={step >= 3 && step <= 4} label="başvuru yok" />
-              <Bridge d={`M${X.app} ${Y} L${X.sale} ${Y}`} label="A kuralları · B kodu" x={(X.app + X.sale) / 2} y={Y - 30} />
-              <Bridge d={bypass} label="B1 · B2 kodu" x={X.app + 20} y={LOW + 30} />
+              <Bridge d={`M${X.app} ${Y} L${X.sale} ${Y}`} label="Senaryo A · Senaryo B" x={(X.app + X.sale) / 2} y={Y - 30} />
+              <Bridge d={bypass} label="2. dalga: DM / sayfa kodu" x={X.app + 20} y={LOW + 30} />
               {nodes.map(([k, n, on]) => (
                 <g key={k}>
                   <circle cx={X[k]} cy={Y} r="24" fill={C.ink} strokeWidth="3" style={{ stroke: on ? C.bg : dim, transition: "stroke .6s" }} />
@@ -597,7 +599,7 @@ function Matrix() {
             <p className="font-bold">Öneri</p>
             <p className="mt-1">
               <b style={{ color: C.accent }}>B</b> ölçümün ana yolu: kod kasada doğrulanınca eşleşme kesin. <b>A</b> arka planda çalışır: kodu kullanmayan satışları da kurallarla yakalar.
-              Pilot 1. dalga: B + A (+A1). 2. dalga: B1, B2. A2 yalnız analiz.
+              Pilotta her senaryonun iki varyantı birbirine karşı test edilir: A1–A2, B1–B2. Form doldurmayanlar 2. dalgada.
             </p>
             <p className="mt-2 text-xs" style={{ color: C.muted }}>Puanlar teknik teyitten (s.14) sonra güncellenir.</p>
           </div>
@@ -635,7 +637,7 @@ function Simulation() {
   const bPlusA = N * k + N * (1 - k) * ((1 - d) + d * r);
   const rows: [string, number, string][] = [
     ["Yalnız telefon (bugünkü anahtar)", phone, C.faint],
-    ["A · çok alanlı kurallar", aRule, C.ink],
+    ["A2 · arka plan kural seti", aRule, C.ink],
     ["B kodu + A arka planda", bPlusA, C.accent],
   ];
   const fmt = (v: number) => Math.round(v);
@@ -666,7 +668,7 @@ function Simulation() {
               <b>Gerçek sonuç değildir.</b> Değerler varsayımdır; brif s.14'teki alanlar doğrulanınca gerçek veriyle yeniden hesaplanır.
             </p>
             <p className="rounded-xl p-3" style={{ background: "rgba(27,31,59,0.06)" }}>
-              Simülasyon yalnız kapsamı gösterir. Doğruluk denetim örneklemiyle ölçülür. Form doldurmayanlar bu 100'ün dışında: onları B1, B2 ve halka testi görür.
+              Simülasyon yalnız kapsamı gösterir. Doğruluk denetim örneklemiyle ölçülür. Form doldurmayanlar bu 100'ün dışında: onları 2. dalgadaki DM ve sayfa kodu ile halka testi görür.
             </p>
           </div>
         </div>
@@ -689,25 +691,34 @@ const PARTS: [Part, string][] = [
 ];
 
 function Sheets() {
-  const [open, setOpen] = useState("B");
+  const [open, setOpen] = useState("A1");
   const [part, setPart] = useState<Part>("problem");
   const s = SHEETS.find((x) => x.id === open) ?? SHEETS[0]!;
   return (
-    <Band id="senaryolar" tone="dark" kicker={<Kick goal={1} text="Senaryo dosyaları" page="s.5–6, s.13" />} title="İki temel senaryo, dört uzantı. Her biri brifin yedi başlığıyla.">
-      <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
-        {SHEETS.map((x) => {
-          const on = x.id === open;
-          return (
-            <button key={x.id} onClick={() => setOpen(x.id)} className="rounded-xl p-3 text-left transition-colors" style={{ background: on ? C.accent : C.ink2 }}>
-              <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-extrabold" style={display}>{x.id}</span>
-                <span className="text-xs font-bold opacity-70">{x.base ? "brif" : "uzantı"}</span>
-              </div>
-              <p className="mt-0.5 text-sm font-bold leading-tight">{x.name}</p>
-              <p className="mt-1 text-xs opacity-70">{x.gap}</p>
-            </button>
-          );
-        })}
+    <Band id="senaryolar" tone="dark" kicker={<Kick goal={1} text="Senaryolar ve varyantlar" page="s.5–6, s.13" />} title="Brifin iki senaryosu, her birine iki varyant. Varyantlar birbirine karşı test edilir.">
+      <div className="grid gap-3 lg:grid-cols-2">
+        {SCENARIOS.map((sc) => (
+          <div key={sc.id}>
+            <p className="text-sm font-bold">
+              <span style={{ color: C.accent }}>Senaryo {sc.id}</span> · {sc.name}
+              <span className="ml-2 font-normal opacity-60">{sc.brief}</span>
+            </p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {SHEETS.filter((x) => x.group === sc.id).map((x) => {
+                const on = x.id === open;
+                return (
+                  <button key={x.id} onClick={() => setOpen(x.id)} className="rounded-xl p-3 text-left transition-colors" style={{ background: on ? C.accent : C.ink2 }}>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-extrabold" style={display}>{x.id}</span>
+                      <span className="text-sm font-bold leading-tight">{x.name}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs opacity-70">{x.gap}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
       <div className="mt-4">
         <Tabs dark items={PARTS} value={part} onChange={setPart} />
@@ -715,6 +726,9 @@ function Sheets() {
       <div key={`${s.id}-${part}`} className="cfade mt-3 min-h-[13.5rem] rounded-2xl p-5 sm:p-6" style={{ background: C.bg, color: C.ink }}>
         <SheetPart s={s} part={part} />
       </div>
+      <p className="mt-3 text-sm opacity-70">
+        <b style={{ color: C.accent }}>{EXTENSION.title}:</b> {EXTENSION.text}
+      </p>
     </Band>
   );
 }
@@ -767,18 +781,48 @@ function SheetPart({ s, part }: { s: (typeof SHEETS)[number]; part: Part }) {
         ))}
       </div>
     );
-  if (part === "ab")
+  if (part === "ab") {
+    const sc = SCENARIOS.find((x) => x.id === s.group)!;
+    const t = sc.test;
+    const rows: [string, string][] = [
+      ["Bölme birimi", t.unit],
+      ["Doğru cevap / sonuç kaynağı", t.truth],
+      ["Birincil metrik", t.primary],
+      ["Koruyucu metrik", t.guard],
+      ["Gereken hacim", t.volume],
+      ["Neden bu tasarım", t.why],
+    ];
     return (
-      <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr]">
         <div>
-          <Label>Kontrol / alternatif</Label>
-          <p className="mt-2 text-lg leading-snug">{s.ab}</p>
+          <Chip tone="accent">Senaryo {sc.id} testi · {t.kind}</Chip>
+          <div className="mt-3 space-y-2">
+            <div className="flex gap-3 rounded-xl border p-2.5" style={{ borderColor: C.line, background: C.white }}>
+              <span className="w-7 shrink-0 text-lg font-extrabold leading-none" style={{ ...display, color: C.muted }}>K</span>
+              <p className="text-sm"><b>Kontrol.</b> {t.control}</p>
+            </div>
+            {t.arms.map(([id, text]) => {
+              const me = id === s.id;
+              return (
+                <div key={id} className="flex gap-3 rounded-xl p-2.5" style={me ? { background: C.ink, color: C.bg } : { background: C.white, border: `1px solid ${C.line}` }}>
+                  <span className="w-7 shrink-0 text-lg font-extrabold leading-none" style={{ ...display, color: me ? C.accent : C.ink }}>{id}</span>
+                  <p className="text-sm">{text}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <p className="text-sm" style={{ color: C.muted }}>
-          Kreatif ve mesaj testlerinin tam kartları (sabit değişkenler, hedef kitle, kreatif örneği, durdurma kuralı) Hedef 2 bölümünde. <a href="#testler" className="font-semibold underline" style={{ color: C.ink }}>A/B testlerine git</a>
-        </p>
+        <dl className="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
+          {rows.map(([l, v], i) => (
+            <div key={l} className={i === 0 || i === rows.length - 1 ? "sm:col-span-2" : undefined}>
+              <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>{l}</dt>
+              <dd className="mt-0.5 text-sm leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     );
+  }
   if (part === "kpi")
     return (
       <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
@@ -821,13 +865,13 @@ function SheetPart({ s, part }: { s: (typeof SHEETS)[number]; part: Part }) {
   );
 }
 
-/* ---------- 5. How it works: A rules, A2 graph, B code lifecycle ---------- */
+/* ---------- 5. How it works: A rules, exceptions graph, B code lifecycle ---------- */
 
 function Mechanics() {
   const [v, setV] = useState<"kural" | "kod" | "graf">("kural");
   return (
     <Band id="isleyis" tone="white" kicker={<Kick goal={1} text="İşleyiş" page="s.5–6, s.16" />} title="Kurallar, istisnalar ve kodun üretimden iptale yolculuğu">
-      <Tabs items={[["kural", "A · Eşleştirme kuralları"], ["kod", "B · Kodun yaşam döngüsü"], ["graf", "A2 · Kimlik grafiği"]]} value={v} onChange={setV} />
+      <Tabs items={[["kural", "A2 · Eşleştirme kuralları"], ["kod", "B · Kodun yaşam döngüsü"], ["graf", "A · Neden tek alan yetmez"]]} value={v} onChange={setV} />
       <div key={v} className="cfade mt-6">{v === "kural" ? <RulesView /> : v === "kod" ? <CodeView /> : <Graph />}</div>
     </Band>
   );
@@ -1240,9 +1284,9 @@ function Pilot() {
         ))}
       </ol>
       <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>1. dalga:</b> B form kodu + A kuralları (+A1 kanal izleri), kreatif A/B testi.</p>
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>2. dalga:</b> B1 Instagram DM kodu, B2 formsuz ön başvuru kodu.</p>
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>Sürekli:</b> A2 yalnız analiz. Mağaza, süre ve başarı eşiği ekiple belirlenir.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>1. dalga:</b> Senaryo A: A1 mağaza sorgusu – A2 kural seti. Senaryo B: B1 SMS – B2 WhatsApp/QR. Kreatif A/B testi.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>2. dalga:</b> Form doldurmayanlar: Instagram DM kodu ve formsuz sayfa kodu, bölge bazlı test.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>Sürekli:</b> Kazanan varyant kalıcı olur, diğeri yedek plan. Mağaza, süre ve başarı eşiği ekiple belirlenir.</p>
       </div>
     </Band>
   );

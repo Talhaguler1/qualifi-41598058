@@ -35,7 +35,7 @@ export type Persona = {
 export const PERSONAS: Persona[] = [
   {
     id: "murat", name: "Murat, 45", product: "Dizüstü bilgisayar", color: "#0F9D8A", phoneOnly: "kurulur",
-    why: "Formdaki ve kasadaki telefon aynı", fix: "Temel A ve B yeterli",
+    why: "Formdaki ve kasadaki telefon aynı", fix: "A1 ya da A2 yeterli",
     steps: [
       [1, "1. gün", "Meta reklamını görür"],
       [3, "1. gün", "Sayfaya gelir"],
@@ -47,7 +47,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "zeynep", name: "Zeynep, 27", product: "Kahve makinesi", color: "#3D6BFF", phoneOnly: "kopar",
-    why: "Formda, WhatsApp'ta ve kasada farklı numaralar", fix: "A çok alanlı kural · A1 kanal izleri",
+    why: "Formda, WhatsApp'ta ve kasada farklı numaralar", fix: "A1 mağaza sorgusu · A2 kural seti (e-posta + ad)",
     steps: [
       [1, "1. gün", "Google arama reklamını görür"],
       [3, "1. gün", "Sayfaya gelir"],
@@ -61,7 +61,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "hane", name: "Burak ve Elif", product: "Koltuk takımı", color: "#8E44EC", phoneOnly: "kopar",
-    why: "Başvuran Burak, satın alan Elif", fix: "B kod devri · A2 hane raporu",
+    why: "Başvuran Burak, satın alan Elif", fix: "B kodu: Elif, Burak'ın koduyla satın alır",
     steps: [
       [1, "1. gün", "Burak reklamı görür"],
       [4, "1. gün", "Burak başvurur, kodu alır"],
@@ -72,7 +72,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "mehmet", name: "Mehmet, 41", product: "Televizyon", color: "#F2A541", phoneOnly: "kopar",
-    why: "Başvuru Instagram'da, telefon yok", fix: "B1 Instagram DM kodu",
+    why: "Başvuru Instagram'da, telefon yok", fix: "2. dalga: Instagram DM kodu",
     steps: [
       [1, "1. gün", "Reels'te reklamı görür"],
       [2, "1. gün", "“TAKSİT” yazıp yorum yapar"],
@@ -85,7 +85,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "ayse", name: "Ayşe, 34", product: "Robot süpürge", color: "#FF5A36", phoneOnly: "kopar",
-    why: "Hiç başvuru yok", fix: "B2 formsuz ön başvuru kodu",
+    why: "Hiç başvuru yok", fix: "2. dalga: formsuz sayfa kodu",
     steps: [
       [1, "1. gün", "Instagram'da reklamı görür"],
       [3, "1. gün", "Sayfaya gelir, form doldurmaz, kodu cüzdanına ekler"],
@@ -125,10 +125,63 @@ export const MATRIX_SCORES = { A: [3, 4, 3, 3, 4], B: [5, 3, 4, 4, 5] };
 
 /* ---------- Scenario sheets (brief s.13 headings) ---------- */
 
+/** One head-to-head test per brief scenario: a control plus two variants of the same scenario. */
+export type AbDesign = {
+  kind: string;
+  control: string;
+  arms: [id: string, text: string][];
+  unit: string;
+  truth: string;
+  primary: string;
+  guard: string;
+  volume: string;
+  why: string;
+};
+
+export type Scenario = { id: "A" | "B"; name: string; brief: string; test: AbDesign };
+
+export const SCENARIOS: Scenario[] = [
+  {
+    id: "A", name: "Telefon dışında eşleştirme",
+    brief: "Alternatif anahtarların güvenilirliği ve uygulanabilirliği (brif s.5)",
+    test: {
+      kind: "Mağaza çiftleri + aynı satışlarda karşılaştırma",
+      control: "Bugünkü yöntem: yalnız telefonla eşleştirme",
+      arms: [
+        ["A1", "Mağazada kayıt sorgulama: personel başvuruyu bulur, başvuru ID satışa yazılır"],
+        ["A2", "Arka plan kural seti: en az iki alan (CRM ID, e-posta, ad soyad) otomatik eşleşir, personel adımı yok"],
+      ],
+      unit: "Mağaza. Benzer mağazalar çiftlenir, her çiftten biri rastgele A1'e girer. A2 ve telefon yöntemi tüm satışlara geriye dönük uygulanır; A1 mağazalarındaki aynı satışlar üç yöntemle yan yana görülür.",
+      truth: "Denetim örneklemi: rastgele 200 satış, CRM ve kasa fişiyle elle doğrulanır",
+      primary: "Kapsam: doğrulanmış gerçek bağların kaçını buluyor",
+      guard: "Doğruluk (yanlış eşleşme); A1 için kasa süresi ve personel yükü",
+      volume: "En az 3 mağaza çifti, 4 hafta. 200 kayıtlık denetim, oranı en fazla 7 puan hata payıyla ölçer. Süre haftalık başvuru hacmi gelince netleşir.",
+      why: "Brif güvenilirlik ve uygulanabilirlik istiyor. A1 daha kesin ama mağazaya iş yükler; A2 iş yüklemez ama yanlış eşleşme riski taşır. Test bu takası sayıyla gösterir.",
+    },
+  },
+  {
+    id: "B", name: "Form başvurusuna kişisel kod",
+    brief: "Tekil başvuruyla ilişkilendirilebilen kontrollü referans (brif s.6)",
+    test: {
+      kind: "Başvuru düzeyinde rastgele A/B",
+      control: "Kodsuz başvuru (%20): bugünkü akış, A kurallarıyla eşleşir",
+      arms: [
+        ["B1", "SMS ile kod (%40): kasada personel kodu elle girer, kontrol karakteri yazım hatasını yakalar"],
+        ["B2", "WhatsApp + cüzdan kartı (%40): kasada QR taranır, mağaza yakınında hatırlatma"],
+      ],
+      unit: "Başvuru. Her geçerli T-Soft başvurusu rastgele bir kola atanır. Müşteri ve mağaza, kolun yalnız iletim biçimini görür.",
+      truth: "Kasada okunan kod kesin bağdır. Kodsuz satışlar A kurallarıyla bağlanır, denetim örneklemiyle doğrulanır.",
+      primary: "Doğrulanmış eşleşme oranı: kodla ya da kuralla satışa bağlanan başvuru ÷ koldaki geçerli başvuru. İkincil: kasada kod okunma oranı",
+      guard: "Satışa dönüş oranı kollar arasında farklılaşmamalı (kod satışı bozmamalı); kasa süresi; kod paylaşımı ve hatalı giriş",
+      volume: "Her kolda yeterli satış birikene kadar sürer. Haftalık başvuru ve satış sayısı gelince gereken süre hesaplanır.",
+      why: "Kod her iki varyantta da var, bu yüzden başvuru düzeyinde rastgele bölme mümkün ve sonuç her kolda aynı biçimde ölçülür. Kodsuz kol, kodun ne kadar ek kapsam getirdiğini gösterir.",
+    },
+  },
+];
+
 export type Sheet = {
   id: string;
   group: "A" | "B";
-  base: boolean;
   name: string;
   gap: string;
   problem: string;
@@ -137,7 +190,6 @@ export type Sheet = {
   fields: string[];
   systems: string[];
   cases: [label: string, text: string][];
-  ab: string;
   kpi: { name: string; num: string; den: string; src: string; read: string };
   risk: string;
   decision: string;
@@ -145,123 +197,87 @@ export type Sheet = {
 
 export const SHEETS: Sheet[] = [
   {
-    id: "A", group: "A", base: true, name: "Çok alanlı kurallı eşleştirme", gap: "Telefon tek anahtar",
-    problem: "Başvuru ile satış yalnızca telefonla bağlanıyor. Eksik ya da farklı numara bağı koparıyor (brif s.3).",
-    hypothesis: "Telefonun yanına başvuru ID'si, CRM ID ve doğrulanmış e-posta eklenir ve en az iki alanla kontrol edilirse eşleşme kapsamı artar, yanlış eşleşme artmaz.",
-    flow: ["Temas", "T-Soft başvurusu", "CRM kaydı", "Mağazada kayıt sorgusu", "Nebim satışı", "Doğrulama ve rapor"],
+    id: "A1", group: "A", name: "Mağazada kayıt sorgulama", gap: "Kesin anahtar, personel adımıyla",
+    problem: "Başvuru ile satış yalnız telefonla bağlanıyor; kasada farklı numara verilince bağ kopuyor (brif s.3).",
+    hypothesis: "Personel satıştan önce müşterinin başvurusunu ad ve telefonla sorgular, başvuru ID'yi satışa yazarsa bağ kesinleşir; ek iş yükü kabul edilebilir düzeyde kalır.",
+    flow: ["Temas", "T-Soft başvurusu", "CRM kaydı", "Kasada başvuru sorgusu", "Başvuru ID → Nebim satışı", "Doğrulama ve rapor"],
+    fields: ["başvuru_id", "crm_musteri_id", "telefon (normalize)", "ad soyad", "personel_id", "sorgu zamanı"],
+    systems: ["T-Soft", "CRM", "Kasa sorgu ekranı", "Nebim"],
+    cases: [
+      ["Başarılı eşleşme", "Müşteri farklı numara verir; personel adıyla başvuruyu bulur, başvuru ID satışa yazılır."],
+      ["Eşleşmeyen kayıt", "Sorguda başvuru çıkmaz: satış “başvurusuz” işaretlenir, A2 yine arar."],
+      ["Mükerrer başvuru", "Sorguda üç başvuru çıkar: personel ilk geçerli olanı seçer, diğerleri bağlanmaz."],
+      ["İade / iptal", "İptalde başvuru ID bağı kaldırılır, net satıştan düşer."],
+    ],
+    kpi: { name: "Sorgu ile bağlanan satış payı", num: "Başvuru ID yazılan satış", den: "Test mağazasındaki başvurulu müşteri satışı (denetimle)", src: "Kasa logu, Nebim, denetim", read: "Pay yüksek ve kasa süresi kabul edilebilirse A1 kazanır." },
+    risk: "Personelin sorguyu atlaması, yanlış kişiyi seçmesi; kasa ekranında kişisel veri görünürlüğü. Yetki, log, en az veri gösterimi.",
+    decision: "Test mağazalarında A2 ile yan yana çalışır. Kazanırsa kalıcı kasa adımı olur.",
+  },
+  {
+    id: "A2", group: "A", name: "Arka plan kural seti", gap: "Personel yok, iki alan şartı",
+    problem: "Kasada farklı numara verilince bağ kopuyor; mağazaya ek iş yüklemeden yakalamak gerekiyor.",
+    hypothesis: "Başvuru ve satış kayıtları en az iki alanla (CRM ID, e-posta, ad soyad, normalize telefon) arka planda eşleştirilirse kapsam artar, yanlış eşleşme telefon yönteminin üstüne çıkmaz.",
+    flow: ["T-Soft başvurusu", "CRM kaydı", "Nebim satışı", "Gece eşleştirme işi", "Denetim örneklemi", "Rapor"],
     fields: ["başvuru_id", "crm_musteri_id", "telefon (normalize)", "e-posta (normalize)", "ad soyad", "mağaza, tarih"],
-    systems: ["T-Soft", "CRM", "Nebim", "Eşleştirme tablosu"],
+    systems: ["T-Soft", "CRM", "Nebim", "Eşleştirme tablosu", "Denetim ekranı"],
     cases: [
-      ["Başarılı eşleşme", "Kasada başvuru ID'si bulunur, satış başvuruya bağlanır."],
-      ["Eşleşmeyen kayıt", "Başvuru var, satış yok: ulaşılamayan ya da almayan olarak raporlanır."],
+      ["Başarılı eşleşme", "Numara farklı ama CRM ID ortak: kural 2 ile otomatik bağlanır."],
+      ["Eşleşmeyen kayıt", "Yalnız soyad benzer: atıf yok, denetime düşer."],
       ["Mükerrer başvuru", "Aynı kişi üç kez başvurmuş: CRM'de tek kişiye iner, satış ilk geçerli başvuruya bağlanır."],
-      ["İade / iptal", "Satış iptal edilirse eşleşme iptal olarak işaretlenir, net satıştan düşer."],
+      ["İade / iptal", "İptal edilen satışın eşleşmesi iptal işaretlenir, net satıştan düşer."],
     ],
-    ab: "Müşteri deneyimi değişmez. Aynı kayıtlar önce yalnız telefonla, sonra çok alanlı kuralla eşleştirilip karşılaştırılır.",
     kpi: { name: "Başvuru–satış eşleşme oranı", num: "Eşleşen geçerli başvuru", den: "Toplam geçerli başvuru", src: "T-Soft, CRM, Nebim", read: "Oran artarken denetimde doğruluk korunuyorsa kural seti benimsenir." },
-    risk: "Aynı isim, ortak telefon, tekrar başvuru: tek benzer alanla otomatik atıf yapılmaz. İki alan şartı ve denetim örneklemi.",
-    decision: "Önerimizin arka plan katmanı. Kod kullanılmayan satışları da yakalar.",
+    risk: "Aynı isim, ortak telefon, hane içi alışveriş: tek benzer alanla atıf yapılmaz. İki alan şartı ve denetim örneklemi.",
+    decision: "Tüm mağazalarda geriye dönük çalışır. A1 kaybederse tek başına, kazanırsa A1'in kaçırdıklarını yakalayan katman olur.",
   },
   {
-    id: "A1", group: "A", base: false, name: "Kanal izleri", gap: "Farklı kanal, farklı numara",
-    problem: "WhatsApp, Instagram DM, JivoChat ve çağrı merkezi başvuruları kaynağıyla ve ortak bir ID ile kaydedilmiyor. Aynı kişi her kanalda farklı numarayla görünebiliyor.",
-    hypothesis: "Her kanal başvurusu aynı başvuru ID'sine ve kaynak etiketine yazılırsa kanal kaynaklı kopmalar kapanır.",
-    flow: ["Reklam linki (kaynak etiketi)", "WhatsApp / JivoChat / çağrı", "CRM başvuru ID", "Mağazada sorgu", "Nebim satışı"],
-    fields: ["kaynak, kampanya, kreatif", "tıklama kimliği", "kanal", "başvuru_id", "kanal numarası"],
-    systems: ["T-Soft gizli alanları", "WhatsApp Business API", "JivoChat webhook", "Çağrı merkezi kaydı", "CRM", "Nebim"],
-    cases: [
-      ["Başarılı eşleşme", "WhatsApp hazır mesajındaki kodla başvuru ID'si bulunur."],
-      ["Eşleşmeyen kayıt", "Kaynak etiketi boş gelen başvuru veri kalitesi raporuna düşer."],
-      ["Mükerrer başvuru", "Aynı kişi formdan ve WhatsApp'tan yazar: tek başvuru ID'sinde birleşir."],
-      ["İade / iptal", "İptal edilen satış başvuru kaydında iptal olarak görünür."],
-    ],
-    ab: "Brifin başvuru akışı testi (T-Soft formu ve WhatsApp) için ön koşul: kaynak etiketlemeyi eşitler.",
-    kpi: { name: "Kanal tekilliği", num: "Kaynağı ve başvuru ID'si dolu başvuru", den: "Tüm kanal başvuruları", src: "CRM, WhatsApp, JivoChat", read: "Oran yükseldikçe kanal karşılaştırmaları güvenilir hâle gelir." },
-    risk: "WhatsApp ve JivoChat verisi yurt dışında tutulabilir: KVKK aktarım değerlendirmesi gerekir.",
-    decision: "Pilotun ilk dalgasında A ile birlikte, API erişimi teyit edilince.",
-  },
-  {
-    id: "A2", group: "A", base: false, name: "Kimlik grafiği", gap: "Başvuran başka, alan başka",
-    problem: "Ortak telefon, tekrar başvuru ve hane içi alışveriş kayıtları dağıtıyor. Başvuran ile satın alan farklı kişi olabiliyor (brif s.5).",
-    hypothesis: "Kesin bağlarla kurulan kişi kaydı mükerrerliği azaltır. Olası bağlar hane etkisini ölçmeye yarar ama satış atfında kullanılmaz.",
-    flow: ["Tüm kimlik alanları", "Kesin bağ: kişi", "Olası bağ: hane", "Denetim", "Ayrı rapor"],
-    fields: ["düğüm: telefon, e-posta, başvuru, CRM ID", "bağ türü: kesin / olası", "kişi_id", "hane_id", "kaynak, tarih"],
-    systems: ["CRM", "Eşleştirme tabloları", "Nebim müşteri kartı", "Denetim ekranı"],
-    cases: [
-      ["Başarılı eşleşme", "Başvuru eşin telefonuyla, satış kendi numarasıyla; CRM ID ortak olduğu için kesin bağla aynı kişi."],
-      ["Eşleşmeyen kayıt", "Yalnız soyad ve ilçe benzer: atıf yok, hane içgörüsüne yazılır."],
-      ["Mükerrer başvuru", "Bir telefon dört kişide görünür: anahtar olmaktan çıkar, denetime düşer."],
-      ["İade / iptal", "İptal kişi kaydında tutulur, hane raporundan düşer."],
-    ],
-    ab: "Aynı kayıtlarda A ile A2 karşılaştırılır; doğruluk denetim örneklemiyle ölçülür.",
-    kpi: { name: "Mükerrer kayıt oranı", num: "Tek kişiye inen kayıt", den: "Tüm kayıt", src: "CRM, eşleştirme tabloları", read: "Düşüş veri kalitesini gösterir; satış artışı değildir." },
-    risk: "Yanlış hane birleştirme ve profil çıkarma algısı. Olası bağlar yalnızca toplu içgörü için.",
-    decision: "Pilotta yalnızca analiz katmanı; satış atfına girmez.",
-  },
-  {
-    id: "B", group: "B", base: true, name: "Form kodu", gap: "Satışa taşınan referans yok",
-    problem: "Başvuru ile satış arasında taşınan bir referans yok. Mağazada farklı bilgi verilirse bağ kopuyor.",
-    hypothesis: "Başvuruya tekil kod verilip kasada doğrulanırsa eşleşme doğruluğu en yükseğe çıkar.",
-    flow: ["T-Soft başvurusu", "Tekil kod", "SMS / WhatsApp ile iletim", "Kasada doğrulama", "Nebim satışı", "İptal akışı"],
+    id: "B1", group: "B", name: "SMS kodu, elle giriş", gap: "En basit iletim",
+    problem: "Başvuru ile satış arasında taşınan bir referans yok; mağazada farklı bilgi verilirse bağ kopuyor.",
+    hypothesis: "Başvurudan sonra SMS ile giden tekil kod kasada elle girildiğinde eşleşme kesinleşir; ek sistem gerektirmediği için hızlı kurulur.",
+    flow: ["T-Soft başvurusu", "Tekil kod", "SMS", "Kasada elle giriş", "Nebim satışı", "İptal akışı"],
     fields: ["kod (6 karakter + kontrol)", "başvuru_id", "geçerlilik süresi", "durum: aktif / kullanıldı / iptal", "personel_id"],
-    systems: ["T-Soft", "Kod servisi", "SMS sağlayıcı", "Kasa / personel ekranı", "Nebim"],
+    systems: ["T-Soft", "Kod servisi", "SMS sağlayıcı", "Kasa ekranı", "Nebim"],
     cases: [
-      ["Başarılı eşleşme", "Kasada kod geçerli: satış başvuruya bağlanır."],
-      ["Eşleşmeyen kayıt", "Kod hiç kullanılmadı: A kuralları satışı yine arar."],
+      ["Başarılı eşleşme", "Müşteri SMS'i gösterir, personel kodu girer: satış başvuruya bağlanır."],
+      ["Eşleşmeyen kayıt", "SMS silinmiş: personel adla bulur, kod yeniden gönderilir; bulunamazsa A2 arar."],
       ["Mükerrer başvuru", "İkinci başvuru yeni kod almaz, ilk kod geçerli kalır."],
       ["İade / iptal", "Satış bağı kaldırılır, kodun durumu iptal olur."],
     ],
-    ab: "Kod iletim kanalı testi: SMS ve WhatsApp, aynı başvuru akışında.",
-    kpi: { name: "Kod kullanım oranı", num: "Kasada doğrulanan kod", den: "Kodlu başvurudan gelen satış", src: "Kod tablosu, Nebim", read: "Düşükse personel eğitimi ve hatırlatma devreye girer." },
-    risk: "Kod paylaşımı ve personelin kodu girmemesi: tek kullanım, süre sınırı, personel yetkisi ve log.",
-    decision: "Önerimizin ana ölçüm yolu; pilotta ilk açılacak.",
+    kpi: { name: "Kod okunma oranı", num: "Kasada girilen geçerli kod", den: "Koldan gelen eşleşmiş satış", src: "Kod tablosu, Nebim", read: "Düşükse hatırlatma ya da personel eğitimi gerekir." },
+    risk: "Kodun yanlış girilmesi (kontrol karakteri yakalar), kod paylaşımı (tek kullanım, süre), SMS iletim maliyeti.",
+    decision: "B2'ye karşı başvuru düzeyinde test edilir. Kazanan kalıcı iletim biçimi olur.",
   },
   {
-    id: "B1", group: "B", base: false, name: "Instagram DM kodu", gap: "Instagram'da konuşur, form doldurmaz",
-    problem: "Reklama yorum yapan ya da DM atan kişi form doldurmuyor; başvuru olarak kaydedilmiyor (brif s.3: Instagram DM bir temas kanalı).",
-    hypothesis: "Yoruma otomatik DM ile verilen kişisel kod Instagram başvurusunu ölçülebilir kılar ve nitelikli başvuru oranını artırır.",
-    flow: ["Reklamda “TAKSİT yaz”", "Yorum", "Otomatik DM: kod + ön başvuru linki", "Kasada doğrulama", "Nebim satışı"],
-    fields: ["kod (D öneki)", "Instagram yorum ID", "ön başvuru ID", "durum", "personel_id"],
-    systems: ["Instagram API (yorum ve mesaj izni)", "Kod servisi", "T-Soft ön başvuru sayfası", "Nebim"],
+    id: "B2", group: "B", name: "WhatsApp + cüzdan QR", gap: "Hatırlatmalı, taranan kod",
+    problem: "SMS kodu unutulabiliyor; personelin elle girmesi zaman alıyor ve atlanabiliyor.",
+    hypothesis: "Kod WhatsApp ile gider, telefon cüzdanına kart olarak eklenir ve kasada QR taranırsa okunma oranı SMS'ten yüksek, kasa süresi kısa olur.",
+    flow: ["T-Soft başvurusu", "Tekil kod", "WhatsApp + cüzdan kartı", "Mağaza yakınında hatırlatma", "Kasada QR tarama", "Nebim satışı"],
+    fields: ["kod (QR + 6 karakter)", "başvuru_id", "WhatsApp mesaj ID", "durum", "personel_id"],
+    systems: ["T-Soft", "Kod servisi", "WhatsApp Business API", "Apple / Google Wallet", "Kasa tarayıcısı", "Nebim"],
     cases: [
-      ["Başarılı eşleşme", "DM kodu kasada okunur, satış DM başvurusuna bağlanır."],
-      ["Eşleşmeyen kayıt", "DM istekler klasöründe kaldı: yorum sayısı ayrı raporlanır."],
-      ["Mükerrer başvuru", "Aynı kişi iki kez yorum yapar: aynı kod yeniden gönderilir."],
-      ["İade / iptal", "İptalde kod iptal olur."],
+      ["Başarılı eşleşme", "Cüzdandaki QR taranır, satış başvuruya bağlanır."],
+      ["Eşleşmeyen kayıt", "WhatsApp mesajı okunmamış: SMS yedeği gider, satış A2'ye kalır."],
+      ["Mükerrer başvuru", "Aynı kişi ikinci kez başvurur: cüzdan kartı güncellenir, kod aynı kalır."],
+      ["İade / iptal", "İptalde kod iptal olur, cüzdan kartı pasifleşir."],
     ],
-    ab: "Brifin mesaj testiyle aynı yapı: aynı kreatif, çağrısız ve “TAKSİT yaz” çağrılı.",
-    kpi: { name: "DM'den nitelikli başvuru", num: "Ön başvuruyu tamamlayan DM", den: "Kod gönderilen yorum", src: "Instagram API, T-Soft", read: "Yorum çok, başvuru azsa DM metni ve link akışı iyileştirilir." },
-    risk: "Meta izinleri, DM verisinin saklanması. Kod tekil ve tek kullanımlık; başkasına devri tek sefer ve kayıtlı.",
-    decision: "Pilotun ikinci dalgası; Instagram API izni teyit edilince.",
-  },
-  {
-    id: "B2", group: "B", base: false, name: "Formsuz ön başvuru kodu", gap: "Sayfaya gelir, form doldurmaz",
-    problem: "Sayfaya gelip form doldurmayan kişi mağazaya gelse bile reklamla bağı kurulamıyor (e-postadaki istek).",
-    hypothesis: "Form istemeden verilen ön başvuru kodu form doldurmayanların mağaza satışını ölçülebilir kılar, nitelikli başvuru sayısını belirgin düşürmez.",
-    flow: ["Sayfa", "Tek dokunuşla ön başvuru kodu", "Cüzdan kartı / raf QR'ı", "Kasada doğrulama", "Nebim satışı"],
-    fields: ["kod (S / Q öneki)", "ön başvuru ID", "kaynak, kreatif", "durum", "personel_id"],
-    systems: ["T-Soft sayfa bileşeni", "Kod servisi", "Apple / Google Wallet", "Mağaza QR'ı", "Nebim"],
-    cases: [
-      ["Başarılı eşleşme", "Cüzdandaki kod kasada okunur: satış sayfa ziyaretine bağlanır."],
-      ["Eşleşmeyen kayıt", "Kod alınmış, mağazaya gelinmemiş: ilgi olarak raporlanır."],
-      ["Mükerrer başvuru", "Aynı cihaz ikinci kez kod ister: aynı kod gösterilir."],
-      ["İade / iptal", "İptalde kod iptal olur."],
-    ],
-    ab: "Brifin başvuru akışı testi: form → kod ile kod hemen, form isteğe bağlı.",
-    kpi: { name: "Sayfadan doğrulanan satış", num: "Kasada okunan sayfa kodu", den: "Sayfa görüntülemesi", src: "T-Soft, kod tablosu, Nebim", read: "Form sayısı koruyucu metrik: belirgin düşerse durdurulur." },
-    risk: "Form sayısının düşmesi; kodun ekran görüntüsüyle paylaşılması (tek kullanım).",
-    decision: "Pilotun ikinci dalgası; form etkisi A/B ile izlenerek.",
+    kpi: { name: "Kod okunma oranı", num: "Kasada taranan geçerli kod", den: "Koldan gelen eşleşmiş satış", src: "Kod tablosu, Nebim", read: "B1'den yüksekse ve kasa süresi kısaysa B2 kazanır." },
+    risk: "WhatsApp verisi yurt dışında tutulabilir (KVKK aktarım değerlendirmesi); ekran görüntüsüyle paylaşım (tek kullanım); kasada tarayıcı ihtiyacı.",
+    decision: "B1'e karşı başvuru düzeyinde test edilir. Kasada tarayıcı yoksa test B1 ile sınırlı başlar.",
   },
 ];
 
-/** Karar önerisi (brief s.13): alternative plan if the scenario fails its gate. */
+/** Form doldurmayanlar (e-posta isteği): the same code infrastructure, opened in a second wave. */
+export const EXTENSION = {
+  title: "2. dalga · form doldurmayanlar",
+  text: "B'nin kod altyapısı Instagram DM'e (yoruma otomatik kod) ve sayfaya (formsuz ön başvuru kodu) açılır. Kontrol kolunda kod olmadığı için bu genişleme bölge bazlı test edilir: sonuç koddan bağımsız Nebim satışıyla ölçülür.",
+};
+
+/** Karar önerisi (brief s.13): alternative plan if the variant fails its gate. */
 export const ALT_PLAN: Record<string, string> = {
-  A: "Kural seti yanlış eşleşme üretirse yalnız başvuru ID ve CRM ID ile (tek kesin alan) devam edilir.",
-  A1: "API erişimi yoksa kanal başına ayrı reklam linki ve hazır mesaj koduyla kaynak etiketi taşınır.",
-  A2: "Hane bağları güvenilir değilse yalnız kesin bağlarla kişi tekilleştirme yapılır.",
-  B: "Kod kullanımı düşük kalırsa A kuralları ana yol olur; kod yalnız WhatsApp hatırlatmasıyla sürer.",
-  B1: "Instagram API izni yoksa reklamda sabit kampanya kodu, mağazada kayıt sorusuyla desteklenir.",
-  B2: "Form sayısı belirgin düşerse kod yalnız formu tamamlamayanlara çıkış anında gösterilir.",
+  A1: "Personel yükü kabul edilemezse sorgu yalnız kampanya ürünlerinde yapılır; geri kalanı A2'ye bırakılır.",
+  A2: "Kural seti yanlış eşleşme üretirse yalnız kesin alanlarla (başvuru ID, CRM ID) devam edilir.",
+  B1: "Kod okunma oranı düşük kalırsa B2'ye geçilir ya da A kuralları ana yol olur.",
+  B2: "WhatsApp API ya da tarayıcı yoksa B1 ile devam edilir; cüzdan kartı SMS linkiyle verilir.",
 };
 
 /* ---------- A rules (brief s.5) and B code lifecycle (brief s.6) ---------- */
@@ -319,7 +335,7 @@ export const DEMO_HYPOTHESES: [id: string, name: string, test: string][] = [
 export const DEMO_TO_TESTS: [observation: string, test: string][] = [
   ["Yaş farkı", "Mesaj testi: kampanya avantajı ile fayda, güven, ödeme kolaylığı"],
   ["Cinsiyet farkı", "Kreatif testi: ürün seçimi, görsel kadraj, sunum dili, CTA"],
-  ["Hane hipotezi", "Kod devri ve hane raporu (A2), satış atfına girmeden"],
+  ["Hane hipotezi", "Kod devri (B) ve kasada “reklamı evden kim gördü?” sorusu"],
 ];
 
 export const DEMO_WARNINGS = [
@@ -396,12 +412,12 @@ export const TEST_CARDS: TestCard[] = [
     source: "T-Soft, WhatsApp Business API, CRM",
     stop: "Örneklem dolunca",
     read: "Geçerli başvuru ve eşleşme birlikte değerlendirilir.",
-    note: "Brif s.12: kaynak etiketleme ve veri kayıt standardı eşitlenmeden başlatılmaz. A1 bunu sağlar.",
+    note: "Brif s.12: kaynak etiketleme ve veri kayıt standardı eşitlenmeden başlatılmaz. Önce tüm kanallarda kaynak referansı toplanır.",
   },
   {
     id: "olcum", tab: "Ölçüm yöntemi", goal: "Ölçüm",
     a: "Yalnız telefonla eşleştirme",
-    b: "Çok alanlı kural (A) + kanal izleri (A1)",
+    b: "A1 mağaza sorgusu / A2 kural seti (Senaryo A testi)",
     hypothesis: "B, eşleşme kapsamını artırır ve doğruluğu düşürmez.",
     fixed: "Aynı kayıtlar ve dönem (müşteri deneyimi değişmez)",
     kpi1: "Başvuru–satış eşleşme oranı",
@@ -428,15 +444,15 @@ export const KPIS: { stage: string; metric: string; formula: string; src: string
 export const RISKS: { name: string; p: 0 | 1 | 2; i: 0 | 1 | 2; avoid?: boolean }[] = [
   { name: "Beğenenleri toplu çekmek", p: 2, i: 2, avoid: true },
   { name: "Kamerayla yüz / yaş tahmini", p: 2, i: 2, avoid: true },
-  { name: "Yanlış eşleşme (A)", p: 1, i: 2 },
+  { name: "Yanlış eşleşme (A2)", p: 1, i: 2 },
   { name: "Yurt dışına veri aktarımı", p: 1, i: 2 },
   { name: "Aydınlatma / açık rıza eksikliği", p: 1, i: 2 },
   { name: "Mükerrer kayıt", p: 2, i: 1 },
-  { name: "Personelin kodu girmemesi", p: 2, i: 1 },
+  { name: "Personelin sorguyu / kodu atlaması", p: 2, i: 1 },
   { name: "Kod paylaşımı / suistimal", p: 1, i: 1 },
-  { name: "Form sayısının düşmesi (B2)", p: 1, i: 1 },
+  { name: "Form sayısının düşmesi (2. dalga)", p: 1, i: 1 },
   { name: "Yetkisiz ekran erişimi", p: 0, i: 2 },
-  { name: "DM istekler klasörü (B1)", p: 2, i: 0 },
+  { name: "DM istekler klasörü (2. dalga)", p: 2, i: 0 },
 ];
 
 export const KVKK_CONTROLS = ["En az veri", "Hash'li aktarım", "Saklama süresi", "Yetki ve log", "Aydınlatma metni ve açık rıza", "Pilottan önce hukuk onayı"];
@@ -446,9 +462,9 @@ export const KVKK_CONTROLS = ["En az veri", "Hash'li aktarım", "Saklama süresi
 export const GATES: { n: number; name: string; what: string; who: string; gate: string; now?: boolean }[] = [
   { n: 1, name: "Tasarım", what: "Alan sözlüğü, akış, riskler, örnek vakalar; 10 müşteri görüşmesi ve test ürünü", who: "Innovation Lab, Pazarlama", gate: "Senaryo ve tercih onayı", now: true },
   { n: 2, name: "Teknik teyit", what: "T-Soft / Nebim alanları, API, yetki, kasa ekranı", who: "BT, T-Soft, Nebim", gate: "Başvuru ID ve kod alanı okunabiliyor" },
-  { n: 3, name: "Pilot", what: "Sınırlı mağaza ve kanal: B form kodu + A kuralları, kreatif A/B", who: "Pazarlama, mağaza operasyonu", gate: "Kayıt kalitesi ve istisnalar izleniyor" },
-  { n: 4, name: "Değerlendirme", what: "Eşleşme doğruluğu, personel yükü, veri güvenliği, nitelikli başvuru", who: "Lab, Pazarlama, Hukuk / KVKK", gate: "Başarı eşiği ekiple belirlenir" },
-  { n: 5, name: "Karar", what: "Ölçekle, revize et ya da alternatif senaryoya geç", who: "Yönetim", gate: "B1, B2, A2 için ikinci dalga kararı" },
+  { n: 3, name: "Pilot", what: "Sınırlı mağaza: A1/A2 ve B1/B2 testleri, kreatif A/B", who: "Pazarlama, mağaza operasyonu", gate: "Kayıt kalitesi ve istisnalar izleniyor" },
+  { n: 4, name: "Değerlendirme", what: "A ve B testlerinde kazanan; eşleşme doğruluğu, personel yükü, veri güvenliği", who: "Lab, Pazarlama, Hukuk / KVKK", gate: "Başarı eşiği ekiple belirlenir" },
+  { n: 5, name: "Karar", what: "Ölçekle, revize et ya da alternatif senaryoya geç", who: "Yönetim", gate: "Kazanan varyantlar ve 2. dalga kararı" },
 ];
 
 /* ---------- Verification list (brief s.14) and questions ---------- */
@@ -459,6 +475,7 @@ export const VERIFY: [item: string, status: "Mevcut" | "İstenecek" | "Teyit ger
   ["Mağaza / il bazlı demografi", "İstenecek"],
   ["Ürün kategorisi ve sepet kırılımı", "İstenecek"],
   ["Başvuru → satış eşleşme oranı", "Teyit gerekli"],
+  ["Haftalık başvuru ve kategori satış hacmi (test süresi için)", "İstenecek"],
   ["T-Soft / Nebim API, alanlar, kasa ekranı", "Teyit gerekli"],
   ["KVKK ve iletişim izinleri", "Teyit gerekli"],
 ];
@@ -468,6 +485,7 @@ export const QUESTIONS = [
   "T-Soft formuna gizli alan (kaynak, kreatif) ve Nebim'e kod alanı eklenebilir mi; kasa ekranı nasıl?",
   "WhatsApp, Instagram DM ve JivoChat başvuruları bugün CRM'e nasıl düşüyor?",
   "“Nitelikli başvuru”yu nasıl tanımlıyorsunuz?",
+  "Haftada kaç başvuru ve test ürünü kategorisinde kaç mağaza satışı oluyor? Test süresi buna göre hesaplanacak.",
   "Önümüzdeki 3–4 ayın kampanya takvimi nedir; test için istek dışı alınan, taksitli hangi ürün uygun?",
   "KVKK değerlendirmesini kim yapacak; 10 müşteri görüşmesi için müşteriye sizin üzerinizden ulaşabilir miyiz?",
 ];
