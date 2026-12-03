@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LabMark } from "../logos";
-import { PERSONAS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS } from "./data";
+import { BASES, PERSONAS, QUESTIONS, ROADMAP, SCENARIOS, STAGES, TESTS } from "./data";
 
 const C = {
   bg: "#F6F4EE",
@@ -134,7 +134,7 @@ export function CasePage() {
 function Band({ id, dark, kicker, title, children }: { id: string; dark?: boolean; kicker: string; title: string; children: ReactNode }) {
   return (
     <section id={id} data-slide className="flex min-h-screen items-center" style={dark ? { background: C.ink, color: C.bg } : undefined}>
-      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <Reveal>
           <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>
           <h2 className="mt-3 max-w-4xl text-3xl font-extrabold leading-[1.05] sm:text-[2.75rem]" style={display}>{title}</h2>
@@ -443,69 +443,75 @@ function Journey() {
 /* ---------- 3. Scenarios ---------- */
 
 function Scenarios() {
-  const subs = SCENARIOS.filter((s) => s.role !== "Kontrol");
   const [open, setOpen] = useState("A1");
   const sel = SCENARIOS.find((s) => s.id === open)!;
-  const control = SCENARIOS.find((s) => s.id === (sel.group === "A" ? "A0" : "B0"))!;
-  const people = PERSONAS.filter((x) => x.fix.includes(sel.id));
+  const who = PERSONAS.find((x) => x.id === sel.persona);
+  const Label = ({ children }: { children: ReactNode }) => (
+    <p className="text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>{children}</p>
+  );
   return (
-    <Band id="senaryolar" dark kicker="Senaryolar" title="Brifin iki senaryosu kontrol grubu. Dört alt senaryo onu yenmeye çalışıyor.">
+    <Band id="senaryolar" dark kicker="Senaryolar" title="İki senaryo, dört çözüm. Her biri bir kopuşu kapatır.">
+      <div className="mb-4 grid gap-2 text-sm sm:grid-cols-2">
+        {(["A", "B"] as const).map((g) => (
+          <p key={g} className="opacity-70">
+            <b>Temel {g} (brif):</b> {BASES[g].name}: {BASES[g].text}
+          </p>
+        ))}
+      </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {subs.map((s) => {
+        {SCENARIOS.map((s) => {
           const on = s.id === open;
           return (
-            <button
-              key={s.id}
-              onClick={() => setOpen(s.id)}
-              className="rounded-2xl p-5 text-left transition-colors"
-              style={{ background: on ? C.accent : C.ink2 }}
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-4xl font-extrabold" style={display}>{s.id}</span>
-                <span className="text-xs opacity-70">{s.group === "A" ? "Telefon dışı" : "Kişisel kod"}</span>
+            <button key={s.id} onClick={() => setOpen(s.id)} className="rounded-2xl p-4 text-left transition-colors" style={{ background: on ? C.accent : C.ink2 }}>
+              <div className="flex items-baseline gap-3">
+                <span className="text-3xl font-extrabold" style={display}>{s.id}</span>
+                <span className="text-base font-bold leading-tight" style={display}>{s.name}</span>
               </div>
-              <div className="mt-3 text-lg font-bold leading-tight" style={display}>{s.name}</div>
+              <p className="mt-2 text-sm opacity-80">Sorun: {s.gap}</p>
             </button>
           );
         })}
       </div>
 
-      <div key={sel.id} className="cfade mt-4 grid gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr_1fr]" style={{ background: C.bg, color: C.ink }}>
-        <div>
-          <p className="text-lg font-bold" style={display}>{sel.idea}</p>
-          <ol className="mt-4 space-y-2.5">
-            {sel.parts.map((p, i) => (
-              <li key={p} className="flex gap-3">
-                <span className="font-extrabold" style={{ ...display, color: C.accent }}>{i + 1}</span>
-                <span>{p}</span>
-              </li>
-            ))}
-          </ol>
+      <div key={sel.id} className="cfade mt-4 rounded-2xl p-6 sm:p-7" style={{ background: C.bg, color: C.ink }}>
+        <div className="grid gap-7 lg:grid-cols-[1fr_1.35fr_0.9fr]">
+          <div>
+            <Label>1 · Problem</Label>
+            <p className="mt-2 leading-relaxed">{sel.problem}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              {who ? (
+                <span className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 font-semibold" style={{ background: "rgba(27,31,59,0.06)" }}>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: who.color }}>{who.name.charAt(0)}</span>
+                  Örnek: {who.name.split(",")[0]}
+                </span>
+              ) : null}
+              <span style={{ color: C.muted }}>{sel.brief}</span>
+            </div>
+          </div>
+          <div>
+            <Label>2 · Çözüm</Label>
+            <ol className="relative mt-2 space-y-2.5 border-l-2 pl-5" style={{ borderColor: C.accent }}>
+              {sel.flow.map(([verb, text], i) => (
+                <li key={verb} className="cfade relative" style={{ animationDelay: `${i * 120}ms` }}>
+                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full" style={{ background: C.accent }} />
+                  <b>{verb}.</b> {text}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <Label>3 · Ne kullanacağız</Label>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {sel.tools.map((t) => (
+                <span key={t} className="rounded-lg px-2.5 py-1 text-sm font-medium" style={{ background: C.ink, color: C.bg }}>{t}</span>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="space-y-4">
-          <div>
-            <p className="text-sm font-bold" style={{ color: C.teal }}>Güçlü</p>
-            <p className="mt-1">{sel.plus}</p>
-          </div>
-          <div>
-            <p className="text-sm font-bold" style={{ color: "#E5484D" }}>Zayıf</p>
-            <p className="mt-1">{sel.minus}</p>
-          </div>
-          <div>
-            <p className="text-sm font-bold" style={{ color: C.muted }}>Karşılaştırıldığı kontrol</p>
-            <p className="mt-1">{control.name}</p>
-          </div>
-        </div>
-        <div>
-          <p className="text-sm font-bold" style={{ color: C.muted }}>Ölçüme kattığı kişiler</p>
-          <ul className="mt-3 space-y-2.5">
-            {people.map((x) => (
-              <li key={x.id} className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: x.color }}>{x.name.charAt(0)}</span>
-                <span className="leading-tight"><b>{x.name.split(",")[0]}</b><br /><span className="text-sm" style={{ color: C.muted }}>{x.product}</span></span>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-6 grid gap-4 border-t pt-4 text-sm sm:grid-cols-3" style={{ borderColor: C.line }}>
+          <p><b style={{ color: C.teal }}>Nasıl ölçeriz:</b> {sel.kpi}</p>
+          <p><b style={{ color: C.ink }}>Kontrol:</b> {sel.control}</p>
+          <p><b style={{ color: "#C0392B" }}>Dikkat:</b> {sel.watch}</p>
         </div>
       </div>
     </Band>

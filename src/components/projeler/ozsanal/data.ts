@@ -64,15 +64,88 @@ export const TYPES: CustomerType[] = [
   { id: "P19", path: "Aldı, sonra iade ya da iptal etti", stages: [7, 8], layers: ["L1"], by: ["A1", "B"] },
 ];
 
-export type Scenario = { id: string; group: "A" | "B"; role: "Kontrol" | "Alt senaryo 1" | "Alt senaryo 2"; name: string; idea: string; parts: string[]; covers: string[]; plus: string; minus: string };
+export type Scenario = {
+  id: string;
+  group: "A" | "B";
+  name: string;
+  gap: string;
+  problem: string;
+  brief: string;
+  persona: string;
+  flow: [verb: string, text: string][];
+  tools: string[];
+  kpi: string;
+  control: string;
+  watch: string;
+};
+
+/** Brief baselines (s.5, s.6): every sub-scenario builds on these. */
+export const BASES = {
+  A: { name: "Kurallı eşleştirme", text: "Talep ID, CRM ID, doğrulanmış e-posta, telefon" },
+  B: { name: "Form kodu", text: "T-Soft formu → tekil kod → SMS → kasada doğrulama → Nebim" },
+};
 
 export const SCENARIOS: Scenario[] = [
-  { id: "A0", group: "A", role: "Kontrol", name: "Telefon + kurallı eşleştirme", idea: "Bugünkü yöntem, temel altyapıyla güçlendirilmiş hâli.", parts: ["Talep ID, CRM ID", "Normalize e-posta", "Telefon: son 10 hane"], covers: ["P8", "P9", "P10", "P19"], plus: "Basit ve doğru", minus: "Hane ve form dışını kaçırır" },
-  { id: "A1", group: "A", role: "Alt senaryo 1", name: "Kanal izli eşleştirme", idea: "Her kanal kendi izini bıraksın; satıştan sonra geriye bağla.", parts: ["WhatsApp hazır mesajında referans kodu", "Aramada dinamik numara", "JivoChat'e ziyaretçi ID'si", "Satış sonrası SMS linkiyle cihaz çerezini bulma"], covers: ["P7", "P8", "P9", "P10", "P11", "P12", "P14", "P19"], plus: "Müşteriye ve personele ek yük yok", minus: "Rıza vermeyen cihazlarda çalışmaz" },
-  { id: "A2", group: "A", role: "Alt senaryo 2", name: "Kimlik ve konum grafiği", idea: "Bütün kimlik parçalarını bir grafta birleştir; kişiyi ve haneyi bul.", parts: ["Kesin ve olası bağlarla kişi / hane kümeleri", "Ad-soyad, ilçe, zaman benzerlik puanı", "Adresin reklam bölgesiyle eşleşmesi (halka)", "Ortak telefon ve büyük küme korumaları"], covers: ["P4", "P9", "P10", "P13"], plus: "Kapsamı en geniş, haneyi ölçer", minus: "Yanlış hane riski, bakım yükü" },
-  { id: "B0", group: "B", role: "Kontrol", name: "Klasik form kodu", idea: "Brifin istediği temel çözüm: forma kişisel kod.", parts: ["Form sonrası SMS ile kod", "Kasada personel girer", "Süre ve tek kullanım sınırı"], covers: ["P8", "P9", "P10", "P19"], plus: "Doğruluk en yüksek", minus: "Yalnızca form dolduranlar" },
-  { id: "B1", group: "B", role: "Alt senaryo 1", name: "Sosyal kod", idea: "Etkileşimi, kişinin kendi isteğiyle ölçülebilir yap.", parts: ["“TAKSİT yaz” yorumuna otomatik DM ile kod ve link (7 gün, tek mesaj)", "“Eşinle paylaş” kodu: hane aktarımı", "Link açılınca Instagram, cihaz ve kod birleşir"], covers: ["P12", "P13", "P7"], plus: "Instagram etkileşimi satışa bağlanır", minus: "DM istekler klasörüne düşebilir" },
-  { id: "B2", group: "B", role: "Alt senaryo 2", name: "Mekân kodu", idea: "Kimlik istemeden koda bağla; mağazada cihazı yakala.", parts: ["Formsuz sayfa kodu ve QR", "Rafta “taksit hesapla”, “personeli değerlendir” QR'ları", "Cüzdan kartı, mağazaya yaklaşınca hatırlatma"], covers: ["P6", "P7", "P2"], plus: "Form doldurmayanı ölçer", minus: "Form sayısını düşürebilir (koruyucu metrik)" },
+  {
+    id: "A1", group: "A", name: "Kanal izleri", gap: "Farklı kanal, farklı numara",
+    problem: "Aynı kişi formdan bir numarayla, WhatsApp'tan başka bir numarayla, mağazaya üçüncü bir numarayla gelir. Telefon tek anahtar olunca bağ kopar.",
+    brief: "Brif s.3: eksik / farklı numara", persona: "zeynep",
+    flow: [
+      ["Etiketle", "Reklam linkine kaynak etiketi; WhatsApp hazır mesajına talep kodu"],
+      ["Kaydet", "Form, WhatsApp, JivoChat ve çağrı merkezi talebi aynı talep ID'siyle CRM'e yazılır"],
+      ["Sorgula", "Mağazada telefon yerine ad + talep ID ya da CRM ID ile kayıt bulunur"],
+      ["Bağla", "Satış Nebim'de talep ID'ye bağlanır"],
+    ],
+    tools: ["T-Soft gizli alanları (UTM, tıklama kimliği)", "WhatsApp Business API", "JivoChat webhook", "Çağrı merkezi kaydı", "CRM talep ID", "Nebim satış alanı"],
+    kpi: "Eşleşen satış ÷ talep bırakanların satışı; telefon dışı anahtarla eklenen pay ayrı",
+    control: "Atıf yalnızca kesin anahtarla; benzer isimle otomatik atıf yok",
+    watch: "Kanal API erişimleri teyit edilmeli",
+  },
+  {
+    id: "A2", group: "A", name: "Kimlik grafiği", gap: "Gören başka, alan başka",
+    problem: "Aynı kişi birkaç kez başvurur, bir telefon ailede ortak kullanılır, reklamı gören ile satın alan farklı kişidir. Kayıtlar dağınık kalır.",
+    brief: "Brif s.5: aynı isim, ortak telefon, tekrar başvuru", persona: "hane",
+    flow: [
+      ["Topla", "Telefon, e-posta, talep ID, CRM ID ve cihaz: her biri bir düğüm"],
+      ["Birleştir", "Kesin bağlarla tek kişi; mükerrer başvurular tek kayda iner"],
+      ["İşaretle", "Aynı adres + soyad gibi olası bağlar haneyi gösterir"],
+      ["Denetle", "Belirsiz kümeler denetime düşer; doğruluk örneklemle ölçülür"],
+    ],
+    tools: ["CRM tekilleştirme", "Eşleştirme tabloları (kişi, hane, bağ)", "Nebim müşteri kartı", "Denetim ekranı"],
+    kpi: "Mükerrer kayıt oranı, kesin eşleşme kapsamı, denetimde doğruluk",
+    control: "Satış yalnızca kesin bağla atfedilir; hane bilgisi ayrı raporda içgörüdür",
+    watch: "Bakım yükü ve KVKK değerlendirmesi",
+  },
+  {
+    id: "B1", group: "B", name: "Instagram DM kodu", gap: "Instagram'da konuşur, form doldurmaz",
+    problem: "Reklama yorum yapan ya da DM atan kişi form doldurmaz. Bu talep kaynağıyla birlikte kaybolur.",
+    brief: "Brif s.3: Instagram DM bir temas kanalı", persona: "mehmet",
+    flow: [
+      ["Çağır", "Reklamda “TAKSİT yaz” çağrısı"],
+      ["Yanıtla", "Yoruma otomatik DM: kişisel kod ve kısa ön başvuru linki"],
+      ["Doğrula", "Kasada kod girilir: geçerli, süresi dolmuş ya da kullanılmış"],
+      ["Bağla", "Kod, DM talebine ve Nebim satışına bağlanır"],
+    ],
+    tools: ["Instagram API (yorum ve mesaj izni)", "Kod üretim servisi", "T-Soft ön başvuru sayfası", "Nebim kod alanı", "Personel ekranı"],
+    kpi: "Kodla doğrulanan satış ÷ DM ile kod verilen kişi",
+    control: "Kod tekil, süreli ve tek kullanımlık; başkasına devri tek sefer ve kayıtlı",
+    watch: "DM istekler klasörüne düşebilir; Meta izni gerekir",
+  },
+  {
+    id: "B2", group: "B", name: "Formsuz ön başvuru kodu", gap: "Sayfaya gelir, form doldurmaz",
+    problem: "Sayfaya gelip form doldurmayan kişi sonra mağazaya gelse bile reklamla bağı kurulamaz.",
+    brief: "E-posta: form doldurmayan da ölçülmeli", persona: "ayse",
+    flow: [
+      ["Ver", "Sayfada tek dokunuşla kod: kişisel veri istemeden tekil ön başvuru ID'si"],
+      ["Hatırlat", "Kod telefon cüzdanına eklenir; mağazadaki raf QR'ı aynı akışı başlatır"],
+      ["Doğrula", "Kasada kod okunur, müşteri o anda kaydedilir"],
+      ["Bağla", "Ön başvuru ID'si Nebim satışına bağlanır"],
+    ],
+    tools: ["T-Soft sayfa bileşeni", "Kod üretim servisi", "Apple / Google Wallet kartı", "Mağaza QR'ı", "Nebim kod alanı"],
+    kpi: "Kodla doğrulanan mağaza satışı ÷ sayfa görüntülemesi; koruyucu: form sayısı",
+    control: "Kod tek bir ön başvuruya bağlı ve tekil; formu engellemez",
+    watch: "Form sayısını düşürebilir; A/B ile izlenir",
+  },
 ];
 
 export const CRITERIA = ["Doğruluk", "Operasyon", "Güvenlik", "Bakım", "Rapor", "Kapsam", "Hane"] as const;
@@ -219,7 +292,7 @@ export type Persona = {
 
 export const PERSONAS: Persona[] = [
   {
-    id: "ayse", name: "Ayşe, 34", product: "Robot süpürge", color: "#FF5A36", today: "Ölçülmüyor", fix: "B2 sayfa kodu · A2 kimlik grafiği",
+    id: "ayse", name: "Ayşe, 34", product: "Robot süpürge", color: "#FF5A36", today: "Ölçülmüyor", fix: "B2 formsuz ön başvuru kodu",
     steps: [
       [1, "1. gün", "Instagram'da reklamı görür"],
       [3, "1. gün", "Sayfaya gelir, fiyata bakar, form doldurmaz"],
@@ -231,7 +304,7 @@ export const PERSONAS: Persona[] = [
     ],
   },
   {
-    id: "mehmet", name: "Mehmet, 41", product: "Televizyon", color: "#3D6BFF", today: "Kısmen ölçülüyor", fix: "B1 sosyal kod",
+    id: "mehmet", name: "Mehmet, 41", product: "Televizyon", color: "#3D6BFF", today: "Kısmen ölçülüyor", fix: "B1 Instagram DM kodu",
     steps: [
       [1, "1. gün", "Reels'te reklamı görür"],
       [2, "1. gün", "“TAKSİT” yazıp yorum yapar"],
@@ -243,7 +316,7 @@ export const PERSONAS: Persona[] = [
     ],
   },
   {
-    id: "hane", name: "Burak ve Elif", product: "Koltuk takımı", color: "#8E44EC", today: "Ölçülmüyor", fix: "B1 paylaşım kodu · A2 hane eşleşmesi",
+    id: "hane", name: "Burak ve Elif", product: "Koltuk takımı", color: "#8E44EC", today: "Ölçülmüyor", fix: "A2 kimlik grafiği",
     steps: [
       [1, "1. gün", "Burak reklamı görür"],
       [3, "1. gün", "Sayfayı açar, linki Elif'e gönderir"],
@@ -266,7 +339,7 @@ export const PERSONAS: Persona[] = [
     ],
   },
   {
-    id: "emre", name: "Emre, 22", product: "Oyun konsolu", color: "#F2A541", today: "Ölçülmüyor", fix: "B2 mağaza QR'ı · taksit kaydı",
+    id: "emre", name: "Emre, 22", product: "Oyun konsolu", color: "#F2A541", today: "Ölçülmüyor", fix: "B2 mağaza QR'ı",
     steps: [
       [1, "1. gün", "YouTube'da reklamı görür"],
       [3, "2. gün", "Sayfaya gelir"],
