@@ -330,6 +330,7 @@ export const DEMO_HYPOTHESES: [id: string, name: string, test: string][] = [
   ["H3", "Ölçüm birimi farkı", "Görüntüleme yerine tekil erişimle bakmak"],
   ["H4", "CRM'de eksik kayıtlar yanlı", "Cinsiyeti bilinmeyen kayıtların profiline bakmak"],
   ["H5", "Dönem ve ürün farkı", "Aynı dönem ve kategoriyle karşılaştırmak"],
+  ["H6", "Başvuruyu gelir uygunluğu için eş yapıyor", "Taksit başvurusunda başvuru sahibi ile kasadaki alıcıyı karşılaştırmak"],
 ];
 
 export const DEMO_TO_TESTS: [observation: string, test: string][] = [
@@ -485,6 +486,9 @@ export const QUESTIONS = [
   "T-Soft formuna gizli alan (kaynak, kreatif) ve Nebim'e kod alanı eklenebilir mi; kasa ekranı nasıl?",
   "WhatsApp, Instagram DM ve JivoChat başvuruları bugün CRM'e nasıl düşüyor?",
   "“Nitelikli başvuru”yu nasıl tanımlıyorsunuz?",
+  "Meta'da yaş ya da cinsiyet hedeflemesi yapılıyor mu, yoksa özel reklam kategorisi nedeniyle kapalı mı?",
+  "Kampanya hedefi tıklama mı, başvuru mu? Meta neyi optimize ediyor?",
+  "Başvuruyu yapan ile satın alan aynı kişi mi; taksit başvurusu kimin adına açılıyor?",
   "Bugün kreatif, mesaj ya da fiyat sunumu testi yapılıyor mu; sonuçlar neye göre değerlendiriliyor?",
   "Haftada kaç başvuru ve test ürünü kategorisinde kaç mağaza satışı oluyor? Test süresi buna göre hesaplanacak.",
   "Önümüzdeki 3–4 ayın kampanya takvimi nedir; test için istek dışı alınan, taksitli hangi ürün uygun?",
@@ -564,4 +568,14 @@ export const RESEARCH: Research[] = [
     evidence: "Çapa etkisi literatürde güçlü. Türkiye'de indirim öncesi fiyat gösterimi mevzuata tabi; hukuk onayı şart.",
     role: "Test kurgusu ve analiz.",
   },
+];
+
+/* ---------- Gender gap: impressions skew male, store customers skew female ---------- */
+
+export const GAP_CAUSES: { id: string; cause: string; check: string; ifTrue: string; action: string }[] = [
+  { id: "hedef", cause: "Hedefleme bilinçli olarak böyle", check: "Reklam setlerinin kitle ayarları", ifTrue: "Fark bir tercihten geliyor, hata değil.", action: "Kitle testi: mevcut kitle ile kadın kitleyi de kapsayan kitle." },
+  { id: "kategori", cause: "Cinsiyet hedeflemesi kapalı (özel reklam kategorisi)", check: "Taksitli ürün reklamlarının Meta'daki reklam kategorisi", ifTrue: "Kadınlara cinsiyetle ulaşılamaz.", action: "Kreatif, mesaj ve yerleşimle ulaşmak; mağaza müşterisine benzer kitle." },
+  { id: "algoritma", cause: "Meta'nın dağıtımı erkeğe kayıyor", check: "Kampanya hedefi; hedeflenen kitle ile teslim edilen kitlenin kırılımı", ifTrue: "Meta en ucuz tıklamayı buluyor, satış getiren kişiyi değil.", action: "Optimizasyonu tıklamadan nitelikli başvuruya çevirmek; kreatif testini cinsiyete göre okumak." },
+  { id: "hane", cause: "Başvuran ile satın alan farklı kişi", check: "Aynı telefon formda erkek, kasada kadın adıyla mı? Kasada “reklamı kim gördü?” sorusu", ifTrue: "Süreç zaten çalışıyor; kadınlara reklam göstermek satışı artırmayabilir.", action: "Ölçümü haneye taşımak: B kodu eşe devredilebilir, satış başvuruya bağlanır." },
+  { id: "birim", cause: "Ölçüm birimi farklı", check: "Görüntüleme yerine tekil erişim; cinsiyeti bilinmeyen mağaza kayıtları", ifTrue: "Fark gerçekte daha küçük olabilir.", action: "Önce veriyi aynı birime çekmek, sonra yorumlamak." },
 ];

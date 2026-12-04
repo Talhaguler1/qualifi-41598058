@@ -13,6 +13,7 @@ import {
   DEMO_WARNINGS,
   EXCEPTIONS,
   EXTENSION,
+  GAP_CAUSES,
   GATES,
   KPIS,
   KVKK_CONTROLS,
@@ -149,6 +150,7 @@ export function CasePage() {
       <Sheets />
       <Mechanics />
       <Demographics />
+      <GenderGap />
       <Tests />
       <Creative />
       <KpiChain />
@@ -240,6 +242,7 @@ const NAV: [string, string][] = [
   ["senaryolar", "Senaryolar"],
   ["isleyis", "İşleyiş"],
   ["demografi", "Demografi"],
+  ["cinsiyet", "Cinsiyet farkı"],
   ["testler", "A/B testleri"],
   ["kreatif", "Kreatif"],
   ["kpi", "KPI"],
@@ -1088,6 +1091,72 @@ function Demographics() {
               {DEMO_WARNINGS.map((w) => <li key={w}>· {w}</li>)}
             </ul>
           </div>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- 6b. Gender gap (Hedef 2) ---------- */
+
+function GenderGap() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const [id, setId] = useState(GAP_CAUSES[3]!.id);
+  const c = GAP_CAUSES.find((x) => x.id === id) ?? GAP_CAUSES[0]!;
+  const W = "#E0598B";
+  const M = "#3D6BFF";
+  const Bar = ({ label, men, delay }: { label: string; men: number; delay: number }) => (
+    <div>
+      <p className="text-sm font-bold">{label}</p>
+      <div className="mt-1.5 flex h-9 overflow-hidden rounded-xl" style={{ background: C.bg }}>
+        <div className="flex items-center justify-start pl-3 text-xs font-bold text-white" style={{ width: seen ? `${men}%` : "50%", background: M, transition: `width 1.2s ${EASE} ${delay}ms` }}>Erkek</div>
+        <div className="flex flex-1 items-center justify-end pr-3 text-xs font-bold text-white" style={{ background: W }}>Kadın</div>
+      </div>
+    </div>
+  );
+  return (
+    <Band id="cinsiyet" tone="white" kicker={<Kick goal={2} text="Cinsiyet farkı" page="s.8–10" />} title="Reklam erkeğe gidiyor, satış kadından geliyor. Kampanyayı değiştirmeden önce nedenini bulmak gerek.">
+      <div ref={ref} className="grid gap-8 lg:grid-cols-[0.9fr_1.3fr]">
+        <div>
+          <div className="space-y-4">
+            <Bar label="Meta reklam gösterimi" men={66} delay={0} />
+            <Bar label="Mağaza müşterisi" men={34} delay={300} />
+          </div>
+          <p className="mt-2 text-xs" style={{ color: C.muted }}>Temsili çizim: yalnız yönü gösterir, gerçek oranlar paylaşılmıyor.</p>
+          <div className="mt-6 rounded-2xl p-4" style={{ background: C.bg }}>
+            <p className="text-sm font-bold">Kolay cevap: “Kadınlara yönelik kampanya yapalım.”</p>
+            <p className="mt-1 text-sm" style={{ color: C.muted }}>
+              Fark hedeflemeden değil de ölçümden ya da haneden geliyorsa bu kampanya satışı artırmaz. Sıra: önce veri ve hane kontrol edilir, kampanya ancak fark gerçekse değişir.
+            </p>
+          </div>
+        </div>
+        <div>
+          <Label>Beş olası neden · birini seç</Label>
+          <ol className="mt-3 grid gap-1.5">
+            {GAP_CAUSES.map((x, i) => {
+              const on = x.id === id;
+              return (
+                <li key={x.id}>
+                  <button
+                    onClick={() => setId(x.id)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors"
+                    style={on ? { background: C.ink, color: "#fff" } : { background: C.bg }}
+                  >
+                    <span className="text-lg font-extrabold" style={{ ...display, color: C.accent }}>{i + 1}</span>
+                    {x.cause}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <dl key={c.id} className="cfade mt-4 grid gap-3 sm:grid-cols-3">
+            {([["Nasıl kontrol edilir", c.check], ["Doğruysa", c.ifTrue], ["Ne yaparız", c.action]] as const).map(([l, v]) => (
+              <div key={l} className="rounded-xl border p-3" style={{ borderColor: C.line }}>
+                <dt className="text-xs font-bold uppercase tracking-wider" style={{ color: C.accent }}>{l}</dt>
+                <dd className="mt-1 text-sm leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </Band>
