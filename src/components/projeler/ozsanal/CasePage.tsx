@@ -171,7 +171,7 @@ export function CasePage() {
       <footer className="mx-auto max-w-6xl px-5 py-10 text-sm sm:px-8" style={{ color: C.muted }}>
         <a href="/projeler" className="font-semibold hover:underline" style={{ color: C.ink }}>QualiFi Lab projesi</a>
         <p className="mt-2 max-w-3xl">
-          Çalışma taslağıdır. Özşanal'ın gerçek müşteri ve reklam verileri burada yer almaz; örnekler, kodlar, kişiler ve simülasyon değerleri kurgusaldır.
+          Çalışma taslağıdır. [Sansürlendi] firmasının gerçek müşteri ve reklam verileri burada yer almaz; örnekler, kodlar, kişiler ve simülasyon değerleri kurgusaldır.
         </p>
       </footer>
     </main>
@@ -282,7 +282,7 @@ function Hero() {
           </a>
         </header>
         <div className="flex min-h-[80vh] flex-col justify-center pb-12 pt-2">
-          <p className="cfade text-sm font-bold" style={{ color: C.accent, ...d(0) }}>Özşanal Innovation Lab · Dijital temas → mağaza satışı</p>
+          <p className="cfade text-sm font-bold" style={{ color: C.accent, ...d(0) }}>[Sansürlendi] Innovation Lab · Dijital temas → mağaza satışı</p>
           <h1 className="cfade mt-4 max-w-4xl text-5xl font-extrabold leading-[1] sm:text-6xl" style={{ ...display, ...d(120) }}>
             Hangi dijital temas, hangi nitelikli başvuruya ve hangi mağaza satışına katkı sağladı?
           </h1>
@@ -1094,7 +1094,7 @@ function Demographics() {
             {Line({ vals: meta, color: "#6B8CFF", delay: 0, label: "Meta gösterimi", peak: 1 })}
             {Line({ vals: store, color: C.accent, delay: 500, label: "Mağaza müşterisi", peak: 3 })}
           </svg>
-          <p className="mt-1 text-xs opacity-50">Temsili eğri: yalnız yönü gösterir. Özşanal rakamları burada yayımlanmaz.</p>
+          <p className="mt-1 text-xs opacity-50">Temsili eğri: yalnız yönü gösterir. [Sansürlendi] rakamları burada yayımlanmaz.</p>
         </div>
         <div className="space-y-5">
           <div className="overflow-hidden rounded-2xl" style={{ background: C.ink2 }}>
@@ -1436,7 +1436,7 @@ function ResearchAreas() {
           </div>
         </dl>
       </div>
-      <p className="mt-6 text-xs opacity-50">Bu bölüm Özşanal brifinin parçası değildir; vaka sonrası araştırma önerileridir.</p>
+      <p className="mt-6 text-xs opacity-50">Bu bölüm [Sansürlendi] brifinin parçası değildir; vaka sonrası araştırma önerileridir.</p>
     </Band>
   );
 }

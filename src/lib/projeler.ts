@@ -63,7 +63,7 @@ export const LAB_PROJECTS: LabProject[] = [
     unlisted: true,
     name: "CASE #001",
     kind: "Vaka çalışması · Ölçüm tasarımı",
-    tagline: "Özşanal için: reklam gösteriminden mağaza satışına, form doldurmayan müşteri de dahil ölçülebilir yolculuk.",
+    tagline: "[Sansürlendi] için: reklam gösteriminden mağaza satışına, form doldurmayan müşteri de dahil ölçülebilir yolculuk.",
     stage: "İlerleme: çerçeve ve senaryolar",
     lang: "tr",
     paths: [""],
