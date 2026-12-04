@@ -23,7 +23,7 @@ const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)] as T;
 const randomName = () => `${pick(ADJ)} ${pick(ANIMAL)}`;
 
 const ERRORS: Record<string, string> = {
-  personal_data_not_allowed: "E-posta ya da telefon numarası paylaşma; yorumlar herkese açık.",
+  personal_data_not_allowed: "E-posta ya da telefon numarası paylaşma; yorumlar yöneticiye özel.",
   links_not_allowed: "Yorumlara bağlantı eklenemiyor.",
   invalid_name: "İsimde harf, rakam, emoji ve boşluk kullanabilirsin.",
   rate_limited: "Kısa sürede çok yorum gönderildi. Birkaç dakika sonra tekrar dene.",
@@ -345,7 +345,7 @@ function Composer({ sectionId, onSent }: { sectionId: string; onSent: () => void
       />
       {error ? <p role="alert" className="mt-1 text-xs font-semibold" style={{ color: "#C0392B" }}>{error}</p> : null}
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-[11px] leading-snug" style={{ color: MUTED }}>Gerçek adın gerekmiyor. Yorumun hemen herkese açık görünür.</p>
+        <p className="text-[11px] leading-snug" style={{ color: MUTED }}>Gerçek adın gerekmiyor. Yorumun yalnız yöneticiye görünür.</p>
         <button
           type="submit"
           disabled={busy || body.trim().length < 2}

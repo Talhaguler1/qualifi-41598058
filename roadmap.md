@@ -7,3 +7,7 @@
 - [x] Test submission, reload, status, CSV, and unauthorized access with designated temporary accounts.
 - [x] Record results and commit; do not publish.
 - [x] Belge okumada daha ucuz model (gpt-6-luna), PDF girdisi canlı doğrulama
+
+## Private case access
+- [ ] Restrict existing case URL and content delivery to verified admins; preserve interactions and conceal comments.
+- [ ] Test authorization and browser access; commit without publishing.

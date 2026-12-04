@@ -45,7 +45,7 @@ export interface DemoActivityRow {
   created_at: string;
 }
 
-export async function requireAdmin(request: Request, deps: AccountsDeps): Promise<AuthUser> {
+export async function requireAdmin(request: Request, deps: Pick<AccountsDeps, "getUser" | "hasAdminRole">): Promise<AuthUser> {
   const match = /^Bearer ([^\s]{1,8192})$/.exec(request.headers.get("Authorization") ?? "");
   if (!match?.[1]) throw new AccountsError(401, "authentication_required");
   const origin = request.headers.get("Origin");

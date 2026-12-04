@@ -61,6 +61,7 @@ import { Route as ProjelerOzsanalCase001SitemapDotxmlRouteImport } from './route
 import { Route as ProjelerSpotraIndexRouteImport } from './routes/projeler/spotra/index'
 import { Route as ProjelerSpotraSitemapDotxmlRouteImport } from './routes/projeler/spotra/sitemap[.]xml'
 import { Route as ApiAdminLeadsExportRouteImport } from './routes/api/admin/leads/export'
+import { Route as ApiPublicAdminCaseRouteImport } from './routes/api/public/admin/case'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -343,6 +344,11 @@ const ApiAdminLeadsExportRoute = ApiAdminLeadsExportRouteImport.update({
   path: '/export',
   getParentRoute: () => ApiAdminLeadsRoute,
 } as any)
+const ApiPublicAdminCaseRoute = ApiPublicAdminCaseRouteImport.update({
+  id: '/api/public/admin/case',
+  path: '/api/public/admin/case',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -467,6 +473,7 @@ export interface FileRoutesByFullPath {
   '/projeler/ozsanal-case001/': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
+  '/api/public/admin/case': typeof ApiPublicAdminCaseRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -533,6 +540,7 @@ export interface FileRoutesByTo {
   '/projeler/ozsanal-case001': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
+  '/api/public/admin/case': typeof ApiPublicAdminCaseRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -600,6 +608,7 @@ export interface FileRoutesById {
   '/projeler/ozsanal-case001/': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
   '/api/admin/leads/export': typeof ApiAdminLeadsExportRoute
+  '/api/public/admin/case': typeof ApiPublicAdminCaseRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -668,6 +677,7 @@ export interface FileRouteTypes {
     | '/projeler/ozsanal-case001/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
+    | '/api/public/admin/case'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -734,6 +744,7 @@ export interface FileRouteTypes {
     | '/projeler/ozsanal-case001'
     | '/projeler/spotra'
     | '/api/admin/leads/export'
+    | '/api/public/admin/case'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -800,6 +811,7 @@ export interface FileRouteTypes {
     | '/projeler/ozsanal-case001/'
     | '/projeler/spotra/'
     | '/api/admin/leads/export'
+    | '/api/public/admin/case'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -866,6 +878,7 @@ export interface RootRouteChildren {
   ProjelerNefesIndexRoute: typeof ProjelerNefesIndexRoute
   ProjelerOzsanalCase001IndexRoute: typeof ProjelerOzsanalCase001IndexRoute
   ProjelerSpotraIndexRoute: typeof ProjelerSpotraIndexRoute
+  ApiPublicAdminCaseRoute: typeof ApiPublicAdminCaseRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -1246,6 +1259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLeadsExportRouteImport
       parentRoute: typeof ApiAdminLeadsRoute
     }
+    '/api/public/admin/case': {
+      id: '/api/public/admin/case'
+      path: '/api/public/admin/case'
+      fullPath: '/api/public/admin/case'
+      preLoaderRoute: typeof ApiPublicAdminCaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1399,6 +1419,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjelerNefesIndexRoute: ProjelerNefesIndexRoute,
   ProjelerOzsanalCase001IndexRoute: ProjelerOzsanalCase001IndexRoute,
   ProjelerSpotraIndexRoute: ProjelerSpotraIndexRoute,
+  ApiPublicAdminCaseRoute: ApiPublicAdminCaseRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

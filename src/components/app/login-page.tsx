@@ -3,7 +3,7 @@ import { ArrowRight, KeyRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Brand } from "@/components/demo/shared";
 
-export function LoginPage() {
+export function LoginPage({ onSignedIn }: { onSignedIn?: () => void } = {}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,8 @@ export function LoginPage() {
       setMessage({ tone: "error", text: "E-posta veya şifre hatalı. Davet bağlantısıyla şifrenizi belirlediyseniz tekrar deneyin ya da aşağıdan yeni bağlantı isteyin." });
       return;
     }
-    window.location.assign("/app");
+    if (onSignedIn) onSignedIn();
+    else window.location.assign("/app");
   };
 
   const reset = async () => {
