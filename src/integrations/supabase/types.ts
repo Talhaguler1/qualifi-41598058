@@ -239,6 +239,40 @@ export type Database = {
           },
         ]
       }
+      qualifi_section_comments: {
+        Row: {
+          author_name: string | null
+          body: string
+          created_at: string
+          hidden: boolean
+          id: string
+          page_id: string
+          section_id: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string | null
+          body: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          page_id: string
+          section_id: string
+          session_id: string
+        }
+        Update: {
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          page_id?: string
+          section_id?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
       qualifi_whatsapp_messages: {
         Row: {
           ai_summary: string | null
