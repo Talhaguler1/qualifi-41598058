@@ -17,11 +17,15 @@ const AVATAR = ["#FF5A36", "#0F9D8A", "#6C5CE7", "#E1A21B", "#2D7FF9", "#C0392B"
 const NAME_MAX = 40;
 const BODY_MAX = 600;
 const SESSION_KEY = "qf_comment_session";
+const ADJ = ["Meraklı", "Uykucu", "Neşeli", "Sakin", "Telaşlı", "Gizemli", "Cesur", "Dalgın", "Hevesli", "Utangaç", "Kurnaz", "Tombul"];
+const ANIMAL = ["Porsuk", "Kirpi", "Baykuş", "Sincap", "Penguen", "Tilki", "Kaplumbağa", "Ahtapot", "Panda", "Lama", "Kedi", "Martı"];
+const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)] as T;
+const randomName = () => `${pick(ADJ)} ${pick(ANIMAL)}`;
 
 const ERRORS: Record<string, string> = {
   personal_data_not_allowed: "E-posta ya da telefon numarası paylaşma; yorumlar herkese açık.",
   links_not_allowed: "Yorumlara bağlantı eklenemiyor.",
-  invalid_name: "İsimde yalnızca harf ve boşluk kullan.",
+  invalid_name: "İsimde harf, rakam, emoji ve boşluk kullanabilirsin.",
   rate_limited: "Kısa sürede çok yorum gönderildi. Birkaç dakika sonra tekrar dene.",
   invalid_fields: "Yorum en az 2 karakter olmalı.",
 };
@@ -94,8 +98,10 @@ function hue(name: string | null) {
 }
 function initials(name: string | null) {
   if (!name) return "?";
-  const p = name.trim().split(/\s+/);
-  return ((p[0]?.[0] ?? "") + (p.length > 1 ? (p[p.length - 1]?.[0] ?? "") : "")).toLocaleUpperCase("tr");
+  const words = name.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  const first = (w?: string) => (w ? Array.from(w).find((ch) => /[\p{L}\p{N}]/u.test(ch)) ?? "" : "");
+  const out = (first(words[0]) + (words.length > 1 ? first(words[words.length - 1]) : "")).toLocaleUpperCase("tr");
+  return out || Array.from(name.trim())[0] || "?";
 }
 function Avatar({ name, size = 28, ring }: { name: string | null; size?: number; ring?: string }) {
   return (
@@ -306,12 +312,22 @@ function Composer({ sectionId, onSent }: { sectionId: string; onSent: () => void
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={NAME_MAX}
-          placeholder="Adın (boş bırakırsan anonim)"
-          aria-label="Adın, isteğe bağlı"
-          autoComplete="name"
+          placeholder="Bir isim uydur ya da boş bırak"
+          aria-label="Görünecek isim, isteğe bağlı"
+          autoComplete="off"
           className="min-w-0 flex-1 rounded-lg border px-3 py-1.5 text-sm outline-none focus:border-[#FF5A36]"
           style={{ borderColor: LINE }}
         />
+        <button
+          type="button"
+          onClick={() => setName(randomName())}
+          title="Rastgele isim"
+          aria-label="Rastgele isim üret"
+          className="shrink-0 rounded-lg border px-2.5 py-1.5 text-sm transition-transform active:scale-90"
+          style={{ borderColor: LINE }}
+        >
+          🎲
+        </button>
       </div>
       <label className="sr-only" aria-hidden>
         Web sitesi
@@ -329,7 +345,7 @@ function Composer({ sectionId, onSent }: { sectionId: string; onSent: () => void
       />
       {error ? <p role="alert" className="mt-1 text-xs font-semibold" style={{ color: "#C0392B" }}>{error}</p> : null}
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-[11px] leading-snug" style={{ color: MUTED }}>Yorumun hemen herkese açık görünür. E-posta ya da telefon yazma.</p>
+        <p className="text-[11px] leading-snug" style={{ color: MUTED }}>Gerçek adın gerekmiyor. Yorumun hemen herkese açık görünür.</p>
         <button
           type="submit"
           disabled={busy || body.trim().length < 2}

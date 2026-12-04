@@ -28,7 +28,7 @@ export const commentSchema = z
       .string()
       .trim()
       .max(COMMENT_NAME_MAX)
-      .regex(/^[\p{L}\p{M} .'-]*$/u, "invalid_name")
+      .regex(/^[\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d\ufe0f .,'!?&_-]*$/u, "invalid_name")
       .optional()
       .nullable(),
     body: z.string().trim().min(2).max(COMMENT_BODY_MAX),

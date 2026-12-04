@@ -39,9 +39,11 @@ describe("section comments", () => {
     expect(await err(await handlePostComment(post({ ...base, body: "bakın https://spam.example" }), s))).toBe("links_not_allowed");
     expect(rows).toHaveLength(0);
   });
-  it("rejects a name with digits or symbols", async () => {
-    const { s } = store();
-    expect(await err(await handlePostComment(post({ ...base, author_name: "bot123" }), s))).toBe("invalid_name");
+  it("accepts playful names but not markup", async () => {
+    const { s, rows } = store();
+    expect((await handlePostComment(post({ ...base, author_name: "Uykucu Porsuk 42 🦡" }), s)).status).toBe(201);
+    expect(rows[0]?.author_name).toBe("Uykucu Porsuk 42 🦡");
+    expect(await err(await handlePostComment(post({ ...base, author_name: "<b>x</b>" }), s))).toBe("invalid_name");
   });
   it("rejects extra fields and long bodies", async () => {
     const { s } = store();
