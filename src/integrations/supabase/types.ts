@@ -32,6 +32,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           confidence?: number | null
@@ -89,6 +90,7 @@ export type Database = {
           tenant: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -122,16 +124,17 @@ export type Database = {
           id: string
           locale: string
           page_id: string
-          properties: Json
+          properties: NonNullable<Json>
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
           id: string
           locale: string
           page_id: string
-          properties?: Json
+          properties?: NonNullable<Json>
           visitor_id: string
         }
         Update: {
@@ -140,7 +143,7 @@ export type Database = {
           id?: string
           locale?: string
           page_id?: string
-          properties?: Json
+          properties?: NonNullable<Json>
           visitor_id?: string
         }
         Relationships: []
@@ -166,6 +169,7 @@ export type Database = {
           utm_source: string | null
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           analytics_consent?: boolean
           campaign_id?: string | null
@@ -214,6 +218,7 @@ export type Database = {
           event: string
           lead_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -255,6 +260,7 @@ export type Database = {
           user_id: string
           wa_message_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           body: string
@@ -316,6 +322,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -343,6 +350,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: string
           user_id: string
@@ -358,8 +366,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      qualifi_delete_my_workspace: { Args: never; Returns: Json }
-      qualifi_is_admin: { Args: never; Returns: boolean }
+      qualifi_delete_my_workspace: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      qualifi_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       qualifi_save_lead: { Args: { p: Json }; Returns: Json }
     }
     Enums: {
