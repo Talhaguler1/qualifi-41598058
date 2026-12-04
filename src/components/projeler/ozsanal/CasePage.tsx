@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LabMark } from "../logos";
+import { CommentsProvider, SectionBubble } from "./Comments";
 import {
   ALT_PLAN,
   CODE_CONTROLS,
@@ -113,7 +114,7 @@ function useSlideKeys() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest("[data-comments]"))) return;
       const fwd = (e.key === " " && !e.shiftKey) || e.key === "PageDown" || e.key === "ArrowDown";
       const back = (e.key === " " && e.shiftKey) || e.key === "PageUp" || e.key === "ArrowUp";
       if (!fwd && !back) return;
@@ -148,6 +149,7 @@ export function CasePage() {
   return (
     <main lang="tr" className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: "'Onest Variable', system-ui, sans-serif" }}>
       <style>{MOTION_CSS}</style>
+      <CommentsProvider pageId="ozsanal-case001" sections={NAV}>
       <Hero />
       <Story />
       <Journey />
@@ -165,6 +167,7 @@ export function CasePage() {
       <Verify />
       <ResearchAreas />
       <Progress />
+      </CommentsProvider>
       <footer className="mx-auto max-w-6xl px-5 py-10 text-sm sm:px-8" style={{ color: C.muted }}>
         <a href="/projeler" className="font-semibold hover:underline" style={{ color: C.ink }}>QualiFi Lab projesi</a>
         <p className="mt-2 max-w-3xl">
@@ -182,7 +185,8 @@ type Tone = "dark" | "light" | "white";
 function Band({ id, tone = "light", kicker, title, children }: { id: string; tone?: Tone; kicker: ReactNode; title: string; children: ReactNode }) {
   const style = tone === "dark" ? { background: C.ink, color: C.bg } : tone === "white" ? { background: C.white } : undefined;
   return (
-    <section id={id} data-slide className="flex min-h-screen items-center" style={style}>
+    <section id={id} data-slide className="relative flex min-h-screen items-center" style={style}>
+      <SectionBubble id={id} dark={tone === "dark"} />
       <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
         <Reveal>
           <p className="text-sm font-bold" style={{ color: C.accent }}>{kicker}</p>

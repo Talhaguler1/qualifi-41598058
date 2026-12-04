@@ -22,6 +22,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TrRouteImport } from './routes/tr'
 import { Route as AdminFinansRouteImport } from './routes/admin/finans'
 import { Route as AdminLeadsRouteImport } from './routes/admin/leads'
+import { Route as ApiCommentsRouteImport } from './routes/api/comments'
 import { Route as ApiConfigRouteImport } from './routes/api/config'
 import { Route as ApiDemoInteractionsRouteImport } from './routes/api/demo-interactions'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
@@ -136,6 +137,11 @@ const AdminFinansRoute = AdminFinansRouteImport.update({
 const AdminLeadsRoute = AdminLeadsRouteImport.update({
   id: '/admin/leads',
   path: '/admin/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCommentsRoute = ApiCommentsRouteImport.update({
+  id: '/api/comments',
+  path: '/api/comments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConfigRoute = ApiConfigRouteImport.update({
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/api/comments': typeof ApiCommentsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
@@ -487,6 +494,7 @@ export interface FileRoutesByTo {
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/api/comments': typeof ApiCommentsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
@@ -553,6 +561,7 @@ export interface FileRoutesById {
   '/tr': typeof TrRoute
   '/admin/finans': typeof AdminFinansRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/api/comments': typeof ApiCommentsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
@@ -620,6 +629,7 @@ export interface FileRouteTypes {
     | '/tr'
     | '/admin/finans'
     | '/admin/leads'
+    | '/api/comments'
     | '/api/config'
     | '/api/demo-interactions'
     | '/api/events'
@@ -685,6 +695,7 @@ export interface FileRouteTypes {
     | '/tr'
     | '/admin/finans'
     | '/admin/leads'
+    | '/api/comments'
     | '/api/config'
     | '/api/demo-interactions'
     | '/api/events'
@@ -750,6 +761,7 @@ export interface FileRouteTypes {
     | '/tr'
     | '/admin/finans'
     | '/admin/leads'
+    | '/api/comments'
     | '/api/config'
     | '/api/demo-interactions'
     | '/api/events'
@@ -816,6 +828,7 @@ export interface RootRouteChildren {
   TrRoute: typeof TrRoute
   AdminFinansRoute: typeof AdminFinansRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
+  ApiCommentsRoute: typeof ApiCommentsRoute
   ApiConfigRoute: typeof ApiConfigRoute
   ApiDemoInteractionsRoute: typeof ApiDemoInteractionsRoute
   ApiEventsRoute: typeof ApiEventsRoute
@@ -958,6 +971,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/leads'
       fullPath: '/admin/leads'
       preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/comments': {
+      id: '/api/comments'
+      path: '/api/comments'
+      fullPath: '/api/comments'
+      preLoaderRoute: typeof ApiCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/config': {
@@ -1339,6 +1359,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrRoute: TrRoute,
   AdminFinansRoute: AdminFinansRoute,
   AdminLeadsRoute: AdminLeadsRoute,
+  ApiCommentsRoute: ApiCommentsRoute,
   ApiConfigRoute: ApiConfigRoute,
   ApiDemoInteractionsRoute: ApiDemoInteractionsRoute,
   ApiEventsRoute: ApiEventsRoute,
