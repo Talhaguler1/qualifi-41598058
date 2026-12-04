@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { projectHead } from "@/components/projeler/ProjectPage";
 import { LabMark } from "@/components/projeler/logos";
-import { LAB_PROJECTS } from "@/lib/projeler";
+import { LISTED_LAB_PROJECTS } from "@/lib/projeler";
 
 const TITLE = "QualiFi Lab | Projeler";
 const DESC = "QualiFi Lab'de geliştirilen projeler: her biri kendi markası ve yol haritasıyla, fikirden ürüne.";
@@ -27,7 +27,7 @@ function LabIndex() {
         </p>
 
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {LAB_PROJECTS.map((p) => (
+          {LISTED_LAB_PROJECTS.map((p) => (
             <li key={p.slug}>
               <a
                 href={`/projeler/${p.slug}`}

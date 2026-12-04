@@ -6,6 +6,9 @@ const TITLE = "CASE #001 | Reklamdan mağaza satışına ölçüm";
 const DESC = "Özşanal Innovation Lab CASE #001 için hazırlanan çalışma: reklam gösteriminden mağaza satışına müşteri yolculuğunu, form doldurmayan müşteriyi de kapsayacak şekilde ölçmek.";
 
 export const Route = createFileRoute("/projeler/ozsanal-case001/")({
-  head: () => projectHead(TITLE, DESC),
+  head: () => {
+    const head = projectHead(TITLE, DESC);
+    return { ...head, meta: [...head.meta, { name: "robots", content: "noindex, nofollow" }] };
+  },
   component: CasePage,
 });

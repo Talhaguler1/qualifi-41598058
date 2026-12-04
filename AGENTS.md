@@ -69,3 +69,4 @@ use the editor.
 - Demo interactions are written only by `/api/demo-interactions` (service role after validation, PII rejection, per-session rate limit); browsers never write that table. Why: untrusted anonymous input.
 - Document extraction runs only in `/api/workspace/extract` (owner verified from bearer, service role after ownership check); AI calls go through Lovable AI Gateway Responses with logic in `workspace-extract.server.ts` and injectable deps. Why: keeps the key server-side and logic testable.
 - New public tables must REVOKE the default anon/authenticated table rights and grant only what policies need (column-level UPDATE where fields are restricted). Why: default privileges grant ALL.
+- Use LISTED_LAB_PROJECTS for project discovery and sitemaps; keep unlisted entries in LAB_PROJECTS for direct URL lookup. Why: one visibility flag prevents hidden projects leaking through other lists.

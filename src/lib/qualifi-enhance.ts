@@ -3,7 +3,7 @@
 // is connected: home ⇄ demo ⇄ sign-up ⇄ sign-in ⇄ panel. Business and bank home pages get
 // the new hero; the broken "upload your own contract" option and outdated promises go away.
 
-import { LAB_PROJECTS } from "./projeler";
+import { LISTED_LAB_PROJECTS } from "./projeler";
 
 const ARROW = '<svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
 
@@ -116,7 +116,7 @@ const LAB_LINES: Record<string, { tr: string; en: string }> = {
 };
 
 function labBand(tr: boolean): string {
-  const cards = LAB_PROJECTS.map((p) => {
+  const cards = LISTED_LAB_PROJECTS.map((p) => {
     const line = LAB_LINES[p.slug] ?? { tr: p.kind, en: p.kind };
     return `<a class="lab-card" href="/projeler/${p.slug}"><i style="background:${p.colors.accent}"></i><strong>${p.name}</strong><span>${tr ? line.tr : line.en}</span></a>`;
   }).join("");

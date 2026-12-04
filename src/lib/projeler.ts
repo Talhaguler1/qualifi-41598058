@@ -10,6 +10,8 @@ export type LabProject = {
   tagline: string;
   stage: string;
   lang: "tr" | "en";
+  /** Unlisted projects remain available at their direct URL only. */
+  unlisted?: boolean;
   /** Paths under /projeler/<slug> listed in that project's own sitemap. "" is the project page. */
   paths: string[];
   colors: { bg: string; fg: string; accent: string };
@@ -58,6 +60,7 @@ export const LAB_PROJECTS: LabProject[] = [
   },
   {
     slug: "ozsanal-case001",
+    unlisted: true,
     name: "CASE #001",
     kind: "Vaka çalışması · Ölçüm tasarımı",
     tagline: "Özşanal için: reklam gösteriminden mağaza satışına, form doldurmayan müşteri de dahil ölçülebilir yolculuk.",
@@ -78,6 +81,8 @@ export const LAB_PROJECTS: LabProject[] = [
   },
 ];
 
+export const LISTED_LAB_PROJECTS = LAB_PROJECTS.filter((project) => !project.unlisted);
+
 export function labProject(slug: string): LabProject {
   const p = LAB_PROJECTS.find((x) => x.slug === slug);
   if (!p) throw new Error(`Unknown lab project: ${slug}`);
@@ -91,13 +96,14 @@ export function urlsetXml(origin: string, paths: string[]): string {
 
 /** Sitemaps referenced from the /sitemap.xml index: QualiFi itself, the lab hub, then one per project. */
 export function sitemapIndexXml(origin: string): string {
-  const maps = ["/sitemap-qualifi.xml", "/projeler/sitemap.xml", ...LAB_PROJECTS.map((p) => `/projeler/${p.slug}/sitemap.xml`)];
+  const maps = ["/sitemap-qualifi.xml", "/projeler/sitemap.xml", ...LISTED_LAB_PROJECTS.map((p) => `/projeler/${p.slug}/sitemap.xml`)];
   const items = maps.map((m) => `  <sitemap><loc>${origin}${m}</loc></sitemap>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>\n`;
 }
 
 export function projectSitemapXml(origin: string, slug: string): string {
-  return urlsetXml(origin, labProject(slug).paths.map((p) => `/projeler/${slug}${p}`));
+  const project = labProject(slug);
+  return urlsetXml(origin, project.unlisted ? [] : project.paths.map((p) => `/projeler/${slug}${p}`));
 }
 
 export function xmlResponse(body: string): Response {

@@ -32,7 +32,7 @@ import { BANK_COPY } from "@/lib/site/bank-copy";
 import { PilotForm } from "./pilot-form";
 import { EmailCapture } from "./email-capture";
 import { Pricing } from "./pricing";
-import { LAB_PROJECTS } from "@/lib/projeler";
+import { LISTED_LAB_PROJECTS } from "@/lib/projeler";
 import { HeroVisual } from "./visuals";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -712,7 +712,7 @@ function LabProjects({ lang }: { lang: SiteLang }) {
           </a>
         </div>
         <ul className="lab-strip__grid">
-          {LAB_PROJECTS.map((p) => (
+          {LISTED_LAB_PROJECTS.map((p) => (
             <li key={p.slug}>
               <a href={`/projeler/${p.slug}`} className="lab-strip__card">
                 <i style={{ background: p.colors.accent }} aria-hidden="true" />
