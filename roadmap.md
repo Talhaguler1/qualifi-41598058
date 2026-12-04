@@ -9,5 +9,6 @@
 - [x] Belge okumada daha ucuz model (gpt-6-luna), PDF girdisi canlı doğrulama
 
 ## Private case access
-- [ ] Restrict existing case URL and content delivery to verified admins; preserve interactions and conceal comments.
-- [ ] Test authorization and browser access; commit without publishing.
+- [x] Restrict existing case URL and content delivery to the verified owner-admin; preserve interactions and conceal comments.
+- [x] Test authorization, anonymous/non-admin browser denial and private rendering; commit without publishing.
+- [ ] Verify owner's actual signed-in content delivery (owner-account test permission declined).

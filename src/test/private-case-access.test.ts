@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { withPrivateCaseAccess, type CaseAuthDeps } from "@/lib/private-case.server";
+import { withPrivateCaseAccess, PRIVATE_CASE_OWNER_ID, type CaseAuthDeps } from "@/lib/private-case.server";
 
-const admin = { id: "owner", email_confirmed_at: "2026-12-04", app_metadata: { qualifi_admin: true } };
+const admin = { id: PRIVATE_CASE_OWNER_ID, email_confirmed_at: "2026-12-04", app_metadata: { qualifi_admin: true } };
 const request = (token = "valid") => new Request("https://qualifilab.com/api/public/admin/case", { method: "POST", ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}) });
 const deps = (): CaseAuthDeps => ({ getUser: vi.fn().mockResolvedValue(admin), hasAdminRole: vi.fn().mockResolvedValue(true) });
 const content = () => Promise.resolve(new Response("private-case-content"));
@@ -33,6 +33,12 @@ describe("admin-only private case and comments", () => {
   it("requires a confirmed email", async () => {
     const d = deps(); d.getUser = vi.fn().mockResolvedValue({ ...admin, email_confirmed_at: null });
     expect((await withPrivateCaseAccess(request(), d, content)).status).toBe(403);
+  });
+  it("denies another administrator because the case is owner-only", async () => {
+    const d = deps(); d.getUser = vi.fn().mockResolvedValue({ ...admin, id: "another-admin" });
+    const load = vi.fn(content);
+    expect((await withPrivateCaseAccess(request(), d, load)).status).toBe(403);
+    expect(load).not.toHaveBeenCalled();
   });
   it("delivers content only after verifying the administrator and never caches it", async () => {
     const response = await withPrivateCaseAccess(request(), deps(), content);

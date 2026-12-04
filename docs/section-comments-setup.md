@@ -1,7 +1,9 @@
 # Section comments
 
-Public, anonymous-or-named comments on page sections. First used on
-`/projeler/ozsanal-case001`. Comments publish at once; the owner hides one by
+Owner-only, anonymous-or-named comments on private page sections. First used on
+`/projeler/ozsanal-case001`. The API requires remote Auth, confirmed email,
+protected admin role and the existing owner identity before reads or writes.
+Comments publish to the private owner view at once; the owner hides one by
 setting `hidden = true` in the table.
 
 - API: `src/routes/api/comments.ts` (GET list, POST new), logic in
