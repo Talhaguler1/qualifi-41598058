@@ -35,7 +35,7 @@ export type Persona = {
 export const PERSONAS: Persona[] = [
   {
     id: "murat", name: "Murat, 45", product: "Dizüstü bilgisayar", color: "#0F9D8A", phoneOnly: "kurulur",
-    why: "Formdaki ve kasadaki telefon aynı", fix: "A1 ya da A2 yeterli",
+    why: "Formdaki ve kasadaki telefon aynı", fix: "Bugünkü telefon eşleşmesi yeter",
     steps: [
       [1, "1. gün", "Meta reklamını görür"],
       [3, "1. gün", "Sayfaya gelir"],
@@ -47,7 +47,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "zeynep", name: "Zeynep, 27", product: "Kahve makinesi", color: "#3D6BFF", phoneOnly: "kopar",
-    why: "Formda, WhatsApp'ta ve kasada farklı numaralar", fix: "A1 mağaza sorgusu · A2 kural seti (e-posta + ad)",
+    why: "Formda, WhatsApp'ta ve kasada farklı numaralar", fix: "A1 kasada sorgu · A2 ad + e-posta kuralı",
     steps: [
       [1, "1. gün", "Google arama reklamını görür"],
       [3, "1. gün", "Sayfaya gelir"],
@@ -113,8 +113,8 @@ export const PERSONAS: Persona[] = [
 
 export const MATRIX_ROWS: [label: string, a: string, b: string][] = [
   ["Temel yaklaşım", "Var olan alanlarla (başvuru ID, CRM ID, e-posta, telefon) kaydı ilişkilendirmek", "Başvuruya verilen tekil kodu satış anına taşımak"],
-  ["Müşteri davranışı", "Ek aksiyon gerekmez", "Kodu saklamak ve kasada göstermek"],
-  ["Operasyonel yük", "Arka planda kurallar ve denetim örneklemi", "Kasada personel doğrulaması"],
+  ["Müşteri davranışı", "Ek aksiyon yok (A1'de kasada adını söyler)", "Kodu saklamak ve kasada göstermek"],
+  ["Operasyonel yük", "A2 arka planda; A1 kasada sorgu", "Kasada kod doğrulaması"],
   ["Başlıca risk", "Yanlış ya da mükerrer eşleşme", "Kodun paylaşılması ya da kullanılmaması"],
   ["Entegrasyon", "CRM, T-Soft ve Nebim alan eşleşmesi", "Kod üretimi, doğrulama ekranı, Nebim kod alanı"],
 ];
@@ -151,12 +151,12 @@ export const SCENARIOS: Scenario[] = [
         ["A1", "Mağazada kayıt sorgulama: personel başvuruyu bulur, başvuru ID satışa yazılır"],
         ["A2", "Arka plan kural seti: en az iki alan (CRM ID, e-posta, ad soyad) otomatik eşleşir, personel adımı yok"],
       ],
-      unit: "Mağaza. Benzer mağazalar çiftlenir, her çiftten biri rastgele A1'e girer. A2 ve telefon yöntemi tüm satışlara geriye dönük uygulanır; A1 mağazalarındaki aynı satışlar üç yöntemle yan yana görülür.",
+      unit: "Mağaza. Benzer mağazalar çiftlenir, biri rastgele A1'e girer. A2 ve telefon yöntemi aynı satışlara geriye dönük uygulanır.",
       truth: "Denetim örneklemi: rastgele 200 satış, CRM ve kasa fişiyle elle doğrulanır",
       primary: "Kapsam: doğrulanmış gerçek bağların kaçını buluyor",
       guard: "Doğruluk (yanlış eşleşme); A1 için kasa süresi ve personel yükü",
-      volume: "En az 3 mağaza çifti, 4 hafta. 200 kayıtlık denetim, oranı en fazla 7 puan hata payıyla ölçer. Süre haftalık başvuru hacmi gelince netleşir.",
-      why: "Brif güvenilirlik ve uygulanabilirlik istiyor. A1 daha kesin ama mağazaya iş yükler; A2 iş yüklemez ama yanlış eşleşme riski taşır. Test bu takası sayıyla gösterir.",
+      volume: "En az 3 mağaza çifti, 4 hafta. 200 kayıtlık denetim, oranı en fazla 7 puan hata payıyla ölçer.",
+      why: "A1 daha kesin ama mağazaya iş yükler; A2 iş yüklemez ama yanlış eşleşme riski taşır. Test bu takası sayıyla gösterir.",
     },
   },
   {
@@ -169,12 +169,12 @@ export const SCENARIOS: Scenario[] = [
         ["B1", "SMS ile kod (%40): kasada personel kodu elle girer, kontrol karakteri yazım hatasını yakalar"],
         ["B2", "WhatsApp + cüzdan kartı (%40): kasada QR taranır, mağaza yakınında hatırlatma"],
       ],
-      unit: "Başvuru. Her geçerli T-Soft başvurusu rastgele bir kola atanır. Müşteri ve mağaza, kolun yalnız iletim biçimini görür.",
+      unit: "Başvuru. Her geçerli T-Soft başvurusu rastgele bir kola atanır.",
       truth: "Kasada okunan kod kesin bağdır. Kodsuz satışlar A kurallarıyla bağlanır, denetim örneklemiyle doğrulanır.",
-      primary: "Doğrulanmış eşleşme oranı: kodla ya da kuralla satışa bağlanan başvuru ÷ koldaki geçerli başvuru. İkincil: kasada kod okunma oranı",
-      guard: "Satışa dönüş oranı kollar arasında farklılaşmamalı (kod satışı bozmamalı); kasa süresi; kod paylaşımı ve hatalı giriş",
-      volume: "Her kolda yeterli satış birikene kadar sürer. Haftalık başvuru ve satış sayısı gelince gereken süre hesaplanır.",
-      why: "Kod her iki varyantta da var, bu yüzden başvuru düzeyinde rastgele bölme mümkün ve sonuç her kolda aynı biçimde ölçülür. Kodsuz kol, kodun ne kadar ek kapsam getirdiğini gösterir.",
+      primary: "Doğrulanmış eşleşme oranı: satışa bağlanan başvuru ÷ koldaki geçerli başvuru. İkincil: kod okunma oranı",
+      guard: "Satışa dönüş oranı kollar arasında değişmemeli; kasa süresi; kod paylaşımı",
+      volume: "Süre, haftalık başvuru ve satış sayısı gelince hesaplanır.",
+      why: "Kod iki varyantta da var; sonuç her kolda aynı biçimde ölçülür. Kodsuz kol, kodun getirdiği ek kapsamı gösterir.",
     },
   },
 ];
@@ -199,7 +199,7 @@ export const SHEETS: Sheet[] = [
   {
     id: "A1", group: "A", name: "Mağazada kayıt sorgulama", gap: "Kesin anahtar, personel adımıyla",
     problem: "Başvuru ile satış yalnız telefonla bağlanıyor; kasada farklı numara verilince bağ kopuyor (brif s.3).",
-    hypothesis: "Personel satıştan önce müşterinin başvurusunu ad ve telefonla sorgular, başvuru ID'yi satışa yazarsa bağ kesinleşir; ek iş yükü kabul edilebilir düzeyde kalır.",
+    hypothesis: "Personel başvuruyu adla sorgulayıp başvuru ID'yi satışa yazarsa bağ kesinleşir; ek iş yükü kabul edilebilir kalır.",
     flow: ["Temas", "T-Soft başvurusu", "CRM kaydı", "Kasada başvuru sorgusu", "Başvuru ID → Nebim satışı", "Doğrulama ve rapor"],
     fields: ["başvuru_id", "crm_musteri_id", "telefon (normalize)", "ad soyad", "personel_id", "sorgu zamanı"],
     systems: ["T-Soft", "CRM", "Kasa sorgu ekranı", "Nebim"],
@@ -209,14 +209,14 @@ export const SHEETS: Sheet[] = [
       ["Mükerrer başvuru", "Sorguda üç başvuru çıkar: personel ilk geçerli olanı seçer, diğerleri bağlanmaz."],
       ["İade / iptal", "İptalde başvuru ID bağı kaldırılır, net satıştan düşer."],
     ],
-    kpi: { name: "Sorgu ile bağlanan satış payı", num: "Başvuru ID yazılan satış", den: "Test mağazasındaki başvurulu müşteri satışı (denetimle)", src: "Kasa logu, Nebim, denetim", read: "Pay yüksek ve kasa süresi kabul edilebilirse A1 kazanır." },
-    risk: "Personelin sorguyu atlaması, yanlış kişiyi seçmesi; kasa ekranında kişisel veri görünürlüğü. Yetki, log, en az veri gösterimi.",
+    kpi: { name: "Sorgu ile bağlanan satış payı", num: "Başvuru ID yazılan satış", den: "Test mağazasındaki başvurulu müşteri satışı (denetimle)", src: "Kasa logu, Nebim, denetim", read: "Pay yüksek, kasa süresi kabul edilebilirse A1 kazanır." },
+    risk: "Personelin sorguyu atlaması ya da yanlış kişiyi seçmesi; ekranda kişisel veri. Yetki, log, en az veri.",
     decision: "Test mağazalarında A2 ile yan yana çalışır. Kazanırsa kalıcı kasa adımı olur.",
   },
   {
     id: "A2", group: "A", name: "Arka plan kural seti", gap: "Personel yok, iki alan şartı",
-    problem: "Kasada farklı numara verilince bağ kopuyor; mağazaya ek iş yüklemeden yakalamak gerekiyor.",
-    hypothesis: "Başvuru ve satış kayıtları en az iki alanla (CRM ID, e-posta, ad soyad, normalize telefon) arka planda eşleştirilirse kapsam artar, yanlış eşleşme telefon yönteminin üstüne çıkmaz.",
+    problem: "Farklı numara bağı koparıyor; bunu mağazaya iş yüklemeden yakalamak gerekiyor.",
+    hypothesis: "Kayıtlar arka planda en az iki alanla eşleştirilirse kapsam artar, yanlış eşleşme telefon yönteminin üstüne çıkmaz.",
     flow: ["T-Soft başvurusu", "CRM kaydı", "Nebim satışı", "Gece eşleştirme işi", "Denetim örneklemi", "Rapor"],
     fields: ["başvuru_id", "crm_musteri_id", "telefon (normalize)", "e-posta (normalize)", "ad soyad", "mağaza, tarih"],
     systems: ["T-Soft", "CRM", "Nebim", "Eşleştirme tablosu", "Denetim ekranı"],
@@ -227,13 +227,13 @@ export const SHEETS: Sheet[] = [
       ["İade / iptal", "İptal edilen satışın eşleşmesi iptal işaretlenir, net satıştan düşer."],
     ],
     kpi: { name: "Başvuru–satış eşleşme oranı", num: "Eşleşen geçerli başvuru", den: "Toplam geçerli başvuru", src: "T-Soft, CRM, Nebim", read: "Oran artarken denetimde doğruluk korunuyorsa kural seti benimsenir." },
-    risk: "Aynı isim, ortak telefon, hane içi alışveriş: tek benzer alanla atıf yapılmaz. İki alan şartı ve denetim örneklemi.",
-    decision: "Tüm mağazalarda geriye dönük çalışır. A1 kaybederse tek başına, kazanırsa A1'in kaçırdıklarını yakalayan katman olur.",
+    risk: "Aynı isim, ortak telefon, hane içi alışveriş. Tek alanla atıf yok; iki alan şartı ve denetim.",
+    decision: "Tüm mağazalarda geriye dönük çalışır; A1 kazansa da onun kaçırdıklarını yakalar.",
   },
   {
     id: "B1", group: "B", name: "SMS kodu, elle giriş", gap: "En basit iletim",
-    problem: "Başvuru ile satış arasında taşınan bir referans yok; mağazada farklı bilgi verilirse bağ kopuyor.",
-    hypothesis: "Başvurudan sonra SMS ile giden tekil kod kasada elle girildiğinde eşleşme kesinleşir; ek sistem gerektirmediği için hızlı kurulur.",
+    problem: "Başvurudan satışa taşınan bir referans yok; mağazada farklı bilgi verilince bağ kopuyor.",
+    hypothesis: "SMS ile giden kod kasada girilince eşleşme kesinleşir; ek sistem gerekmediği için hızlı kurulur.",
     flow: ["T-Soft başvurusu", "Tekil kod", "SMS", "Kasada elle giriş", "Nebim satışı", "İptal akışı"],
     fields: ["kod (6 karakter + kontrol)", "başvuru_id", "geçerlilik süresi", "durum: aktif / kullanıldı / iptal", "personel_id"],
     systems: ["T-Soft", "Kod servisi", "SMS sağlayıcı", "Kasa ekranı", "Nebim"],
@@ -250,7 +250,7 @@ export const SHEETS: Sheet[] = [
   {
     id: "B2", group: "B", name: "WhatsApp + cüzdan QR", gap: "Hatırlatmalı, taranan kod",
     problem: "SMS kodu unutulabiliyor; personelin elle girmesi zaman alıyor ve atlanabiliyor.",
-    hypothesis: "Kod WhatsApp ile gider, telefon cüzdanına kart olarak eklenir ve kasada QR taranırsa okunma oranı SMS'ten yüksek, kasa süresi kısa olur.",
+    hypothesis: "Kod WhatsApp ve cüzdan kartıyla gider, kasada QR taranırsa okunma oranı SMS'ten yüksek, kasa süresi kısa olur.",
     flow: ["T-Soft başvurusu", "Tekil kod", "WhatsApp + cüzdan kartı", "Mağaza yakınında hatırlatma", "Kasada QR tarama", "Nebim satışı"],
     fields: ["kod (QR + 6 karakter)", "başvuru_id", "WhatsApp mesaj ID", "durum", "personel_id"],
     systems: ["T-Soft", "Kod servisi", "WhatsApp Business API", "Apple / Google Wallet", "Kasa tarayıcısı", "Nebim"],
@@ -261,7 +261,7 @@ export const SHEETS: Sheet[] = [
       ["İade / iptal", "İptalde kod iptal olur, cüzdan kartı pasifleşir."],
     ],
     kpi: { name: "Kod okunma oranı", num: "Kasada taranan geçerli kod", den: "Koldan gelen eşleşmiş satış", src: "Kod tablosu, Nebim", read: "B1'den yüksekse ve kasa süresi kısaysa B2 kazanır." },
-    risk: "WhatsApp verisi yurt dışında tutulabilir (KVKK aktarım değerlendirmesi); ekran görüntüsüyle paylaşım (tek kullanım); kasada tarayıcı ihtiyacı.",
+    risk: "WhatsApp verisi yurt dışında tutulabilir (KVKK); ekran görüntüsüyle paylaşım (tek kullanım); kasada tarayıcı.",
     decision: "B1'e karşı başvuru düzeyinde test edilir. Kasada tarayıcı yoksa test B1 ile sınırlı başlar.",
   },
 ];
@@ -269,7 +269,7 @@ export const SHEETS: Sheet[] = [
 /** Form doldurmayanlar (e-posta isteği): the same code infrastructure, opened in a second wave. */
 export const EXTENSION = {
   title: "2. dalga · form doldurmayanlar",
-  text: "B'nin kod altyapısı Instagram DM'e (yoruma otomatik kod) ve sayfaya (formsuz ön başvuru kodu) açılır. Kontrol kolunda kod olmadığı için bu genişleme bölge bazlı test edilir: sonuç koddan bağımsız Nebim satışıyla ölçülür.",
+  text: "B'nin kodu Instagram DM'e ve sayfaya (formsuz ön başvuru) açılır. Bölge bazlı test edilir; sonuç koddan bağımsız Nebim satışıyla ölçülür.",
 };
 
 /** Karar önerisi (brief s.13): alternative plan if the variant fails its gate. */
@@ -311,8 +311,8 @@ export const CODE_CONTROLS = ["Tekil ve tahmin edilmesi zor", "Süre ve kullanı
 export const CODE_QA: [q: string, a: string][] = [
   ["Kod unutulursa?", "Personel ad ve telefonla başvuruyu bulur, kod SMS ile yeniden gönderilir."],
   ["İptal / iade?", "Satış bağı kaldırılır, kod iptal olur; net satıştan düşer."],
-  ["Bir başvuruya birden çok satış?", "Kod tek satışa bağlanır; ikinci satış personel onayıyla ve ayrı işaretle."],
-  ["Personel elle girebilir mi?", "Evet; kontrol karakteri yazım hatasını yakalar, her giriş personel ID'siyle loglanır."],
+  ["Bir başvuruya birden çok satış?", "Kod tek satışa bağlanır; ikincisi onayla, ayrı işaretle."],
+  ["Personel elle girebilir mi?", "Evet; kontrol karakteri hatayı yakalar, giriş loglanır."],
 ];
 
 /* ---------- Demographics (brief s.8–10, s.17). Direction only, no figures. ---------- */
@@ -322,15 +322,6 @@ export const DEMO_ROWS: [label: string, meta: string, store: string][] = [
   ["Cinsiyet ağırlığı", "Erkek", "Kadın"],
   ["Ölçüm birimi", "Sayfa görüntülemesi (kişi değil)", "Müşteri kaydı (eksik alanlar var)"],
   ["Dönem", "2026 başından bugüne", "Son 12 ay"],
-];
-
-export const DEMO_HYPOTHESES: [id: string, name: string, test: string][] = [
-  ["H1", "Hane: reklamı gören ile satın alan farklı kişi", "Kod devri, kasada “reklamı kim gördü?” sorusu"],
-  ["H2", "Meta dağıtımı bir cinsiyete kayıyor", "Hedefleme ile teslimat kırılımını karşılaştırmak"],
-  ["H3", "Ölçüm birimi farkı", "Görüntüleme yerine tekil erişimle bakmak"],
-  ["H4", "CRM'de eksik kayıtlar yanlı", "Cinsiyeti bilinmeyen kayıtların profiline bakmak"],
-  ["H5", "Dönem ve ürün farkı", "Aynı dönem ve kategoriyle karşılaştırmak"],
-  ["H6", "Başvuruyu gelir uygunluğu için eş yapıyor", "Taksit başvurusunda başvuru sahibi ile kasadaki alıcıyı karşılaştırmak"],
 ];
 
 export const DEMO_TO_TESTS: [observation: string, test: string][] = [
@@ -374,8 +365,8 @@ export const TEST_CARDS: TestCard[] = [
     kpi2: "Bağlantı tıklaması, form tamamlama, eşleşen satış",
     source: "Meta / Google raporu, T-Soft, CRM, Nebim",
     stop: "Önceden belirlenen örneklem ve süre dolunca; erken kazanan seçilmez",
-    read: "Kazanan tıklamaya göre değil, nitelikli başvuruya göre seçilir. Eşleşen satış kapsamı ayrıca raporlanır.",
-    note: "Ürün: istek dışı alınan, taksitli, orta-üst fiyatlı tek bir ürün; Nebim kategori verisiyle seçilecek.",
+    read: "Kazanan nitelikli başvuruya göre seçilir; eşleşen satış ayrıca raporlanır.",
+    note: "Örnek ürün ve iki taslak bir sonraki bölümde.",
   },
   {
     id: "mesaj", tab: "Mesaj çerçevesi", goal: "Optimizasyon",
@@ -400,7 +391,7 @@ export const TEST_CARDS: TestCard[] = [
     source: "Meta raporu, T-Soft, CRM",
     stop: "Örneklem dolunca",
     read: "Segment daha nitelikli başvuru getiriyorsa kalıcı olur.",
-    note: "Taksitli ürün reklamları Meta'da özel reklam kategorisine girebilir; yaş ve cinsiyet hedeflemesi kısıtlanır. Segment benzer kitle ve kreatifle kurulur.",
+    note: "Taksitli ürün reklamı Meta'da özel kategoriye girerse yaş ve cinsiyet hedeflemesi kısıtlanır.",
   },
   {
     id: "akis", tab: "Başvuru akışı", goal: "Optimizasyon",
@@ -413,19 +404,7 @@ export const TEST_CARDS: TestCard[] = [
     source: "T-Soft, WhatsApp Business API, CRM",
     stop: "Örneklem dolunca",
     read: "Geçerli başvuru ve eşleşme birlikte değerlendirilir.",
-    note: "Brif s.12: kaynak etiketleme ve veri kayıt standardı eşitlenmeden başlatılmaz. Önce tüm kanallarda kaynak referansı toplanır.",
-  },
-  {
-    id: "olcum", tab: "Ölçüm yöntemi", goal: "Ölçüm",
-    a: "Yalnız telefonla eşleştirme",
-    b: "A1 mağaza sorgusu / A2 kural seti (Senaryo A testi)",
-    hypothesis: "B, eşleşme kapsamını artırır ve doğruluğu düşürmez.",
-    fixed: "Aynı kayıtlar ve dönem (müşteri deneyimi değişmez)",
-    kpi1: "Başvuru–satış eşleşme oranı",
-    kpi2: "Denetim örnekleminde doğruluk",
-    source: "T-Soft, CRM, Nebim, denetim",
-    stop: "Denetim örneklemi tamamlanınca",
-    read: "Kapsam artıp doğruluk korunuyorsa kural seti benimsenir. Eşleşme artışı satış artışı değildir.",
+    note: "Brif s.12: kaynak etiketleme iki kanalda eşitlenmeden başlamaz.",
   },
 ];
 
@@ -461,7 +440,7 @@ export const KVKK_CONTROLS = ["En az veri", "Hash'li aktarım", "Saklama süresi
 /* ---------- Pilot gates (brief s.15) ---------- */
 
 export const GATES: { n: number; name: string; what: string; who: string; gate: string; now?: boolean }[] = [
-  { n: 1, name: "Tasarım", what: "Alan sözlüğü, akış, riskler, örnek vakalar; 10 müşteri görüşmesi ve test ürünü", who: "Innovation Lab, Pazarlama", gate: "Senaryo ve tercih onayı", now: true },
+  { n: 1, name: "Tasarım", what: "Alan sözlüğü, akış, riskler, vakalar; 10 müşteri görüşmesi", who: "Innovation Lab, Pazarlama", gate: "Senaryo ve tercih onayı", now: true },
   { n: 2, name: "Teknik teyit", what: "T-Soft / Nebim alanları, API, yetki, kasa ekranı", who: "BT, T-Soft, Nebim", gate: "Başvuru ID ve kod alanı okunabiliyor" },
   { n: 3, name: "Pilot", what: "Sınırlı mağaza: A1/A2 ve B1/B2 testleri, kreatif A/B", who: "Pazarlama, mağaza operasyonu", gate: "Kayıt kalitesi ve istisnalar izleniyor" },
   { n: 4, name: "Değerlendirme", what: "A ve B testlerinde kazanan; eşleşme doğruluğu, personel yükü, veri güvenliği", who: "Lab, Pazarlama, Hukuk / KVKK", gate: "Başarı eşiği ekiple belirlenir" },
@@ -482,18 +461,15 @@ export const VERIFY: [item: string, status: "Mevcut" | "İstenecek" | "Teyit ger
 ];
 
 export const QUESTIONS = [
-  "Başvuru–satış eşleşmesi bugün nasıl yapılıyor; eşleşen ve eşleşmeyen kayıtların anonim dökümü paylaşılabilir mi?",
-  "T-Soft formuna gizli alan (kaynak, kreatif) ve Nebim'e kod alanı eklenebilir mi; kasa ekranı nasıl?",
-  "WhatsApp, Instagram DM ve JivoChat başvuruları bugün CRM'e nasıl düşüyor?",
-  "“Nitelikli başvuru”yu nasıl tanımlıyorsunuz?",
-  "Meta'da yaş ya da cinsiyet hedeflemesi yapılıyor mu, yoksa özel reklam kategorisi nedeniyle kapalı mı?",
-  "Kampanya hedefi tıklama mı, başvuru mu? Meta neyi optimize ediyor?",
-  "Başvuruyu yapan ile satın alan aynı kişi mi; taksit başvurusu kimin adına açılıyor?",
-  "Bugün kreatif, mesaj ya da fiyat sunumu testi yapılıyor mu; sonuçlar neye göre değerlendiriliyor?",
-  "Haftada kaç başvuru ve test ürünü kategorisinde kaç mağaza satışı oluyor? Test süresi buna göre hesaplanacak.",
-  "Önümüzdeki 3–4 ayın kampanya takvimi nedir; test için istek dışı alınan, taksitli hangi ürün uygun?",
-  "KVKK değerlendirmesini kim yapacak; 10 müşteri görüşmesi için müşteriye sizin üzerinizden ulaşabilir miyiz?",
-];
+  "Başvuru–satış eşleşmesi bugün nasıl yapılıyor; anonim bir döküm paylaşılabilir mi?",
+  "T-Soft'a gizli alan, Nebim'e kod alanı eklenebilir mi; kasa ekranı nasıl?",
+  "WhatsApp, Instagram DM ve JivoChat başvuruları CRM'e nasıl düşüyor?",
+  "Meta'da yaş / cinsiyet hedeflemesi var mı, kampanya neyi optimize ediyor (tıklama mı, başvuru mu)?",
+  "Taksit başvurusu kimin adına açılıyor; başvuran ile satın alan aynı kişi mi?",
+  "“Nitelikli başvuru” nasıl tanımlanıyor; bugün kreatif ya da fiyat testi yapılıyor mu?",
+  "Haftalık başvuru ve kategori satış hacmi, kampanya takvimi ve test ürünü önerisi?",
+  "KVKK değerlendirmesini kim yapacak; 10 müşteri görüşmesine sizin üzerinizden ulaşabilir miyiz?",
+]
 
 /* ---------- Creative test example (brief s.11–13: "kreatif örneği") ---------- */
 
@@ -503,7 +479,7 @@ export const CREATIVE = {
   price: "Peşin 24.999 TL",
   plan: "12 ay × 2.299 TL",
   why: [
-    "İstek dışı alınır: bozulan bir ürünün yerine değil, kararla alınır",
+    "İstek dışı alınır, ihtiyaçtan değil",
     "Taksitle satılır, orta-üst fiyatlıdır",
     "Kullanımı kısa bir videoda gösterilebilir",
     "Mevsimselliği zayıf, yenileme döngüsü yok",
@@ -532,16 +508,16 @@ export const RESEARCH: Research[] = [
     id: "fiyat", tab: "Fiyat sonu", tag: "Davranışsal fiyat",
     question: "Aylık taksit 999 TL mi, 1.000 TL mi yazılmalı? Anlamlı tarih sonları (19 Mayıs döneminde ,19 ile biten fiyat) bir etki yaratır mı?",
     a: "Aylık 1.000 TL", b: "Aylık 999 TL (toplam fiyat aynı)",
-    measure: "Nitelikli başvuru oranı, eşleşen satış; kısa anketle marka güveni. Kollar bölge ya da döneme göre ayrılır, aynı ürüne aynı anda iki fiyat gösterilmez.",
-    evidence: "Türkiye'de karışık: 9 ile biten fiyatın tercihi değiştirmediğini ve fiyat bilinci yüksek tüketicide güveni zedeleyebildiğini bulan çalışmalar var. Tarih sonları için kanıt bulamadım; önce küçük bir algı anketi.",
+    measure: "Nitelikli başvuru, eşleşen satış, anketle marka güveni. Kollar bölge ya da döneme göre ayrılır.",
+    evidence: "Türkiye'de karışık: 9 ile biten fiyatın tercihi değiştirmediğini, fiyat bilinci yüksek tüketicide güveni zedeleyebildiğini bulan çalışmalar var. Tarih sonları için kanıt yok; önce algı anketi.",
     role: "Anketi tasarlar, testi kurar ve analiz ederim.",
   },
   {
     id: "taksit", tab: "Taksit çerçevesi", tag: "Davranışsal fiyat",
     question: "Reklamda öne çıkan sayı aylık taksit mi olmalı, toplam fiyat mı?",
     a: "Peşin fiyat büyük, taksit küçük", b: "Aylık taksit büyük, peşin fiyat küçük",
-    measure: "Nitelikli başvuru oranı ve taksit değerlendirmesinden geçme oranı. Aylık tutara çekilenler daha az mı onay alıyor?",
-    evidence: "Uluslararası çalışmalar taksit vurgusunun ilgiyi artırdığını, toplam maliyet algısını zayıflattığını gösteriyor. Kredi kartsız taksit müşterisinde ayrıca ölçülmeli.",
+    measure: "Nitelikli başvuru ve taksit onay oranı: aylık tutara çekilenler daha az mı onay alıyor?",
+    evidence: "Taksit vurgusu ilgiyi artırıp toplam maliyet algısını zayıflatabiliyor; kredi kartsız taksitte ayrıca ölçülmeli.",
     role: "Kreatifi hazırlar, başvuru ve onay verisini eşleştiririm.",
   },
   {
@@ -549,22 +525,22 @@ export const RESEARCH: Research[] = [
     question: "Sponsorlu ücretsiz su şişesindeki sürpriz QR, mağaza ziyaretine ölçülebilir şekilde dönüşür mü?",
     a: "Şişede düz QR: kampanya sayfası", b: "Şişede sürpriz QR: kişisel ön başvuru kodu (B'nin kod altyapısı, Q öneki)",
     measure: "Tarama oranı, koddan başvuru, kasada okunan kod. Şişe dağıtılan semt ile benzer semt karşılaştırılır.",
-    evidence: "Ödüllü ve sürprizli QR'ın taramayı artırdığına dair saha kanıtı az; Porsuk prototipindeki tarama verisi ilk ipucu olur.",
+    evidence: "Sürprizli QR'ın etkisine dair saha kanıtı az; Porsuk prototipinin tarama verisi ilk ipucu.",
     role: "Porsuk Su'yu ben geliştirdim: QR sistemi, sponsor paneli ve dağıtım bende.",
   },
   {
     id: "spotra", tab: "Spotra", tag: "Benim projem",
-    question: "Mağaza çevresindeki mekân yüzeylerinde yerel reklam (kafe masa standı, kuaför aynası), Meta'nın zor ulaştığı 45–54 kadın kitleye daha iyi ulaşır mı?",
+    question: "Mağaza çevresindeki kafe ve kuaförlerde yerel reklam, Meta'nın zor ulaştığı 45–54 yaş kadın kitleye ulaşır mı?",
     a: "Yalnız Meta reklamı", b: "Meta + mağazanın 2 km çevresinde Spotra yerleşimleri, her yerleşime özel QR",
     measure: "Halka testi: iç halkadaki satış payı ve yaş/cinsiyet dağılımı; yerleşim başına tarama ve kod okunması.",
-    evidence: "Demografi farkı (Meta 25–34 erkek, mağaza 45–54 kadın) bu soruyu doğrudan doğuruyor. Fiziksel yerel reklamın atıf kanıtı zayıf; QR bu boşluğu kapatır.",
+    evidence: "Soru doğrudan demografi farkından doğuyor. Fiziksel yerel reklamın atıf kanıtı zayıf; QR bu boşluğu kapatır.",
     role: "Mekân anlaşmalarını sahada ben yaparım; QR ve kanıt fotoğrafı Spotra'da hazır.",
   },
   {
     id: "capa", tab: "Çapa fiyat", tag: "Davranışsal fiyat",
     question: "Üstü çizili eski fiyat, nitelikli başvuruyu artırır mı yoksa yalnız tıklamayı mı?",
     a: "Yalnız güncel fiyat", b: "Üstü çizili eski fiyat + güncel fiyat",
-    measure: "Tıklama ile nitelikli başvuru ayrı ayrı; fark yalnız tıklamadaysa çapa etkisi niteliksiz ilgi getiriyor demektir.",
+    measure: "Tıklama ve nitelikli başvuru ayrı ayrı; fark yalnız tıklamadaysa ilgi niteliksizdir.",
     evidence: "Çapa etkisi literatürde güçlü. Türkiye'de indirim öncesi fiyat gösterimi mevzuata tabi; hukuk onayı şart.",
     role: "Test kurgusu ve analiz.",
   },
@@ -575,7 +551,7 @@ export const RESEARCH: Research[] = [
 export const GAP_CAUSES: { id: string; cause: string; check: string; ifTrue: string; action: string }[] = [
   { id: "hedef", cause: "Hedefleme bilinçli olarak böyle", check: "Reklam setlerinin kitle ayarları", ifTrue: "Fark bir tercihten geliyor, hata değil.", action: "Kitle testi: mevcut kitle ile kadın kitleyi de kapsayan kitle." },
   { id: "kategori", cause: "Cinsiyet hedeflemesi kapalı (özel reklam kategorisi)", check: "Taksitli ürün reklamlarının Meta'daki reklam kategorisi", ifTrue: "Kadınlara cinsiyetle ulaşılamaz.", action: "Kreatif, mesaj ve yerleşimle ulaşmak; mağaza müşterisine benzer kitle." },
-  { id: "algoritma", cause: "Meta'nın dağıtımı erkeğe kayıyor", check: "Kampanya hedefi; hedeflenen kitle ile teslim edilen kitlenin kırılımı", ifTrue: "Meta en ucuz tıklamayı buluyor, satış getiren kişiyi değil.", action: "Optimizasyonu tıklamadan nitelikli başvuruya çevirmek; kreatif testini cinsiyete göre okumak." },
-  { id: "hane", cause: "Başvuran ile satın alan farklı kişi", check: "Aynı telefon formda erkek, kasada kadın adıyla mı? Kasada “reklamı kim gördü?” sorusu", ifTrue: "Süreç zaten çalışıyor; kadınlara reklam göstermek satışı artırmayabilir.", action: "Ölçümü haneye taşımak: B kodu eşe devredilebilir, satış başvuruya bağlanır." },
-  { id: "birim", cause: "Ölçüm birimi farklı", check: "Görüntüleme yerine tekil erişim; cinsiyeti bilinmeyen mağaza kayıtları", ifTrue: "Fark gerçekte daha küçük olabilir.", action: "Önce veriyi aynı birime çekmek, sonra yorumlamak." },
+  { id: "algoritma", cause: "Meta'nın dağıtımı erkeğe kayıyor", check: "Kampanya hedefi; hedeflenen ve teslim edilen kitle", ifTrue: "Meta en ucuz tıklamayı buluyor, satış getiren kişiyi değil.", action: "Optimizasyonu nitelikli başvuruya çevirmek; testleri cinsiyete göre okumak." },
+  { id: "hane", cause: "Başvuran ile satın alan farklı kişi", check: "Aynı telefon formda erkek, kasada kadın adıyla mı? Taksit başvurusu gelir uygunluğu için eşin adına mı?", ifTrue: "Süreç zaten çalışıyor; kadına reklam göstermek satışı artırmayabilir.", action: "Ölçümü haneye taşımak: B kodu eşe devredilebilir." },
+  { id: "birim", cause: "Veri aynı şeyi saymıyor", check: "Görüntüleme yerine tekil erişim; aynı dönem; cinsiyeti bilinmeyen mağaza kayıtları", ifTrue: "Fark gerçekte daha küçük olabilir.", action: "Önce veriyi aynı birime ve döneme çekmek." },
 ];

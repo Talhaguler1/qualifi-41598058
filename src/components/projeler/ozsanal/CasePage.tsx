@@ -7,7 +7,6 @@ import {
   CODE_STEPS,
   CREATIVE,
   CRITERIA,
-  DEMO_HYPOTHESES,
   DEMO_ROWS,
   DEMO_TO_TESTS,
   DEMO_WARNINGS,
@@ -91,14 +90,21 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
   );
 }
 
+/** Staggered entrance for list items once their container is in view. */
+function stg(seen: boolean, i: number, step = 80): CSSProperties {
+  return seen ? { animation: `cfade .6s ${EASE} ${i * step}ms both` } : { opacity: 0 };
+}
+
 const MOTION_CSS = `
 @keyframes cfade { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
 .cfade { animation: cfade .5s ${EASE} both }
+@keyframes cpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,90,54,.55) } 70% { box-shadow: 0 0 0 12px rgba(255,90,54,0) } }
+.cpulse { animation: cpulse 2s ease-out infinite }
 @keyframes cbob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
 .cbob { animation: cbob 1.8s ease-in-out infinite }
 @keyframes cdraw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 .cdraw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cdraw .55s cubic-bezier(.4,0,.2,1) forwards }
-@media (prefers-reduced-motion: reduce) { .cfade, .cbob { animation: none } .cdraw { animation: none; stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { .cfade, .cbob, .cpulse { animation: none } .cdraw { animation: none; stroke-dashoffset: 0 } }
 `;
 
 /** Space / PageDown / ArrowDown moves to the next slide and centres it; Shift+Space / PageUp / ArrowUp goes back. */
@@ -289,7 +295,7 @@ function Hero() {
             ))}
           </div>
           <p className="cfade mt-5 max-w-3xl text-sm opacity-60" style={d(520)}>
-            Bu sayfa brifin istediği uygulanabilirlik analizini, örnek veri akışını, risk matrisini, ölçüm planını ve simülasyonu içerir. Canlı entegrasyon ve gerçek satış sonucu içermez. Reklam bütçesi kapsam dışıdır.
+            Uygulanabilirlik analizi, veri akışı, risk matrisi, ölçüm planı ve simülasyon. Canlı entegrasyon, gerçek satış sonucu ve reklam bütçesi kapsam dışı.
           </p>
           <nav className="cfade mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold" style={d(620)}>
             {NAV.map(([id, t], i) => (
@@ -307,11 +313,11 @@ function Hero() {
 /* ---------- 1b. Scroll story: two break points ---------- */
 
 const STORY = [
-  { t: "Reklamı görür", d: "Meta ya da Google reklamı. Platform gösterimi sayar ama kişiyi mağaza kaydına bağlayamaz." },
+  { t: "Reklamı görür", d: "Meta ya da Google gösterimi sayar, ama kişiyi mağaza kaydına bağlayamaz." },
   { t: "Sayfaya gelir", d: "Yönlendirme sayfası T-Soft'ta. Ziyaret, kimliği bilinmeyen bir cihaz olarak kalır." },
-  { t: "Başvurur, ama başka numarayla", d: "Formda iş telefonu, kasada kişisel numara. Tek anahtar telefon olduğu için bağ kopar. Brifin kopma noktası budur (s.3)." },
-  { t: "Ya da hiç başvurmaz", d: "Sayfadan çıkar, birkaç gün sonra mağazaya gelir. Eşleştirilecek bir başvuru kaydı bile yoktur. E-postadaki ek istek budur." },
-  { t: "Satış Nebim'e düşer, bağsız", d: "İki durumda da satış “dijitalden gelmedi” sayılır. Reklamın mağazaya katkısı eksik görünür." },
+  { t: "Başvurur, ama başka numarayla", d: "Formda iş telefonu, kasada kişisel numara. Tek anahtar telefon olduğu için bağ kopar (brif s.3)." },
+  { t: "Ya da hiç başvurmaz", d: "Sayfadan çıkar, günler sonra mağazaya gelir. Eşleştirilecek kayıt bile yoktur (e-postadaki istek)." },
+  { t: "Satış Nebim'e düşer, bağsız", d: "İki durumda da satış “dijitalden gelmedi” sayılır; reklamın katkısı eksik görünür." },
   { t: "İki köprü", d: "Senaryo A, var olan alanlarla farklı numarayı yakalar. Senaryo B, başvurudan kasaya bir kod taşır. Aynı kod altyapısı 2. dalgada form doldurmayana da açılır." },
 ];
 
@@ -572,8 +578,8 @@ function Matrix() {
             <span>A · Telefon dışı eşleştirme</span>
             <span style={{ color: C.accent }}>B · Kişisel kod</span>
           </div>
-          {MATRIX_ROWS.map(([l, a, b]) => (
-            <div key={l} className="grid grid-cols-[0.8fr_1fr_1fr] gap-x-4 border-t px-5 py-2.5 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+          {MATRIX_ROWS.map(([l, a, b], i) => (
+            <div key={l} className="grid grid-cols-[0.8fr_1fr_1fr] gap-x-4 border-t px-5 py-2.5 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)", ...stg(seen, i) }}>
               <span className="font-semibold opacity-60">{l}</span>
               <span className="opacity-90">{a}</span>
               <span className="opacity-90">{b}</span>
@@ -656,8 +662,8 @@ function Simulation() {
       <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
         <div className="space-y-5">
           <Slider label="Kasada farklı numara veren" value={diff} onChange={setDiff} hint="Brifin kopma noktası: eksik ya da farklı numara" />
-          <Slider label="A'nın ikinci alanla bulduğu" value={rescue} onChange={setRescue} hint="Farklı numaralılardan başvuru ID, CRM ID ya da e-postayla bulunan" />
-          <Slider label="Kasada okunan kod" value={code} onChange={setCode} hint="Kodla gelen müşterilerin payı; okunmayanlar A'ya kalır" />
+          <Slider label="A'nın ikinci alanla bulduğu" value={rescue} onChange={setRescue} hint="Farklı numaralılardan ikinci bir alanla bulunan" />
+          <Slider label="Kasada okunan kod" value={code} onChange={setCode} hint="Okunmayanlar A kurallarına kalır" />
         </div>
         <div>
           <div className="space-y-4">
@@ -675,10 +681,10 @@ function Simulation() {
           </div>
           <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
             <p className="rounded-xl p-3" style={{ background: "#FDECEC", color: C.red }}>
-              <b>Gerçek sonuç değildir.</b> Değerler varsayımdır; brif s.14'teki alanlar doğrulanınca gerçek veriyle yeniden hesaplanır.
+              <b>Gerçek sonuç değildir.</b> Değerler varsayım; veri doğrulanınca yeniden hesaplanır.
             </p>
             <p className="rounded-xl p-3" style={{ background: "rgba(27,31,59,0.06)" }}>
-              Simülasyon yalnız kapsamı gösterir. Doğruluk denetim örneklemiyle ölçülür. Form doldurmayanlar bu 100'ün dışında: onları 2. dalgadaki DM ve sayfa kodu ile halka testi görür.
+              Yalnız kapsamı gösterir; doğruluk denetimle ölçülür. Form doldurmayanlar bu 100'ün dışında.
             </p>
           </div>
         </div>
@@ -923,17 +929,18 @@ function RulesView() {
 }
 
 function CodeView() {
+  const [ref, seen] = useInView<HTMLOListElement>(0.2);
   return (
     <div>
       <div className="flex items-center gap-4">
         <div className="shrink-0 whitespace-nowrap rounded-xl px-5 py-3 font-mono text-2xl font-bold tracking-widest text-white" style={{ background: C.accent }}>F-3XW8Q1</div>
         <p className="text-sm" style={{ color: C.muted }}>Ön ek kaynağı söyler (F form, S sayfa, D DM, Q mağaza QR). Son karakter kontrol karakteri. Kodun indirim sağlaması gerekmez; amaç güvenli satış referansıdır.</p>
       </div>
-      <ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <ol ref={ref} className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {CODE_STEPS.map(([t, d], i) => {
           const last = i === CODE_STEPS.length - 1;
           return (
-            <li key={t} className="relative rounded-xl p-3" style={{ background: last ? "#FDECEC" : C.bg }}>
+            <li key={t} className="relative rounded-xl p-3" style={{ background: last ? "#FDECEC" : C.bg, ...stg(seen, i, 110) }}>
               <span className="text-xs font-bold" style={{ color: last ? C.red : C.accent }}>{i + 1}</span>
               <p className="font-bold">{t}</p>
               <p className="mt-1 text-sm leading-snug" style={{ color: C.muted }}>{d}</p>
@@ -1044,53 +1051,75 @@ function Graph() {
 /* ---------- 6. Demographics (Hedef 2) ---------- */
 
 function Demographics() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const ages = ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"];
+  const meta = [0.55, 1, 0.7, 0.45, 0.3, 0.15];
+  const store = [0.2, 0.55, 0.9, 1, 0.6, 0.4];
+  const X = (i: number) => 46 + i * 88;
+  const Y = (v: number) => 200 - v * 150;
+  const curve = (vals: number[]) =>
+    vals.reduce((d, v, i) => {
+      if (i === 0) return `M${X(0)} ${Y(v)}`;
+      const px = X(i - 1);
+      const py = Y(vals[i - 1]!);
+      const cx = (px + X(i)) / 2;
+      return `${d} C${cx} ${py} ${cx} ${Y(v)} ${X(i)} ${Y(v)}`;
+    }, "");
+  const Line = ({ vals, color, delay, label, peak }: { vals: number[]; color: string; delay: number; label: string; peak: number }) => (
+    <g>
+      <path d={`${curve(vals)} L${X(5)} 200 L${X(0)} 200 Z`} fill={color} style={{ opacity: seen ? 0.16 : 0, transition: `opacity 1s ${EASE} ${delay + 500}ms` }} />
+      <path d={curve(vals)} pathLength={1} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray="1" style={{ strokeDashoffset: seen ? 0 : 1, transition: `stroke-dashoffset 1.4s ${EASE} ${delay}ms` }} />
+      <g style={{ opacity: seen ? 1 : 0, transition: `opacity .6s ${EASE} ${delay + 1200}ms` }}>
+        <circle cx={X(peak)} cy={Y(1)} r="7" fill={color} />
+        <text x={X(peak)} y={Y(1) - 16} textAnchor="middle" fontSize="15" fontWeight="800" fill={color}>{label}</text>
+      </g>
+    </g>
+  );
   return (
-    <Band id="demografi" tone="dark" kicker={<Kick goal={2} text="Demografi" page="s.8–10, s.17" />} title="Reklamı gören ile mağazadan alan aynı profil değil. Neden olabilir, nasıl test ederiz?">
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr_1fr]">
+    <Band id="demografi" tone="dark" kicker={<Kick goal={2} text="Demografi" page="s.8–10, s.17" />} title="Reklamı gören genç ve erkek, mağazadan alan orta yaş ve kadın.">
+      <div ref={ref} className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
         <div>
-          <Label dark>Gözlem · yalnız yön</Label>
-          <div className="mt-3 overflow-hidden rounded-2xl" style={{ background: C.ink2 }}>
+          <svg viewBox="0 0 540 240" className="h-auto w-full" role="img" aria-label="Yaş dağılımı: Meta ile mağaza karşılaştırması, temsili">
+            {ages.map((a, i) => (
+              <g key={a}>
+                <line x1={X(i)} y1="50" x2={X(i)} y2="200" stroke="rgba(255,255,255,0.07)" />
+                <text x={X(i)} y="224" textAnchor="middle" fontSize="13" fill={C.faint}>{a}</text>
+              </g>
+            ))}
+            <line x1="30" y1="200" x2="510" y2="200" stroke="rgba(255,255,255,0.2)" />
+            {Line({ vals: meta, color: "#6B8CFF", delay: 0, label: "Meta gösterimi", peak: 1 })}
+            {Line({ vals: store, color: C.accent, delay: 500, label: "Mağaza müşterisi", peak: 3 })}
+          </svg>
+          <p className="mt-1 text-xs opacity-50">Temsili eğri: yalnız yönü gösterir. Özşanal rakamları burada yayımlanmaz.</p>
+        </div>
+        <div className="space-y-5">
+          <div className="overflow-hidden rounded-2xl" style={{ background: C.ink2 }}>
             <div className="grid grid-cols-[1fr_1fr_1fr] gap-2 px-4 py-2 text-xs font-bold opacity-70">
               <span />
-              <span>Meta</span>
-              <span>Mağaza</span>
+              <span style={{ color: "#6B8CFF" }}>Meta</span>
+              <span style={{ color: C.accent }}>Mağaza</span>
             </div>
-            {DEMO_ROWS.map(([l, m, s]) => (
-              <div key={l} className="grid grid-cols-[1fr_1fr_1fr] gap-2 border-t px-4 py-2 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+            {DEMO_ROWS.map(([l, m, st], i) => (
+              <div key={l} className="grid grid-cols-[1fr_1fr_1fr] gap-2 border-t px-4 py-2 text-sm" style={{ borderColor: "rgba(255,255,255,0.08)", ...stg(seen, i) }}>
                 <span className="opacity-60">{l}</span>
                 <span className="font-semibold">{m}</span>
-                <span className="font-semibold" style={{ color: C.accent }}>{s}</span>
+                <span className="font-semibold">{st}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs opacity-60">Rakamlar Özşanal verisidir, burada yayımlanmaz. Mağaza kayıtlarının bir kısmında yaş ve cinsiyet eksik.</p>
-        </div>
-        <div>
-          <Label dark>Olası açıklamalar · hipotez</Label>
-          <ul className="mt-3 space-y-2">
-            {DEMO_HYPOTHESES.map(([id, n, t]) => (
-              <li key={id} className="rounded-xl px-3 py-2" style={{ background: C.ink2 }}>
-                <p className="text-sm font-bold"><span style={{ color: C.accent }}>{id}</span> {n}</p>
-                <p className="text-xs opacity-70">Nasıl sınanır: {t}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <Label dark>Teste dönüşür</Label>
-          <ul className="mt-3 space-y-2">
-            {DEMO_TO_TESTS.map(([o, t]) => (
-              <li key={o} className="text-sm">
-                <b>{o}</b> <span style={{ color: C.accent }}>→</span> <span className="opacity-85">{t}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 rounded-2xl p-4" style={{ background: "rgba(229,72,77,0.14)" }}>
-            <p className="text-sm font-bold" style={{ color: "#FF8A80" }}>Sınırlılıklar</p>
-            <ul className="mt-2 space-y-1 text-sm opacity-90">
-              {DEMO_WARNINGS.map((w) => <li key={w}>· {w}</li>)}
+          <div>
+            <Label dark>Teste dönüşür</Label>
+            <ul className="mt-2 space-y-1.5">
+              {DEMO_TO_TESTS.map(([o, t]) => (
+                <li key={o} className="text-sm">
+                  <b>{o}</b> <span style={{ color: C.accent }}>→</span> <span className="opacity-85">{t}</span>
+                </li>
+              ))}
             </ul>
           </div>
+          <ul className="space-y-1 rounded-2xl p-4 text-sm" style={{ background: "rgba(229,72,77,0.14)" }}>
+            {DEMO_WARNINGS.map((w) => <li key={w}><span style={{ color: "#FF8A80" }}>!</span> {w}</li>)}
+          </ul>
         </div>
       </div>
     </Band>
@@ -1115,7 +1144,7 @@ function GenderGap() {
     </div>
   );
   return (
-    <Band id="cinsiyet" tone="white" kicker={<Kick goal={2} text="Cinsiyet farkı" page="s.8–10" />} title="Reklam erkeğe gidiyor, satış kadından geliyor. Kampanyayı değiştirmeden önce nedenini bulmak gerek.">
+    <Band id="cinsiyet" tone="white" kicker={<Kick goal={2} text="Cinsiyet farkı" page="s.8–10" />} title="Kampanyayı kadına çevirmeden önce: fark nereden geliyor?">
       <div ref={ref} className="grid gap-8 lg:grid-cols-[0.9fr_1.3fr]">
         <div>
           <div className="space-y-4">
@@ -1444,17 +1473,19 @@ function Progress() {
 /* ---------- 8. KPI chain (brief s.4) ---------- */
 
 function KpiChain() {
+  const [ref, seen] = useInView<HTMLOListElement>(0.3);
   return (
     <Band id="kpi" tone="dark" kicker={<Kick goal={0} text="KPI zinciri" page="s.4" />} title="Tıklama → nitelikli başvuru → eşleşen satış. Her halka ayrı ölçülür.">
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      <ol ref={ref} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         {KPIS.map((k, i) => (
-          <li key={k.stage} className="relative flex flex-col rounded-2xl p-4" style={{ background: k.stage === "Eşleşme" ? C.accent : C.ink2 }}>
+          <li key={k.stage} className="relative flex flex-col rounded-2xl p-4" style={{ background: k.stage === "Eşleşme" ? C.accent : C.ink2, ...stg(seen, i, 140) }}>
+            {i < KPIS.length - 1 ? <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-xs font-bold lg:flex" style={{ background: C.bg, color: C.ink }}>→</span> : null}
             <span className="text-xs font-bold opacity-70">{i + 1}</span>
             <p className="text-lg font-extrabold" style={display}>{k.stage}</p>
             <p className="mt-2 text-sm font-semibold leading-snug">{k.metric}</p>
             <p className="mt-2 font-mono text-xs opacity-80">{k.formula}</p>
-            <p className="mt-auto pt-3 text-xs opacity-70">{k.src}</p>
-            <p className="mt-1 text-sm italic opacity-90">{k.meaning}</p>
+            <p className="mt-auto pt-3 text-sm italic opacity-90">{k.meaning}</p>
+            <p className="mt-1 text-xs opacity-60">{k.src}</p>
           </li>
         ))}
       </ol>
@@ -1462,7 +1493,7 @@ function KpiChain() {
         <span className="rounded-xl px-4 py-3 text-lg font-bold" style={{ background: C.bg, color: C.ink }}>
           Eşleşme oranının artması tek başına satış artışı değildir.
         </span>
-        <span className="text-sm opacity-70">Daha çok satışı görebildiğimizi gösterir. Satış etkisi kontrollü A/B ve halka testiyle ayrıca ölçülür.</span>
+        <span className="text-sm opacity-70">Yalnız daha çok satışı görebildiğimizi gösterir. Satış etkisi A/B ve halka testiyle ölçülür.</span>
       </div>
     </Band>
   );
@@ -1471,6 +1502,7 @@ function KpiChain() {
 /* ---------- 9. Risk matrix + KVKK ---------- */
 
 function Risk() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   const levels = ["Düşük", "Orta", "Yüksek"];
   const bg = (p: number, i: number) => {
     const s = p + i;
@@ -1484,10 +1516,10 @@ function Risk() {
             <span className="-rotate-90 whitespace-nowrap text-xs font-bold uppercase tracking-wider" style={{ color: C.muted }}>Olasılık →</span>
           </div>
           <div>
-            <div className="grid grid-cols-3 gap-2">
+            <div ref={ref} className="grid grid-cols-3 gap-2">
               {[2, 1, 0].map((p) =>
                 [0, 1, 2].map((i) => (
-                  <div key={`${p}-${i}`} className="min-h-[5.5rem] rounded-xl p-2" style={{ background: bg(p, i) }}>
+                  <div key={`${p}-${i}`} className="min-h-[5.5rem] rounded-xl p-2" style={{ background: bg(p, i), ...stg(seen, (2 - p) * 3 + i, 60) }}>
                     <div className="flex flex-wrap gap-1">
                       {RISKS.filter((r) => r.p === p && r.i === i).map((r) => (
                         <span key={r.name} className="rounded-md px-2 py-0.5 text-xs font-semibold" style={r.avoid ? { background: C.ink, color: "#fff" } : { background: "rgba(255,255,255,0.85)" }}>
@@ -1515,7 +1547,6 @@ function Risk() {
               <li key={k} className="rounded-xl p-3 text-sm font-semibold" style={{ background: "#E6F4F1", color: C.teal }}>{k}</li>
             ))}
           </ul>
-          <p className="mt-3 text-sm" style={{ color: C.muted }}>Yetki, erişim, saklama, kod suistimali ve yanlış eşleşme her senaryo dosyasında ayrıca ele alınır.</p>
         </div>
       </div>
     </Band>
@@ -1525,14 +1556,18 @@ function Risk() {
 /* ---------- 10. Pilot gates (brief s.15) ---------- */
 
 function Pilot() {
+  const [ref, seen] = useInView<HTMLOListElement>(0.3);
   return (
     <Band id="pilot" tone="dark" kicker={<Kick goal={0} text="Pilot ve karar kapıları" page="s.15–16" />} title="Beş kapı. Her kapı geçilmeden bir sonrakine geçilmez.">
-      <ol className="grid gap-3 md:grid-cols-5">
-        {GATES.map((g) => (
-          <li key={g.n} className="flex flex-col rounded-2xl p-4" style={{ background: g.now ? C.accent : C.ink2 }}>
+      <div className="relative mb-4 hidden h-1 rounded-full md:block" style={{ background: "rgba(255,255,255,0.1)" }}>
+        <span className="absolute left-0 top-0 h-1 rounded-full" style={{ width: seen ? "10%" : 0, background: C.accent, transition: `width 1.2s ${EASE} .3s` }} />
+      </div>
+      <ol ref={ref} className="grid gap-3 md:grid-cols-5">
+        {GATES.map((g, i) => (
+          <li key={g.n} className="flex flex-col rounded-2xl p-4" style={{ background: g.now ? C.accent : C.ink2, ...stg(seen, i, 120) }}>
             <div className="flex items-center justify-between">
               <span className="text-3xl font-extrabold" style={display}>{g.n}</span>
-              {g.now ? <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">Şu an</span> : null}
+              {g.now ? <span className="cpulse rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">Şu an</span> : null}
             </div>
             <p className="mt-1 text-lg font-extrabold" style={display}>{g.name}</p>
             <p className="mt-2 text-sm leading-snug opacity-90">{g.what}</p>
@@ -1542,9 +1577,9 @@ function Pilot() {
         ))}
       </ol>
       <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>1. dalga:</b> Senaryo A: A1 mağaza sorgusu – A2 kural seti. Senaryo B: B1 SMS – B2 WhatsApp/QR. Kreatif A/B testi.</p>
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>2. dalga:</b> Form doldurmayanlar: Instagram DM kodu ve formsuz sayfa kodu, bölge bazlı test.</p>
-        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>Sürekli:</b> Kazanan varyant kalıcı olur, diğeri yedek plan. Mağaza, süre ve başarı eşiği ekiple belirlenir.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>1. dalga:</b> A1–A2 ve B1–B2 testleri, kreatif A/B.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>2. dalga:</b> Form doldurmayanlar: DM ve sayfa kodu, bölge bazlı.</p>
+        <p className="rounded-xl p-3" style={{ background: C.ink2 }}><b style={{ color: C.accent }}>Sonra:</b> Kazanan kalıcı olur, diğeri yedek plan. Eşikler ekiple belirlenir.</p>
       </div>
     </Band>
   );
@@ -1553,13 +1588,14 @@ function Pilot() {
 /* ---------- 11. Verification list (brief s.14) + questions ---------- */
 
 function Verify() {
+  const [ref, seen] = useInView<HTMLUListElement>(0.3);
   const tone = { Mevcut: "teal", İstenecek: "soft", "Teyit gerekli": "red" } as const;
   return (
-    <Band id="dogrulama" kicker={<Kick goal={0} text="4 Aralık · Doğrulama listesi" page="s.14" />} title="Bunlar netleşmeden sonuç, gerçek satış performansı diye sunulmaz.">
+    <Band id="dogrulama" kicker={<Kick goal={0} text="4 Aralık · Doğrulama listesi" page="s.14" />} title="Bunlar netleşmeden hiçbir sonuç gerçek satış diye sunulmaz.">
       <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr]">
-        <ul className="space-y-2">
-          {VERIFY.map(([item, st]) => (
-            <li key={item} className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5" style={{ background: C.white }}>
+        <ul ref={ref} className="space-y-2">
+          {VERIFY.map(([item, st], i) => (
+            <li key={item} className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5" style={{ background: C.white, ...stg(seen, i, 70) }}>
               <span className="text-sm font-semibold">{item}</span>
               <Chip tone={tone[st]}>{st}</Chip>
             </li>
