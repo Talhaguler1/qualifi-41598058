@@ -8,7 +8,7 @@ import { Landing } from "./landing";
 const ORIGIN = "https://qualifilab.com";
 
 /** Shared route options for every landing URL: per-language meta, hreflang pairs, page CSS. */
-export function landingRoute(lang: SiteLang, audience: Audience) {
+export function landingRoute(lang: SiteLang, audience: Audience, opts: { cashModel?: boolean } = {}) {
   const c = COPY[lang];
   const h = c.hero[audience];
   const path = (l: SiteLang) => (audience === "business" ? HOME_PATH[l] : AUDIENCE_PATH[l][audience]);
@@ -35,6 +35,6 @@ export function landingRoute(lang: SiteLang, audience: Audience) {
         { rel: "alternate", hrefLang: "x-default", href: `${ORIGIN}${path("tr")}` },
       ],
     }),
-    component: () => <Landing lang={lang} initialAudience={audience} />,
+    component: () => <Landing lang={lang} initialAudience={audience} cashModel={opts.cashModel ?? false} />,
   };
 }

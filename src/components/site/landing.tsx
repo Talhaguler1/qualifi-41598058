@@ -34,6 +34,7 @@ import { EmailCapture } from "./email-capture";
 import { Pricing } from "./pricing";
 import { LISTED_LAB_PROJECTS } from "@/lib/projeler";
 import { HeroVisual } from "./visuals";
+import { CashModel } from "./cash-model";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const I = { size: 20, strokeWidth: 1.75, "aria-hidden": true } as const;
@@ -756,7 +757,7 @@ function Footer({ lang }: { lang: SiteLang }) {
  * The landing page. Audience tabs switch on the client (no reload) and update the URL in place;
  * the language switch uses a View Transition. One page serves every audience URL.
  */
-export function Landing({ lang, initialAudience }: { lang: SiteLang; initialAudience: Audience }) {
+export function Landing({ lang, initialAudience, cashModel = false }: { lang: SiteLang; initialAudience: Audience; cashModel?: boolean }) {
   const [audience, setAudience] = useState<Audience>(initialAudience);
   const bank = audience === "bank";
   useEffect(() => setAudience(initialAudience), [initialAudience]);
@@ -774,6 +775,7 @@ export function Landing({ lang, initialAudience }: { lang: SiteLang; initialAudi
       <Header lang={lang} audience={audience} onAudience={change} />
       <main id="main">
         <Hero lang={lang} audience={audience} onAudience={change} />
+        {cashModel && audience === "business" ? <CashModel lang={lang} /> : null}
         <Sources lang={lang} bank={bank} />
         <BeforeAfter lang={lang} bank={bank} />
         <HowItWorks lang={lang} bank={bank} />

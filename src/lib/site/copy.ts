@@ -66,6 +66,22 @@ export interface SiteCopy {
   faq: { title: string; items: Array<{ q: string; a: string }> };
   final: { title: string; sub: string };
   footer: { tagline: string; disclaimer: string; links: Array<{ label: string; href: string }> };
+  /** 3D cash model on the Turkish home page (sample data, see cash-model.tsx). */
+  model: {
+    title: string;
+    sub: string;
+    eyebrow: string;
+    weeks: string[];
+    amount: (thousands: number) => string;
+    sample: string;
+    threshold: string;
+    legendCash: string;
+    legendRisk: string;
+    pins: Array<{ week: number; title: string; text: string }>;
+    to3d: string;
+    toFlat: string;
+    hint: string;
+  };
 }
 
 const TR: SiteCopy = {
@@ -195,6 +211,24 @@ const TR: SiteCopy = {
     ],
   },
   final: { title: "Paranızın ne zaman geleceğini bilin.", sub: "E-postanızı bırakın, size yazalım ve QualiFi'yi birlikte inceleyelim." },
+  model: {
+    title: "Nakit hangi hafta sıkışıyor?",
+    sub: "QualiFi, nakdin belirlediğiniz alt sınırın altına ineceği haftayı önceden gösterir. Aşağıdaki şirket ve tutarlar örnektir.",
+    sample: "Örnek",
+    eyebrow: "8 haftalık nakit tahmini · örnek veri",
+    weeks: ["25 Kas", "2 Ara", "9 Ara", "16 Ara", "23 Ara", "30 Ara", "6 Oca", "13 Oca"],
+    amount: (k) => `₺${k} bin`,
+    threshold: "Belirlediğiniz alt sınır ₺150 bin",
+    legendCash: "Beklenen nakit",
+    legendRisk: "Alt sınırın altı",
+    pins: [
+      { week: 5, title: "30 Ara · ₺96 bin", text: "Alt sınırın altında" },
+      { week: 7, title: "13 Oca · ₺305 bin", text: "Seltemta ödemesi bu haftaya kaydı" },
+    ],
+    to3d: "3B görünüm",
+    toFlat: "Düz görünüm",
+    hint: "Fareyle modeli çevirebilirsiniz.",
+  },
   footer: {
     tagline: "İşinizi siz büyütün, finansal takibi biz halledelim.",
     disclaimer: "Demo örnek veri kullanır. Şirketler, sohbetler ve bankalar gerçek değildir.",
@@ -336,6 +370,24 @@ const EN: SiteCopy = {
     ],
   },
   final: { title: "Know when your money arrives.", sub: "Leave your email; we'll write and walk you through QualiFi together." },
+  model: {
+    title: "Which week does cash get tight?",
+    sub: "QualiFi shows ahead of time the week your cash drops below the minimum you set. The company and amounts below are examples.",
+    sample: "Example",
+    eyebrow: "8-week cash forecast · sample data",
+    weeks: ["25 Nov", "2 Dec", "9 Dec", "16 Dec", "23 Dec", "30 Dec", "6 Jan", "13 Jan"],
+    amount: (k) => `₺${k}K`,
+    threshold: "Your minimum ₺150K",
+    legendCash: "Expected cash",
+    legendRisk: "Below your minimum",
+    pins: [
+      { week: 5, title: "30 Dec · ₺96K", text: "Below your minimum" },
+      { week: 7, title: "13 Jan · ₺305K", text: "Seltemta payment moved to this week" },
+    ],
+    to3d: "3D view",
+    toFlat: "Flat view",
+    hint: "Move the pointer to turn the model.",
+  },
   footer: {
     tagline: "You grow the business. We handle the financial follow-up.",
     disclaimer: "The demo uses sample data. Companies, chats and banks are not real.",
