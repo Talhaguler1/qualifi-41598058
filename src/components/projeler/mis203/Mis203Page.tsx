@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  BONUS, CHECKLIST, COMMENT_SECTIONS, DAYS, DEADLINES, DECISIONS, LECTURE12, MERGE_RULES, MILESTONES, MIS203_PAGE_ID,
+  BONUS, CHECKLIST, COMMENT_SECTIONS, D1_DETAIL, DAYS, DEADLINES, DECISIONS, LECTURE12, MERGE_RULES, MILESTONES, MIS203_PAGE_ID,
   QA, QUERIES, REQUIREMENTS, RISKS, ROLES, TALK, TEAM_NAME_MAX, WORKSPACE, type Day, type TaskStatus, type Who,
 } from "@/lib/mis203-content";
 
@@ -461,7 +461,45 @@ function DayCard({ day, filter, isToday }: { day: Day; filter: Who | "any"; isTo
           })}
         </ul>
       )}
+      {day.id === "d1" ? <Day1Detail filter={filter} /> : null}
     </article>
+  );
+}
+
+function Day1Detail({ filter }: { filter: Who | "any" }) {
+  const { name } = useBoard();
+  const people = D1_DETAIL.deliverables.filter((d) => filter === "any" || filter === "all" || d.who === filter);
+  return (
+    <details className="m2-detail" open>
+      <summary>Ayrıntılı plan: gündem, 17 tablo, kim ne teslim eder</summary>
+
+      <h4>Sabah toplantısı (2 saat)</h4>
+      <ol className="m2-agenda">
+        {D1_DETAIL.agenda.map(([t, what, who]) => <li key={t}><span>{t}</span><p>{what}</p><em>{who}</em></li>)}
+      </ol>
+
+      <h4>Kilitlenecek 17 tablo</h4>
+      <div className="m2-table-wrap">
+        <table className="m2-table small">
+          <thead><tr><th>Tablo</th><th>Anahtar</th><th>Not</th></tr></thead>
+          <tbody>{D1_DETAIL.tables.map(([t, k, n]) => <tr key={t}><td><b>{t}</b></td><td>{k}</td><td>{n}</td></tr>)}</tbody>
+        </table>
+      </div>
+
+      <h4>Kişi başı teslim</h4>
+      <div className="m2-deliver">
+        {people.map((d) => (
+          <div key={d.who} className="m2-deliver-card">
+            <span className={`m2-who ${d.who}`}>{name(d.who)}</span>
+            <ul>{d.items.map((i) => <li key={i}>{i}</li>)}</ul>
+            <p><b>Bitti sayılır:</b> {d.done}</p>
+          </div>
+        ))}
+      </div>
+
+      <h4>Akşam kontrolü (1 saat)</h4>
+      <ol className="m2-ol">{D1_DETAIL.evening.map((e) => <li key={e}>{e}</li>)}</ol>
+    </details>
   );
 }
 
@@ -885,6 +923,18 @@ const CSS = `
 .m2-foot{padding-bottom:60px}.m2-foot p{max-width:720px;color:var(--muted);font-size:14px;line-height:1.55}
 .m2-foot a{font-weight:700;color:var(--ink)}
 
+.m2-detail{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:16px}
+.m2-detail summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--blue)}
+.m2-detail h4{margin:22px 0 10px;font:800 13px/1 'Schibsted Grotesk Variable',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.m2-agenda{list-style:none;margin:0;padding:0;display:grid}
+.m2-agenda li{display:grid;grid-template-columns:88px 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid #ECEEF2}
+.m2-agenda span{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.m2-agenda p{margin:0;font-size:14px;line-height:1.45}
+.m2-agenda em{grid-column:2;font-style:normal;font-size:12px;font-weight:800;color:var(--blue)}
+.m2-deliver{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.m2-deliver-card{background:#F3F5F8;border-radius:18px;padding:14px 16px}
+.m2-deliver-card ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.m2-deliver-card p{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .m2-cbtn{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;border-radius:999px;border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font:700 13px/1 inherit;color:var(--ink);cursor:pointer}
 .m2-cbtn.has{background:var(--blue);border-color:var(--blue);color:#fff}
 .m2-drawer-wrap{position:fixed;inset:0;z-index:50}
