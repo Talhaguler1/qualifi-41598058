@@ -27,6 +27,7 @@ import { Route as ApiConfigRouteImport } from './routes/api/config'
 import { Route as ApiDemoInteractionsRouteImport } from './routes/api/demo-interactions'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as ApiMis203StateRouteImport } from './routes/api/mis203-state'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppGirisRouteImport } from './routes/app/giris'
 import { Route as AppKayitRouteImport } from './routes/app/kayit'
@@ -54,6 +55,8 @@ import { Route as ProjelerBudventurePartnersRouteImport } from './routes/projele
 import { Route as ProjelerBudventureSitemapDotxmlRouteImport } from './routes/projeler/budventure/sitemap[.]xml'
 import { Route as ProjelerEndgameArenaIndexRouteImport } from './routes/projeler/endgame-arena/index'
 import { Route as ProjelerEndgameArenaSitemapDotxmlRouteImport } from './routes/projeler/endgame-arena/sitemap[.]xml'
+import { Route as ProjelerMis203FutbolIndexRouteImport } from './routes/projeler/mis203-futbol/index'
+import { Route as ProjelerMis203FutbolSitemapDotxmlRouteImport } from './routes/projeler/mis203-futbol/sitemap[.]xml'
 import { Route as ProjelerNefesIndexRouteImport } from './routes/projeler/nefes/index'
 import { Route as ProjelerNefesSitemapDotxmlRouteImport } from './routes/projeler/nefes/sitemap[.]xml'
 import { Route as ProjelerOzsanalCase001IndexRouteImport } from './routes/projeler/ozsanal-case001/index'
@@ -163,6 +166,11 @@ const ApiEventsRoute = ApiEventsRouteImport.update({
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
   id: '/api/leads',
   path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMis203StateRoute = ApiMis203StateRouteImport.update({
+  id: '/api/mis203-state',
+  path: '/api/mis203-state',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -305,6 +313,18 @@ const ProjelerEndgameArenaSitemapDotxmlRoute =
     path: '/projeler/endgame-arena/sitemap.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjelerMis203FutbolIndexRoute =
+  ProjelerMis203FutbolIndexRouteImport.update({
+    id: '/projeler/mis203-futbol/',
+    path: '/projeler/mis203-futbol/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjelerMis203FutbolSitemapDotxmlRoute =
+  ProjelerMis203FutbolSitemapDotxmlRouteImport.update({
+    id: '/projeler/mis203-futbol/sitemap.xml',
+    path: '/projeler/mis203-futbol/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjelerNefesIndexRoute = ProjelerNefesIndexRouteImport.update({
   id: '/projeler/nefes/',
   path: '/projeler/nefes/',
@@ -439,6 +459,7 @@ export interface FileRoutesByFullPath {
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/mis203-state': typeof ApiMis203StateRoute
   '/app/giris': typeof AppGirisRoute
   '/app/kayit': typeof AppKayitRoute
   '/demo/banka': typeof DemoBankaRoute
@@ -463,12 +484,14 @@ export interface FileRoutesByFullPath {
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
+  '/projeler/mis203-futbol/sitemap.xml': typeof ProjelerMis203FutbolSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/ozsanal-case001/sitemap.xml': typeof ProjelerOzsanalCase001SitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
   '/projeler/endgame-arena/': typeof ProjelerEndgameArenaIndexRoute
+  '/projeler/mis203-futbol/': typeof ProjelerMis203FutbolIndexRoute
   '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/ozsanal-case001/': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
@@ -506,6 +529,7 @@ export interface FileRoutesByTo {
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/mis203-state': typeof ApiMis203StateRoute
   '/app/giris': typeof AppGirisRoute
   '/app/kayit': typeof AppKayitRoute
   '/demo/banka': typeof DemoBankaRoute
@@ -530,12 +554,14 @@ export interface FileRoutesByTo {
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
+  '/projeler/mis203-futbol/sitemap.xml': typeof ProjelerMis203FutbolSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/ozsanal-case001/sitemap.xml': typeof ProjelerOzsanalCase001SitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis': typeof ProjelerAkisIndexRoute
   '/projeler/budventure': typeof ProjelerBudventureIndexRoute
   '/projeler/endgame-arena': typeof ProjelerEndgameArenaIndexRoute
+  '/projeler/mis203-futbol': typeof ProjelerMis203FutbolIndexRoute
   '/projeler/nefes': typeof ProjelerNefesIndexRoute
   '/projeler/ozsanal-case001': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra': typeof ProjelerSpotraIndexRoute
@@ -574,6 +600,7 @@ export interface FileRoutesById {
   '/api/demo-interactions': typeof ApiDemoInteractionsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/mis203-state': typeof ApiMis203StateRoute
   '/app/giris': typeof AppGirisRoute
   '/app/kayit': typeof AppKayitRoute
   '/demo/banka': typeof DemoBankaRoute
@@ -598,12 +625,14 @@ export interface FileRoutesById {
   '/projeler/budventure/partners': typeof ProjelerBudventurePartnersRoute
   '/projeler/budventure/sitemap.xml': typeof ProjelerBudventureSitemapDotxmlRoute
   '/projeler/endgame-arena/sitemap.xml': typeof ProjelerEndgameArenaSitemapDotxmlRoute
+  '/projeler/mis203-futbol/sitemap.xml': typeof ProjelerMis203FutbolSitemapDotxmlRoute
   '/projeler/nefes/sitemap.xml': typeof ProjelerNefesSitemapDotxmlRoute
   '/projeler/ozsanal-case001/sitemap.xml': typeof ProjelerOzsanalCase001SitemapDotxmlRoute
   '/projeler/spotra/sitemap.xml': typeof ProjelerSpotraSitemapDotxmlRoute
   '/projeler/akis/': typeof ProjelerAkisIndexRoute
   '/projeler/budventure/': typeof ProjelerBudventureIndexRoute
   '/projeler/endgame-arena/': typeof ProjelerEndgameArenaIndexRoute
+  '/projeler/mis203-futbol/': typeof ProjelerMis203FutbolIndexRoute
   '/projeler/nefes/': typeof ProjelerNefesIndexRoute
   '/projeler/ozsanal-case001/': typeof ProjelerOzsanalCase001IndexRoute
   '/projeler/spotra/': typeof ProjelerSpotraIndexRoute
@@ -643,6 +672,7 @@ export interface FileRouteTypes {
     | '/api/demo-interactions'
     | '/api/events'
     | '/api/leads'
+    | '/api/mis203-state'
     | '/app/giris'
     | '/app/kayit'
     | '/demo/banka'
@@ -667,12 +697,14 @@ export interface FileRouteTypes {
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/endgame-arena/sitemap.xml'
+    | '/projeler/mis203-futbol/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/ozsanal-case001/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
     | '/projeler/endgame-arena/'
+    | '/projeler/mis203-futbol/'
     | '/projeler/nefes/'
     | '/projeler/ozsanal-case001/'
     | '/projeler/spotra/'
@@ -710,6 +742,7 @@ export interface FileRouteTypes {
     | '/api/demo-interactions'
     | '/api/events'
     | '/api/leads'
+    | '/api/mis203-state'
     | '/app/giris'
     | '/app/kayit'
     | '/demo/banka'
@@ -734,12 +767,14 @@ export interface FileRouteTypes {
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/endgame-arena/sitemap.xml'
+    | '/projeler/mis203-futbol/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/ozsanal-case001/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis'
     | '/projeler/budventure'
     | '/projeler/endgame-arena'
+    | '/projeler/mis203-futbol'
     | '/projeler/nefes'
     | '/projeler/ozsanal-case001'
     | '/projeler/spotra'
@@ -777,6 +812,7 @@ export interface FileRouteTypes {
     | '/api/demo-interactions'
     | '/api/events'
     | '/api/leads'
+    | '/api/mis203-state'
     | '/app/giris'
     | '/app/kayit'
     | '/demo/banka'
@@ -801,12 +837,14 @@ export interface FileRouteTypes {
     | '/projeler/budventure/partners'
     | '/projeler/budventure/sitemap.xml'
     | '/projeler/endgame-arena/sitemap.xml'
+    | '/projeler/mis203-futbol/sitemap.xml'
     | '/projeler/nefes/sitemap.xml'
     | '/projeler/ozsanal-case001/sitemap.xml'
     | '/projeler/spotra/sitemap.xml'
     | '/projeler/akis/'
     | '/projeler/budventure/'
     | '/projeler/endgame-arena/'
+    | '/projeler/mis203-futbol/'
     | '/projeler/nefes/'
     | '/projeler/ozsanal-case001/'
     | '/projeler/spotra/'
@@ -845,6 +883,7 @@ export interface RootRouteChildren {
   ApiDemoInteractionsRoute: typeof ApiDemoInteractionsRoute
   ApiEventsRoute: typeof ApiEventsRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
+  ApiMis203StateRoute: typeof ApiMis203StateRoute
   AppGirisRoute: typeof AppGirisRoute
   AppKayitRoute: typeof AppKayitRoute
   DemoBankaRoute: typeof DemoBankaRoute
@@ -869,12 +908,14 @@ export interface RootRouteChildren {
   ProjelerBudventurePartnersRoute: typeof ProjelerBudventurePartnersRoute
   ProjelerBudventureSitemapDotxmlRoute: typeof ProjelerBudventureSitemapDotxmlRoute
   ProjelerEndgameArenaSitemapDotxmlRoute: typeof ProjelerEndgameArenaSitemapDotxmlRoute
+  ProjelerMis203FutbolSitemapDotxmlRoute: typeof ProjelerMis203FutbolSitemapDotxmlRoute
   ProjelerNefesSitemapDotxmlRoute: typeof ProjelerNefesSitemapDotxmlRoute
   ProjelerOzsanalCase001SitemapDotxmlRoute: typeof ProjelerOzsanalCase001SitemapDotxmlRoute
   ProjelerSpotraSitemapDotxmlRoute: typeof ProjelerSpotraSitemapDotxmlRoute
   ProjelerAkisIndexRoute: typeof ProjelerAkisIndexRoute
   ProjelerBudventureIndexRoute: typeof ProjelerBudventureIndexRoute
   ProjelerEndgameArenaIndexRoute: typeof ProjelerEndgameArenaIndexRoute
+  ProjelerMis203FutbolIndexRoute: typeof ProjelerMis203FutbolIndexRoute
   ProjelerNefesIndexRoute: typeof ProjelerNefesIndexRoute
   ProjelerOzsanalCase001IndexRoute: typeof ProjelerOzsanalCase001IndexRoute
   ProjelerSpotraIndexRoute: typeof ProjelerSpotraIndexRoute
@@ -1019,6 +1060,13 @@ declare module '@tanstack/react-router' {
       path: '/api/leads'
       fullPath: '/api/leads'
       preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mis203-state': {
+      id: '/api/mis203-state'
+      path: '/api/mis203-state'
+      fullPath: '/api/mis203-state'
+      preLoaderRoute: typeof ApiMis203StateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -1210,6 +1258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerEndgameArenaSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projeler/mis203-futbol/': {
+      id: '/projeler/mis203-futbol/'
+      path: '/projeler/mis203-futbol'
+      fullPath: '/projeler/mis203-futbol/'
+      preLoaderRoute: typeof ProjelerMis203FutbolIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projeler/mis203-futbol/sitemap.xml': {
+      id: '/projeler/mis203-futbol/sitemap.xml'
+      path: '/projeler/mis203-futbol/sitemap.xml'
+      fullPath: '/projeler/mis203-futbol/sitemap.xml'
+      preLoaderRoute: typeof ProjelerMis203FutbolSitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projeler/nefes/': {
       id: '/projeler/nefes/'
       path: '/projeler/nefes'
@@ -1384,6 +1446,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDemoInteractionsRoute: ApiDemoInteractionsRoute,
   ApiEventsRoute: ApiEventsRoute,
   ApiLeadsRoute: ApiLeadsRoute,
+  ApiMis203StateRoute: ApiMis203StateRoute,
   AppGirisRoute: AppGirisRoute,
   AppKayitRoute: AppKayitRoute,
   DemoBankaRoute: DemoBankaRoute,
@@ -1409,6 +1472,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProjelerBudventureSitemapDotxmlRoute: ProjelerBudventureSitemapDotxmlRoute,
   ProjelerEndgameArenaSitemapDotxmlRoute:
     ProjelerEndgameArenaSitemapDotxmlRoute,
+  ProjelerMis203FutbolSitemapDotxmlRoute:
+    ProjelerMis203FutbolSitemapDotxmlRoute,
   ProjelerNefesSitemapDotxmlRoute: ProjelerNefesSitemapDotxmlRoute,
   ProjelerOzsanalCase001SitemapDotxmlRoute:
     ProjelerOzsanalCase001SitemapDotxmlRoute,
@@ -1416,6 +1481,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjelerAkisIndexRoute: ProjelerAkisIndexRoute,
   ProjelerBudventureIndexRoute: ProjelerBudventureIndexRoute,
   ProjelerEndgameArenaIndexRoute: ProjelerEndgameArenaIndexRoute,
+  ProjelerMis203FutbolIndexRoute: ProjelerMis203FutbolIndexRoute,
   ProjelerNefesIndexRoute: ProjelerNefesIndexRoute,
   ProjelerOzsanalCase001IndexRoute: ProjelerOzsanalCase001IndexRoute,
   ProjelerSpotraIndexRoute: ProjelerSpotraIndexRoute,

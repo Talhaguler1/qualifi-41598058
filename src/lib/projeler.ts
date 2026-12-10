@@ -59,6 +59,17 @@ export const LAB_PROJECTS: LabProject[] = [
     colors: { bg: "#073B4C", fg: "#E6F4FF", accent: "#06D6A0" },
   },
   {
+    slug: "mis203-futbol",
+    unlisted: true,
+    name: "MIS203 · Anadolu Futbol Ligi",
+    kind: "Ders projesi · Veritabanı",
+    tagline: "MIS203 dönem projesi: 5 kişilik ekibin açık çalışma panosu, görev durumları ve yorumlar.",
+    stage: "Teslim: 16 Aralık, sunum 17 Aralık",
+    lang: "tr",
+    paths: [""],
+    colors: { bg: "#E8EBEF", fg: "#0B0B0F", accent: "#1900F7" },
+  },
+  {
     slug: "ozsanal-case001",
     unlisted: true,
     name: "CASE #001",

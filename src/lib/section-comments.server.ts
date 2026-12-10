@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { containsPersonalData } from "./demo-interactions.server";
+import { COMMENT_SECTIONS, MIS203_PAGE_ID } from "./mis203-content";
 
 /** Pages that accept section comments, and the sections each one has. */
 export const COMMENT_PAGES: Record<string, readonly string[]> = {
@@ -7,7 +8,14 @@ export const COMMENT_PAGES: Record<string, readonly string[]> = {
     "yolculuk", "karar", "simulasyon", "senaryolar", "isleyis", "demografi", "cinsiyet",
     "testler", "kreatif", "kpi", "risk", "pilot", "dogrulama", "arastirma",
   ],
+  [MIS203_PAGE_ID]: COMMENT_SECTIONS.map(([id]) => id),
 };
+
+/**
+ * Pages whose comments are open to anyone with the link (no sign-in). Every other page stays
+ * behind the verified owner check in the API route.
+ */
+export const PUBLIC_COMMENT_PAGES: ReadonlySet<string> = new Set([MIS203_PAGE_ID]);
 
 export const COMMENT_BODY_MAX = 600;
 export const COMMENT_NAME_MAX = 40;
@@ -106,7 +114,23 @@ export async function handlePostComment(request: Request, store: CommentStore, n
 const TABLE = "qualifi_section_comments";
 const PUBLIC_FIELDS = "id,section_id,author_name,body,created_at";
 
+/** Local development has no service role key: keep comments in memory so pages can be tried. */
+const devComments: (PublicComment & { page_id: string; session_id: string })[] = [];
+function devCommentStore(): CommentStore {
+  return {
+    async list(pageId, limit) { return devComments.filter((c) => c.page_id === pageId).slice(0, limit); },
+    async countSession(sessionId, since) { return devComments.filter((c) => c.session_id === sessionId && c.created_at >= since).length; },
+    async countPage(pageId, since) { return devComments.filter((c) => c.page_id === pageId && c.created_at >= since).length; },
+    async insert(row) {
+      const c = { ...row, id: crypto.randomUUID(), created_at: new Date().toISOString() };
+      devComments.push(c);
+      return { id: c.id, section_id: c.section_id, author_name: c.author_name, body: c.body, created_at: c.created_at };
+    },
+  };
+}
+
 export async function createCommentStore(): Promise<CommentStore> {
+  if (import.meta.env.DEV && !process.env["SUPABASE_SERVICE_ROLE_KEY"]) return devCommentStore();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   // The table is not in the generated types until Lovable regenerates them.
   const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
