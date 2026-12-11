@@ -12,3 +12,4 @@
 - [x] Restrict existing case URL and content delivery to the verified owner-admin; preserve interactions and conceal comments.
 - [x] Test authorization, anonymous/non-admin browser denial and private rendering; commit without publishing.
 - [ ] Verify owner's actual signed-in content delivery (owner-account test permission declined).
+- [x] Invited viewer account (server-managed flag) opens the case, can comment, and has a card in its own panel; verified signed in.

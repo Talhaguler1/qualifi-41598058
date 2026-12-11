@@ -1,4 +1,5 @@
-import { AccountsError, requireAdmin, type AccountsDeps } from "./accounts.server";
+import { AccountsError, type AccountsDeps } from "./accounts.server";
+import { CASE_VIEWER_KEY } from "./accounts";
 import { createClient } from "@supabase/supabase-js";
 
 export type CaseAuthDeps = Pick<AccountsDeps, "getUser" | "hasAdminRole">;
@@ -11,15 +12,30 @@ export const PRIVATE_CASE_HEADERS = {
   Vary: "Authorization",
 };
 
-// Content factory executes only AFTER remote identity and protected role verification.
+/** Who may open the private case: the owner-admin, or an account the server marked as an invited viewer.
+ * Both are read from the remotely verified user; nothing the browser sends can grant access. */
+export async function authorizeCaseAccess(request: Request, deps: CaseAuthDeps) {
+  const match = /^Bearer ([^\s]{1,8192})$/.exec(request.headers.get("Authorization") ?? "");
+  if (!match?.[1]) throw new AccountsError(401, "authentication_required");
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) throw new AccountsError(403, "origin_not_allowed");
+  const user = await deps.getUser(match[1]);
+  if (!user?.id) throw new AccountsError(401, "authentication_required");
+  if (!user.email_confirmed_at) throw new AccountsError(403, "admin_required");
+  if (user.app_metadata?.[CASE_VIEWER_KEY] === true) return user;
+  if (user.id !== PRIVATE_CASE_OWNER_ID || user.app_metadata?.["qualifi_admin"] !== true) throw new AccountsError(403, "admin_required");
+  if (!(await deps.hasAdminRole(user.id))) throw new AccountsError(403, "admin_required");
+  return user;
+}
+
+// Content factory executes only AFTER remote identity and access verification.
 export async function withPrivateCaseAccess(
   request: Request,
   deps: CaseAuthDeps,
   content: () => Promise<Response>,
 ): Promise<Response> {
   try {
-    const user = await requireAdmin(request, deps);
-    if (user.id !== PRIVATE_CASE_OWNER_ID) throw new AccountsError(403, "admin_required");
+    await authorizeCaseAccess(request, deps);
     const response = await content();
     for (const [key, value] of Object.entries(PRIVATE_CASE_HEADERS)) response.headers.set(key, value);
     return response;

@@ -112,6 +112,11 @@ export interface AppIdentity {
   company?: string;
 }
 
+/** Server-managed app_metadata flag: this account is invited to the private case page. */
+export const CASE_VIEWER_KEY = "qualifi_case_viewer";
+export const PRIVATE_CASE_PATH = "/projeler/ozsanal-case001/";
+export const isCaseViewer = (appMetadata: Record<string, unknown> | undefined) => appMetadata?.[CASE_VIEWER_KEY] === true;
+
 export function identityFrom(appMetadata: Record<string, unknown> | undefined, emailConfirmed: boolean): AppIdentity {
   const m = appMetadata ?? {};
   if (m["qualifi_admin"] === true && emailConfirmed) return { role: "admin" };

@@ -36,7 +36,7 @@ export function PrivateCasePage() {
   return <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
     <div className="max-w-md text-center">
       {failure?.token === token ? <>
-        <h1 className="text-2xl font-semibold">{failure.denied ? "Bu sayfa yalnızca yöneticiye açık" : "Sayfa şu an açılamıyor"}</h1>
+        <h1 className="text-2xl font-semibold">{failure.denied ? "Bu sayfa hesabınıza açık değil" : "Sayfa şu an açılamıyor"}</h1>
         {!failure.denied && <Button className="mt-6" onClick={() => setAttempt((n) => n + 1)}>Tekrar dene</Button>}
         <Button asChild variant="link" className="mt-4"><a href="/app">Hesabıma dön</a></Button>
       </> : <p role="status">Erişim doğrulanıyor…</p>}

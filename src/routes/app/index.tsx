@@ -9,6 +9,7 @@ import { BankPanel } from "@/components/demo/bank-panel";
 import { Brand } from "@/components/demo/shared";
 import { demoHead } from "@/components/demo/head";
 import { DEFAULT_DEMO_DATE, type DemoDate } from "@/lib/demo";
+import { isCaseViewer, PRIVATE_CASE_PATH } from "@/lib/accounts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -73,7 +74,19 @@ function AppHome() {
   if (identity.role === "banker" && identity.region && identity.bankerNo) {
     return <BankPanel region={identity.region} banker={identity.bankerNo} date={date} onDate={setDate} onBanker={() => undefined} lockBanker accountSlot={slot} />;
   }
-  if (identity.role === "blank") return <WorkspacePanel userId={session.user.id} token={token} title={identity.company ?? "Çalışma alanım"} accountSlot={slot} email={state.email} />;
+  // Display only: the page itself re-checks access on the server.
+  const caseCard = isCaseViewer(session.user.app_metadata as Record<string, unknown>) ? (
+    <section className="qd-card">
+      <div className="qd-card__head">
+        <div>
+          <h2>Size özel vaka çalışması</h2>
+          <p>Yalnız sizin hesabınıza açık. Bölümlere yorum bırakabilirsiniz.</p>
+        </div>
+        <a className="qd-btn qd-btn--primary" href={PRIVATE_CASE_PATH}>Çalışmayı aç</a>
+      </div>
+    </section>
+  ) : null;
+  if (identity.role === "blank") return <WorkspacePanel userId={session.user.id} token={token} title={identity.company ?? "Çalışma alanım"} accountSlot={slot} email={state.email} topSlot={caseCard} />;
 
   return (
     <div className="qd">

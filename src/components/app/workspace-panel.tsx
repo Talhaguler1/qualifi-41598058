@@ -51,7 +51,7 @@ const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite
 type Step = { name: string; state: "uploading" | "reading" | "done" | "failed"; message?: string; notes?: string[] };
 type Side = "" | "seller" | "buyer";
 
-export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, email }: { userId: string; title: string; token: string; readOnly?: boolean; accountSlot: ReactNode; email?: string }) {
+export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, email, topSlot }: { userId: string; title: string; token: string; readOnly?: boolean; accountSlot: ReactNode; email?: string; topSlot?: ReactNode }) {
   const mounted = useMounted();
   const [files, setFiles] = useState<FileRow[]>([]);
   const [items, setItems] = useState<CommitmentRow[]>([]);
@@ -271,6 +271,7 @@ export function WorkspacePanel({ userId, title, token, readOnly, accountSlot, em
       <main className="qd-main">
         <div className="qd-col">
           {loadError ? <div className="qd-alert" role="alert">{loadError}</div> : null}
+          {topSlot}
           {needsProfile ? (
             <div className="qd-alert" role="status">
               Belgelerin doğru okunması için önce <a href="#qd-profil">şirket unvanınızı</a> girin. Ajan sözleşmelerde hangi tarafın siz olduğunu buna göre anlar.

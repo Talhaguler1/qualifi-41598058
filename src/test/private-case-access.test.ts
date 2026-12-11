@@ -40,6 +40,20 @@ describe("admin-only private case and comments", () => {
     expect((await withPrivateCaseAccess(request(), d, load)).status).toBe(403);
     expect(load).not.toHaveBeenCalled();
   });
+  it("lets a confirmed account the server marked as an invited viewer open the case", async () => {
+    const d = deps(); d.getUser = vi.fn().mockResolvedValue({ id: "guest", email_confirmed_at: "2026-12-11", app_metadata: { qualifi_role: "blank", qualifi_case_viewer: true } });
+    d.hasAdminRole = vi.fn().mockResolvedValue(false);
+    expect((await withPrivateCaseAccess(request(), d, content)).status).toBe(200);
+  });
+  it("ignores a viewer flag the user could set themselves or an unconfirmed viewer", async () => {
+    const d = deps(); d.hasAdminRole = vi.fn().mockResolvedValue(false);
+    d.getUser = vi.fn().mockResolvedValue({ id: "guest", email_confirmed_at: "2026-12-11", app_metadata: {}, user_metadata: { qualifi_case_viewer: true } });
+    expect((await withPrivateCaseAccess(request(), d, content)).status).toBe(403);
+    d.getUser = vi.fn().mockResolvedValue({ id: "guest", email_confirmed_at: null, app_metadata: { qualifi_case_viewer: true } });
+    expect((await withPrivateCaseAccess(request(), d, content)).status).toBe(403);
+    d.getUser = vi.fn().mockResolvedValue({ id: "guest", email_confirmed_at: "2026-12-11", app_metadata: { qualifi_case_viewer: "true" } });
+    expect((await withPrivateCaseAccess(request(), d, content)).status).toBe(403);
+  });
   it("delivers content only after verifying the administrator and never caches it", async () => {
     const response = await withPrivateCaseAccess(request(), deps(), content);
     expect(response.status).toBe(200);
