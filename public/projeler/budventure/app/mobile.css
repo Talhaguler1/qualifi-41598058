@@ -282,3 +282,9 @@ b{font-weight:800}
 .ck p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
 .ck .guide{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;color:var(--purple)}
 .questcard .next{display:block;margin:-4px 0 8px;letter-spacing:0;font-weight:700;color:var(--ink)}
+/* City mascots and home-country choice */
+.crew{display:flex;justify-content:center;gap:6px;margin:2px 0 8px}
+.crew svg:nth-child(2){transform:translateY(-6px)}
+.chips.homes .chip{font-size:13px;padding:7px 11px}
+.choice .emoji.mascot svg{display:block}
+.choice .flag{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#6b6b7b);margin-left:6px}

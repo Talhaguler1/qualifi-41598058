@@ -52,6 +52,32 @@ Sources and status per row:
 
 Lifestyle choices scale food, activities and personal costs (×0.76, ×1, ×1.2, ×1.65). A 10% emergency reserve is added to each month.
 
+## Cities abroad: Berlin and Rome (EUR, November 2026)
+
+Used for Turkish students going abroad and for EU students moving between two countries. Amounts are euros per month; grant and costs are both in euros, so no exchange rate applies. Euro prices rise 2% a year in the model (the ECB medium-term target), an assumption.
+
+| Item | Berlin | Rome |
+|---|---|---|
+| Dorm | 330 | 450 |
+| Room in a shared flat | 650 | 615 |
+| Food | 250 | 250 |
+| Transport | 37.80 | 35 |
+| Phone | 15 | 12 |
+| Activities | 120 | 110 |
+| Personal | 60 | 55 |
+
+- **Berlin rent**: WG room median about €650 warm for winter 2026/27 (Moses Mendelssohn Institut, cited at https://academycon.de/en/ratgeber/studying-in-berlin/); Studierendenwerk dorm about €330 on average (https://www.uniplaces.com/city-explorer/erasmus-in-berlin-student-guide/). Status: **sourced estimate**.
+- **Berlin transport**: Deutschlandsemesterticket €226.80 per semester (€37.80 a month), part of a semester fee of about €377 (https://academycon.de/en/ratgeber/studying-in-berlin/). The rest of the fee (about €150) is an arrival item. Status: sourced.
+- **Rome rent**: single room average €615 (Immobiliare.it, Aug 2026, cited at https://www.uniplaces.com/city-explorer/erasmus-in-rome-student-guide/); dorm €450 is an **estimate** from guide ranges (https://www.eshousing.com/en/blog/student-rooms-rome-neighbourhoods-prices-2026).
+- **Rome transport**: ATAC monthly pass about €35 (https://housinganywhere.com/blog/studying/student-budget-rome). Status: sourced from a guide.
+- **Food, phone, activities, personal** in both cities: **estimates** consistent with total student budgets of about €950–1,400 a month in the same guides.
+
+Arrival items abroad:
+- **German national visa (D)**: €75 (German Foreign Office, https://www.auswaertiges-amt.de/en/einreiseundaufenthalt/-/215870; German missions in Türkiye, https://tuerkei.diplo.de). Only for Turkish citizens.
+- **German public student health insurance**: TK €141.16 a month for students up to 23 in 2026 (https://www.tk.de/en/become-a-member/contribution-foreign-students-german-health-insurance-2038022). Only for Turkish citizens; EU students use the free EHIC.
+- **Italian study visa (€116), permesso di soggiorno (about €120) and permit insurance (€200)**: **estimates**; check with the Italian consulate and Poste Italiane.
+- **Deposits**: one month of rent reserved (estimate). **SIM**: about €10 (estimate). **Anmeldung, codice fiscale, EHIC**: free.
+
 ## Illustrative assets
 
 - `student-city.svg`: original generic student-neighbourhood illustration; not a geographic landmark or map.
