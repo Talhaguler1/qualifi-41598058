@@ -92,7 +92,7 @@ export const Route = createFileRoute("/projeler/budventure/")({
         ],
         demo: {
           label: "Try the demo",
-          href: "/projeler/budventure/app/index.html",
+          href: "/projeler/budventure/app/index.html?new=1",
           note: "An early interactive demo, guided by Simit the cat. Your data stays in your browser.",
         },
         cta: { title: "Coming to Türkiye, or welcoming students?", text: "Students, international offices and local partners: write to us and help shape the first version.", label: "Get in touch", href: MAIL },

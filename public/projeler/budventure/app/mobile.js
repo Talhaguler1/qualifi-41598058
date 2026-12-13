@@ -52,7 +52,10 @@ const tips=['Ask for “öğrenci indirimi” (student discount) at museums and 
 const quickList=()=>country().quick||quick,pickList=()=>country().picks||picks,tipList=()=>country().tips||tips;
 let state=load(),ui={tab:'home',ob:0,sheet:null,say:null,reaction:null,confirmReset:false,tip:0},deferredInstall=null;
 
-function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem('budventure-v3')||localStorage.getItem('budventure-v2')||localStorage.getItem('budventure-v1')||'null')}catch{}return Budget.normalize(raw)}
+// ?new=1 (the demo link on the website) starts from onboarding: saved data is cleared, then the
+// parameter is removed from the address bar so a reload keeps the new progress.
+function freshStart(){try{const u=new URL(globalThis.location?.href||'');if(u.searchParams.get('new')!=='1')return;for(const k of ['budventure-v3','budventure-v2','budventure-v1'])localStorage.removeItem(k);u.searchParams.delete('new');globalThis.history?.replaceState?.(null,'',u.pathname+u.search+u.hash)}catch{}}
+function load(){freshStart();let raw=null;try{raw=JSON.parse(localStorage.getItem('budventure-v3')||localStorage.getItem('budventure-v2')||localStorage.getItem('budventure-v1')||'null')}catch{}return Budget.normalize(raw)}
 function persist(){try{localStorage.setItem('budventure-v3',JSON.stringify(state));return true}catch{toast('Storage is full or unavailable. Your change was not saved.');return false}}
 function toast(t){const el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3800)}
 function istanbulHour(){return Number(new Intl.DateTimeFormat('en-GB',{timeZone:country().tz,hour:'2-digit',hour12:false}).format(new Date()))%24}

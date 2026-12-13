@@ -143,7 +143,7 @@ function Partners() {
       <hr className="mx-auto max-w-5xl" style={{ borderColor: border }} />
       <Block c={EN} />
       <p className="mx-auto max-w-5xl px-5 pb-16 text-sm sm:px-8" style={{ color: muted }}>
-        <a href="/projeler/budventure/app/index.html" className="underline">Demo</a> · <a href="/projeler/budventure" className="underline">Budventure</a>
+        <a href="/projeler/budventure/app/index.html?new=1" className="underline">Demo</a> · <a href="/projeler/budventure" className="underline">Budventure</a>
       </p>
     </main>
   );
